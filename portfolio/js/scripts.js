@@ -801,6 +801,7 @@ const common = {
     
         // Update modal content
         document.getElementById("projectTitle").innerHTML = localStorage.getItem('projectTitle_storage');
+        document.getElementById("projectTitleLarge").innerHTML = localStorage.getItem('projectTitle_storage');
         document.getElementById("projectDescription").innerHTML = localStorage.getItem('projectDescription_storage');
         document.getElementById("projectProblem").innerHTML = localStorage.getItem('projectProblem_storage');
         // document.getElementById("projectSolution").innerHTML = localStorage.getItem('projectSolution_storage');
