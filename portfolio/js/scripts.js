@@ -136,63 +136,6 @@ const common = {
 // });
 
     
-    //Animated bee
-
-    const path = anime.path('#path');
-
-    const timeline = anime.timeline({
-    easing: 'easeInOutExpo',
-    duration: 1000,
-    complete: () => {
-        anime({
-        targets: '.leaf',
-        rotate: 40,
-        duration: 3000,
-        loop: true,
-        direction: 'alternate',
-        easing: 'easeInOutQuad'
-        });
-        anime({
-        targets: '.petals',
-        scale: 1.05,
-        duration: 6000,
-        loop: true,
-        direction: 'alternate',
-        easing: 'easeInOutQuad'
-        });
-    }
-    });
-
-    timeline.add({
-    targets: '.stem',
-    scale: [0, 1],
-    })
-
-    timeline.add({
-    targets: '.leaf',
-    rotate: [0, 45],
-    })
-    timeline.add({
-    targets: '.petals',
-    scale: [0, 1],
-    }, '-=1000');
-
-    timeline.add({
-    targets: '#bee',
-    opacity: [0, 1],
-    }, '-=750');
-
-
-    anime({
-    targets: '#bee',
-    translateX: path('x'),
-    translateY: path('y'),
-    rotate: path('angle'),
-    loop: true,
-    duration: 6500,
-    easing: 'linear'
-    });
-    
     //Portfolio*
     
     function init() {
@@ -468,6 +411,21 @@ const common = {
               io.observe(segment);
           }
         );
+
+      // Claude demo: play the typing animation once, when scrolled into view
+      const claudeDemo = document.getElementById('claudeDemo');
+      if (claudeDemo) {
+          const runOnce = function(entries, observer) {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      entry.target.classList.add('run');
+                      observer.unobserve(entry.target);
+                  }
+              });
+          };
+          const demoObserver = new IntersectionObserver(runOnce, { threshold: 0.4 });
+          demoObserver.observe(claudeDemo);
+      }
 
 
     items.forEach(item => item.addEventListener('click', toggleAccordion));
