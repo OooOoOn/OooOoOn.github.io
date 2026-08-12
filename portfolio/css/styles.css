@@ -13587,22 +13587,15 @@ input:-webkit-autofill {
   }
 
 #wrap-cta2 {
-	position: relative;
-	top: 50%;
-	left: 50%;
-	transform: translate(0, -50%);
-	opacity: 0;
-	margin-top: 4rem;
+	display: inline-block;
   }
 
 #wrap-cta2.active {
-	z-index: 2;
-	transform: translate(-50%, -50%);
-	transition: transform 0.6s, opacity 0.6s;
 	opacity: 1;
   }
 
 #wrap-cta2 #cta2 {
+	display: inline-block;
 	padding: 1rem 2rem;
 	text-transform: uppercase;
 	border: solid 2px white;
@@ -13610,12 +13603,11 @@ input:-webkit-autofill {
 	outline: none;
 	background: transparent;
 	color: white;
-	transition: background-color 0.3s;
-	cursor: pointer;
+	transition: background-color 0.3s, color 0.3s;
   }
 
 #wrap-cta2 #cta2:hover {
-	  color: #B66C8D;
+	  color: #0a0908;
 	  background: white;
 	  font-weight: 500;
   }
@@ -13892,12 +13884,58 @@ li.prev2 {
 	color: rgba(255, 255, 255, 0.4);
 }
 
+.claude-demo .demo-switcher {
+	display: flex;
+	gap: 6px;
+	padding: 10px 14px 0;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.claude-demo .demo-switch-btn {
+	font-family: inherit;
+	font-size: 11px;
+	letter-spacing: .02em;
+	color: rgba(255, 255, 255, 0.45);
+	background: transparent;
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 5px 5px 0 0;
+	padding: 6px 12px;
+	cursor: pointer;
+	transition: color .15s ease;
+}
+
+.claude-demo .demo-switch-btn:hover {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.claude-demo .demo-switch-btn.is-active {
+	color: white;
+	background: rgba(255, 255, 255, 0.03);
+	border-color: rgba(100, 161, 157, 0.25);
+}
+
+.claude-demo .demo-content {
+	display: none;
+}
+
+.claude-demo .demo-content.is-active {
+	display: block;
+}
+
 .claude-demo .code-pane {
 	padding: 16px 18px;
 	font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
 	font-size: 12.5px;
 	line-height: 1.7;
 	min-height: 168px;
+}
+
+@media (max-width: 420px) {
+	.claude-demo .code-pane {
+		font-size: 10.5px;
+		padding: 14px 14px;
+	}
 }
 
 .claude-demo .code-pane .prompt {
@@ -13912,7 +13950,7 @@ li.prev2 {
 }
 
 .claude-demo .code-line .tag { color: #e28f6b; }
-.claude-demo .code-line .attr { color: var(--primary); }
+.claude-demo .code-line .attr { color: var(--demo-accent, var(--primary)); }
 .claude-demo .code-line .str { color: #d7b871; }
 
 .claude-demo .preview-pane {
@@ -13925,38 +13963,106 @@ li.prev2 {
 }
 
 .claude-demo .ui-card {
-	background: rgba(255, 255, 255, 0.03);
-	border: 1px solid rgba(100, 161, 157, 0.2);
-	border-radius: 8px;
-	padding: 16px 18px;
 	width: 240px;
 	text-align: left;
+	padding: 0;
+	overflow: hidden;
 }
 
+.claude-demo .demo-content {
+	--demo-accent: var(--primary);
+}
+
+.claude-demo .demo-content[data-game="victoria"] {
+	--demo-accent: #c9a44c;
+}
+
+.claude-demo .demo-content[data-game="eu5"] {
+	--demo-accent: #7d8bc4;
+}
+
+/* ---------- Base panel frame: Stellaris (sci-fi) is the default skin ---------- */
+
 .claude-demo .gui-card {
-	clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+	position: relative;
+	background:
+		repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 7px),
+		radial-gradient(130% 100% at 25% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+		linear-gradient(165deg, #101a1a, #0a1212);
+	clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+	box-shadow:
+		0 0 0 1px var(--demo-accent),
+		0 0 18px -6px var(--demo-accent),
+		0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.claude-demo .gui-card::before,
+.claude-demo .gui-card::after {
+	content: '';
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--demo-accent);
+	pointer-events: none;
+}
+
+.claude-demo .gui-card::before {
+	top: -2px;
+	left: -2px;
+	border-right: none;
+	border-bottom: none;
+}
+
+.claude-demo .gui-card::after {
+	bottom: -2px;
+	right: -2px;
+	border-left: none;
+	border-top: none;
 }
 
 .claude-demo .gui-header {
-	font-size: 13px;
-	letter-spacing: .03em;
-	color: white;
-	padding-bottom: 10px;
-	margin-bottom: 12px;
-	border-bottom: 1px solid rgba(100, 161, 157, 0.25);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px 11px;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--demo-accent) 20%, transparent), transparent 85%);
+	border-bottom: 1px solid var(--demo-accent);
 	opacity: 0;
+}
+
+.claude-demo .gui-title {
+	font-size: 12px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: white;
 }
 
 .claude-demo .gui-dash {
-	color: rgba(255, 255, 255, 0.35);
+	color: rgba(255, 255, 255, 0.4);
+}
+
+.claude-demo .gui-emblem {
+	width: 12px;
+	height: 12px;
+	flex: 0 0 auto;
+	background: var(--demo-accent);
+	clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+.claude-demo .gui-body {
+	padding: 15px 16px 18px;
 }
 
 .claude-demo .gui-resource {
+	margin-bottom: 12px;
+	opacity: 0;
+}
+
+.claude-demo .gui-resource-row {
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	margin-bottom: 9px;
-	opacity: 0;
+	gap: 6px;
+	margin-bottom: 5px;
 }
 
 .claude-demo .gui-icon {
@@ -13965,40 +14071,58 @@ li.prev2 {
 	flex: 0 0 auto;
 }
 
-.claude-demo .gui-icon--energy {
+.claude-demo .gui-icon--a {
 	background: #d7b871;
-	clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
 }
 
-.claude-demo .gui-icon--minerals {
-	background: var(--primary);
-	border-radius: 2px;
-	transform: rotate(45deg);
+.claude-demo .gui-icon--b {
+	background: var(--demo-accent);
+	clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
 }
 
 .claude-demo .gui-label {
+	font-size: 10px;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.55);
+	flex: 1 1 auto;
+}
+
+.claude-demo .gui-value {
 	font-size: 10.5px;
-	color: rgba(255, 255, 255, 0.5);
-	width: 46px;
+	color: white;
+	font-weight: 600;
 	flex: 0 0 auto;
+	font-variant-numeric: tabular-nums;
 }
 
 .claude-demo .gui-bar {
-	flex: 1 1 auto;
-	height: 5px;
-	background: rgba(255, 255, 255, 0.08);
-	border-radius: 3px;
+	position: relative;
+	height: 6px;
+	background: rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
 	overflow: hidden;
 }
 
-.claude-demo .gui-bar-fill {
-	height: 100%;
-	width: 0;
-	background: linear-gradient(90deg, var(--primary), #8fc7c3);
-	border-radius: 3px;
+.claude-demo .gui-bar::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(0, 0, 0, 0.5) 10%);
+	pointer-events: none;
 }
 
-.claude-demo.run .gui-bar-fill {
+.claude-demo .gui-bar-fill {
+	position: relative;
+	height: 100%;
+	width: 0;
+	background: linear-gradient(90deg, var(--demo-accent), color-mix(in srgb, var(--demo-accent) 55%, white));
+	box-shadow: 0 0 6px color-mix(in srgb, var(--demo-accent) 75%, transparent);
+}
+
+.demo-content.run .gui-bar-fill {
 	animation: growBar 0.5s ease forwards;
 }
 
@@ -14006,41 +14130,65 @@ li.prev2 {
 	to { width: var(--bw); }
 }
 
+.demo-content.run .code-line {
+	animation-timing-function: steps(30, end);
+	animation-fill-mode: forwards;
+}
+
+.demo-content.run .l1 { animation-name: typeLine; animation-duration: 0.4s; animation-delay: 0.2s; }
+.demo-content.run .l2 { animation-name: typeLine; animation-duration: 0.5s; animation-delay: 1.0s; }
+.demo-content.run .l3 { animation-name: typeLine; animation-duration: 0.5s; animation-delay: 1.9s; }
+.demo-content.run .l4 { animation-name: typeLine; animation-duration: 0.45s; animation-delay: 2.8s; }
+.demo-content.run .l5 { animation-name: typeLine; animation-duration: 0.35s; animation-delay: 3.6s; }
+.demo-content.run .l6 { animation-name: typeLine; animation-duration: 0.15s; animation-delay: 4.3s; }
+
+.demo-content.run .gui-header { animation: fadeUp 0.4s ease forwards; animation-delay: 0.9s; }
+.demo-content.run .gui-r1 { animation: fadeUp 0.4s ease forwards; animation-delay: 1.7s; }
+.demo-content.run .gui-r1 .gui-bar-fill { animation-delay: 1.9s; }
+.demo-content.run .gui-r2 { animation: fadeUp 0.4s ease forwards; animation-delay: 2.6s; }
+.demo-content.run .gui-r2 .gui-bar-fill { animation-delay: 2.8s; }
+.demo-content.run .gui-stat { animation: fadeUp 0.4s ease forwards; animation-delay: 3.4s; }
+.demo-content.run .ui-btn { animation: fadeUp 0.4s ease forwards; animation-delay: 4.1s; }
+
 .claude-demo .gui-stat {
 	font-size: 11px;
+	letter-spacing: .05em;
+	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.5);
-	margin: 10px 0 14px;
+	margin: 12px 0 16px;
 	opacity: 0;
 }
 
 .claude-demo .gui-stat b {
 	color: white;
-	font-weight: 500;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: normal;
 }
 
 .claude-demo .ui-btn {
 	display: inline-block;
 	font-size: 11px;
 	color: #0a0908;
-	background: var(--primary);
-	border-radius: 5px;
-	padding: 7px 14px;
+	background: var(--demo-accent);
+	padding: 8px 15px;
 	opacity: 0;
 	transform: translateY(6px);
 }
 
 .claude-demo .gui-btn {
-	letter-spacing: .04em;
+	letter-spacing: .07em;
 	text-transform: uppercase;
-	border-radius: 0;
-	clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+	font-weight: 700;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+	clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 
 .claude-demo .caret {
 	display: inline-block;
 	width: 6px;
 	height: 13px;
-	background: var(--primary);
+	background: var(--demo-accent);
 	vertical-align: -2px;
 	animation: blink 1s step-end infinite;
 }
@@ -14057,25 +14205,195 @@ li.prev2 {
 	50% { opacity: 0; }
 }
 
-.claude-demo.run .code-line {
-	animation-timing-function: steps(30, end);
-	animation-fill-mode: forwards;
+/* ---------- Victoria 3 skin: warm, ornate, classical ---------- */
+
+.claude-demo .demo-content[data-game="victoria"] .gui-card {
+	background:
+		radial-gradient(130% 100% at 25% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
+		linear-gradient(165deg, #2b1f14, #1c130c);
+	clip-path: none;
+	box-shadow:
+		0 0 0 1px var(--demo-accent),
+		0 0 0 4px rgba(0, 0, 0, 0.45),
+		0 0 0 5px color-mix(in srgb, var(--demo-accent) 45%, transparent),
+		0 10px 26px rgba(0, 0, 0, 0.4);
 }
 
-.claude-demo.run .l1 { animation-name: typeLine; animation-duration: 0.4s; animation-delay: 0.2s; }
-.claude-demo.run .l2 { animation-name: typeLine; animation-duration: 0.5s; animation-delay: 1.0s; }
-.claude-demo.run .l3 { animation-name: typeLine; animation-duration: 0.5s; animation-delay: 1.9s; }
-.claude-demo.run .l4 { animation-name: typeLine; animation-duration: 0.45s; animation-delay: 2.8s; }
-.claude-demo.run .l5 { animation-name: typeLine; animation-duration: 0.35s; animation-delay: 3.6s; }
-.claude-demo.run .l6 { animation-name: typeLine; animation-duration: 0.15s; animation-delay: 4.3s; }
+.claude-demo .demo-content[data-game="victoria"] .gui-card::before,
+.claude-demo .demo-content[data-game="victoria"] .gui-card::after {
+	width: 7px;
+	height: 7px;
+	border: none;
+	background: var(--demo-accent);
+	clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+	top: 7px;
+	left: 7px;
+}
 
-.claude-demo.run .gui-header { animation: fadeUp 0.4s ease forwards; animation-delay: 0.9s; }
-.claude-demo.run .gui-r1 { animation: fadeUp 0.4s ease forwards; animation-delay: 1.7s; }
-.claude-demo.run .gui-r1 .gui-bar-fill { animation-delay: 1.9s; }
-.claude-demo.run .gui-r2 { animation: fadeUp 0.4s ease forwards; animation-delay: 2.6s; }
-.claude-demo.run .gui-r2 .gui-bar-fill { animation-delay: 2.8s; }
-.claude-demo.run .gui-stat { animation: fadeUp 0.4s ease forwards; animation-delay: 3.4s; }
-.claude-demo.run .ui-btn { animation: fadeUp 0.4s ease forwards; animation-delay: 4.1s; }
+.claude-demo .demo-content[data-game="victoria"] .gui-card::after {
+	top: auto;
+	left: auto;
+	bottom: 7px;
+	right: 7px;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-header {
+	font-family: Georgia, 'Times New Roman', serif;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--demo-accent) 16%, transparent), transparent 85%);
+	position: relative;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-header::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	bottom: -3px;
+	width: 5px;
+	height: 5px;
+	transform: translateX(-50%) rotate(45deg);
+	background: var(--demo-accent);
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-title {
+	font-family: Georgia, 'Times New Roman', serif;
+	letter-spacing: .06em;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-emblem {
+	clip-path: none;
+	border-radius: 50%;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-label,
+.claude-demo .demo-content[data-game="victoria"] .gui-stat {
+	font-family: Georgia, 'Times New Roman', serif;
+	text-transform: none;
+	letter-spacing: .02em;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-icon--a {
+	clip-path: none;
+	border-radius: 50%;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-icon--b {
+	clip-path: none;
+	border-radius: 1px;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-bar {
+	border-radius: 0;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-bar::after {
+	display: none;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-bar-fill {
+	box-shadow: none;
+}
+
+.claude-demo .demo-content[data-game="victoria"] .gui-btn {
+	font-family: Georgia, 'Times New Roman', serif;
+	clip-path: none;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset, 0 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- EU5 skin: cool, inked, classical ---------- */
+
+.claude-demo .demo-content[data-game="eu5"] .gui-card {
+	background:
+		radial-gradient(130% 100% at 25% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
+		linear-gradient(165deg, #171b28, #0f121c);
+	clip-path: none;
+	box-shadow:
+		0 0 0 1px var(--demo-accent),
+		0 0 0 4px rgba(0, 0, 0, 0.45),
+		0 0 0 5px color-mix(in srgb, var(--demo-accent) 45%, transparent),
+		0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-card::before,
+.claude-demo .demo-content[data-game="eu5"] .gui-card::after {
+	width: 8px;
+	height: 8px;
+	border: 1.5px solid var(--demo-accent);
+	background: transparent;
+	border-radius: 50%;
+	top: 6px;
+	left: 6px;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-card::after {
+	top: auto;
+	left: auto;
+	bottom: 6px;
+	right: 6px;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-header {
+	font-family: Georgia, 'Times New Roman', serif;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--demo-accent) 16%, transparent), transparent 85%);
+	position: relative;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-header::after {
+	content: '';
+	position: absolute;
+	left: 16px;
+	right: 16px;
+	bottom: -3px;
+	height: 1px;
+	background: var(--demo-accent);
+	opacity: 0.6;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-title {
+	font-family: Georgia, 'Times New Roman', serif;
+	letter-spacing: .06em;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-emblem {
+	clip-path: none;
+	background: transparent;
+	border: 1.5px solid var(--demo-accent);
+	transform: rotate(45deg);
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-label,
+.claude-demo .demo-content[data-game="eu5"] .gui-stat {
+	font-family: Georgia, 'Times New Roman', serif;
+	text-transform: none;
+	letter-spacing: .02em;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-icon--a {
+	clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-icon--b {
+	clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0 100%, 0 25%);
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-bar {
+	border-radius: 0;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-bar::after {
+	display: none;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-bar-fill {
+	box-shadow: none;
+}
+
+.claude-demo .demo-content[data-game="eu5"] .gui-btn {
+	font-family: Georgia, 'Times New Roman', serif;
+	clip-path: none;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset, 0 0 0 3px rgba(0, 0, 0, 0.15);
+}
 
 @media (prefers-reduced-motion: reduce) {
 	.claude-demo .code-line { width: var(--w) !important; animation: none !important; }
@@ -14465,11 +14783,6 @@ li.prev2 {
 		font-size: 4rem;
 	}
 
-	#wrap-cta2 {
-		margin-top: 5rem;
-		padding-bottom: 1.5rem;
-	}
-
 	.modal-body .left {
 		width: 100%;
 		height: 30%;
@@ -14492,10 +14805,6 @@ li.prev2 {
 	  .description {
 		margin-bottom: 2rem;
 	  }
-
-	  #wrap-cta2 {
-		margin-top: 5rem;
-	}
 }
 
 

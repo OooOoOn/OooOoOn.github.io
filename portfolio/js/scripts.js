@@ -412,13 +412,43 @@ const common = {
           }
         );
 
-      // Claude demo: play the typing animation once, when scrolled into view
+      // Claude demo: game switcher tabs + play typing animation once per panel
       const claudeDemo = document.getElementById('claudeDemo');
       if (claudeDemo) {
+          const filenames = {
+              stellaris: 'colony-panel.tsx — Claude',
+              victoria: 'economy-panel.tsx — Claude',
+              eu5: 'province-panel.tsx — Claude'
+          };
+          const filenameEl = document.getElementById('demoFilename');
+          const switchBtns = claudeDemo.querySelectorAll('.demo-switch-btn');
+          const panels = claudeDemo.querySelectorAll('.demo-content');
+
+          const playPanel = function(panel) {
+              panel.classList.remove('run');
+              void panel.offsetWidth; // force reflow so the animation can restart
+              panel.classList.add('run');
+          };
+
+          const setActiveGame = function(game) {
+              switchBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.game === game));
+              panels.forEach(panel => {
+                  const isMatch = panel.dataset.game === game;
+                  panel.classList.toggle('is-active', isMatch);
+                  if (isMatch) playPanel(panel);
+              });
+              if (filenameEl && filenames[game]) filenameEl.textContent = filenames[game];
+          };
+
+          switchBtns.forEach(btn => {
+              btn.addEventListener('click', () => setActiveGame(btn.dataset.game));
+          });
+
           const runOnce = function(entries, observer) {
               entries.forEach(entry => {
                   if (entry.isIntersecting) {
-                      entry.target.classList.add('run');
+                      const activePanel = claudeDemo.querySelector('.demo-content.is-active');
+                      if (activePanel) playPanel(activePanel);
                       observer.unobserve(entry.target);
                   }
               });
