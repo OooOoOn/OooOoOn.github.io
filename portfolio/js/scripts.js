@@ -416,9 +416,10 @@ const common = {
       const claudeDemo = document.getElementById('claudeDemo');
       if (claudeDemo) {
           const filenames = {
-              stellaris: 'colony-panel.tsx — Claude',
-              victoria: 'economy-panel.tsx — Claude',
-              eu5: 'province-panel.tsx — Claude'
+              stellaris: 'colony_view.gui — Claude',
+              victoria: 'state_view.gui — Claude',
+              eu5: 'province_view.gui — Claude',
+              figma: 'Colony Panel.fig — Figma'
           };
           const filenameEl = document.getElementById('demoFilename');
           const switchBtns = claudeDemo.querySelectorAll('.demo-switch-btn');

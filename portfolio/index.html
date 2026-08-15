@@ -52,15 +52,15 @@
 </nav>
 <!-- Masthead-->
 <header class="masthead">
-	<div class="container d-flex h-100 align-items-center">
+	<div class="container h-75 align-items-center">
 		<div class="row">
-			<div class="col-xl mr-5">
+			<div class="col-xl">
 				<video id="background-video" autoplay loop muted>
 					<source src="assets/video/intro_1.mp4" type="video/mp4">
 				</video>
 				<div class="video-overlay"></div>				
 				<div class="row d-none d-sm-block">
-					<div class="mx-auto text-center">
+					<div class="mx-auto text-center mt-5">
 						<h1 class="ml14">
 							<span class="text-wrapper">
 							  <span class="letters">Jon Olsson</span>
@@ -69,6 +69,10 @@
 						</h1>
 						<h4 class="mx-auto mt-2 mb-2 typewriter FadeInSegment">UX Designer.</h4>
 						<h4 class="mx-auto mt-2 mb-2 typewriter FadeInSegment">UI Programmer.</h4>
+						<div class="row mt-5 mb-5">
+							<span class="empty-spacing">
+							</span>
+						</div>
 						<div class="btn-animated btn-one mb-5 mt-5" onclick="portfolioRedirect()">
 							<span>PORTFOLIO <i class="fa-solid fa-arrow-right"></i></span>
 						</div>
@@ -100,16 +104,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="row ml-5 d-none d-md-block current-project">
-			<div class="col-sm ml-5 current-project-label">
-				<div class="mx-auto text-center">
-					<h5 class="mx-auto mt-2 mb-2 typewriter">Employed by</h5>
-				</div>
-				<div class="mx-auto text-center">
-					<a href="https://www.paradoxinteractive.com/" class="mx-auto mt-2 mb-1 ml-1 typewrite">Paradox Interactive</a>
-				</div>
-			</div>
-		</div>
 	</div>
 </header>
 
@@ -117,7 +111,7 @@
 <section class="about-section text-center skills-section bg-light" id="about">
 	<div class="container">
 		<div class="row">
-			<div class="col-12 col-sm-5 mx-auto">
+			<div class="col-12 col-lg-6 text-lg-left">
 				<div class="headline">
 					<span class="logo firstName">Recent</span>
 					<span class="logo lastName">Experience</span>
@@ -138,7 +132,7 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-sm-5 mx-auto mt-5">
+			<div class="col-12 col-lg-6 text-lg-left">
 				<div class="headline">
 					<span class="logo firstName">My</span>
 					<span class="logo lastName">Resume</span>
@@ -149,36 +143,39 @@
 				</div>
 			</div>
 		</div>
-		<div class="row claude-hero align-items-center mt-5">
-			<div class="col-12 col-lg-6 text-lg-left claude-hero__text">
+		<div class="row claude-hero align-items-center mt-4">
+			<div class="col-12 col-lg-5 text-lg-left claude-hero__text">
 				<div class="headline">
-					<span class="logo firstName">Utilizing AI</span>
+					<span class="logo firstName">AI</span>
 					<span class="logo lastName">in Daily Workflow</span>
 				</div>
 				<p class="text-white-50 FadeInSegment">Over the past year I've folded AI into my everyday workflow rather than treating it as a separate tool. Claude now sits alongside my usual design process — I still make the calls, I just get to a working screen a lot faster.</p>
 			</div>
-			<div class="col-12 col-lg-6 claude-hero__demo">
+			<div class="col-12 col-lg-7 claude-hero__demo">
 				<div class="claude-demo" id="claudeDemo">
 					<div class="demo-tab">
 						<div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-						<span id="demoFilename">colony-panel.tsx — Claude</span>
+						<span id="demoFilename">colony_view.gui — Claude</span>
 					</div>
 					<div class="demo-switcher">
 						<button type="button" class="demo-switch-btn is-active" data-game="stellaris">Stellaris</button>
 						<button type="button" class="demo-switch-btn" data-game="victoria">Victoria 3</button>
 						<button type="button" class="demo-switch-btn" data-game="eu5">EU5</button>
+						<button type="button" class="demo-switch-btn" data-game="figma">Figma</button>
 					</div>
 					<div class="demo-body">
 
 						<div class="demo-content is-active" data-game="stellaris">
 							<div class="code-pane">
-								<div class="prompt">// "build the colony overview panel"</div>
-								<div class="code-line l1" style="--w:60ch">&lt;<span class="tag">Panel</span> <span class="attr">title</span>=<span class="str">"Sol II &mdash; New Terra"</span>&gt;</div>
-								<div class="code-line l2" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"energy"</span> <span class="attr">value</span>={82} /&gt;</div>
-								<div class="code-line l3" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"minerals"</span> <span class="attr">value</span>={54} /&gt;</div>
-								<div class="code-line l4" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Stat</span> <span class="attr">label</span>=<span class="str">"Stability"</span> <span class="attr">value</span>=<span class="str">"76%"</span> /&gt;</div>
-								<div class="code-line l5" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Button</span>&gt;<span class="str">Survey System</span>&lt;/<span class="tag">Button</span>&gt;</div>
-								<div class="code-line l6" style="--w:60ch">&lt;/<span class="tag">Panel</span>&gt;<span class="caret"></span></div>
+								<div class="prompt"># "build the colony overview panel"</div>
+								<div class="code-line l1"><span class="reveal-inner"><span class="tag">containerWindowType</span> = {</span></div>
+								<div class="code-line l2"><span class="reveal-inner">&nbsp;&nbsp;<span class="attr">name</span> = <span class="str">"colony_view"</span></span></div>
+								<div class="code-line l3"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"title"</span> <span class="attr">text</span> = <span class="str">"[This.GetName]"</span> }</span></div>
+								<div class="code-line l4"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"energy"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_energy"</span> }</span></div>
+								<div class="code-line l5"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"minerals"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_minerals"</span> }</span></div>
+								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"stability"</span> <span class="attr">text</span> = <span class="str">"[This.GetStability]"</span> }</span></div>
+								<div class="code-line l7"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">buttonType</span> = { <span class="attr">name</span> = <span class="str">"survey_btn"</span> <span class="attr">buttonText</span> = <span class="str">"Survey System"</span> }</span></div>
+								<div class="code-line l8"><span class="reveal-inner">}<span class="caret"></span></span></div>
 							</div>
 							<div class="preview-pane">
 								<div class="ui-card gui-card">
@@ -212,13 +209,15 @@
 
 						<div class="demo-content" data-game="victoria">
 							<div class="code-pane">
-								<div class="prompt">// "build the state overview panel"</div>
-								<div class="code-line l1" style="--w:60ch">&lt;<span class="tag">Panel</span> <span class="attr">title</span>=<span class="str">"&Icirc;le-de-France"</span>&gt;</div>
-								<div class="code-line l2" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"goods"</span> <span class="attr">value</span>={68} /&gt;</div>
-								<div class="code-line l3" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"literacy"</span> <span class="attr">value</span>={61} /&gt;</div>
-								<div class="code-line l4" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Stat</span> <span class="attr">label</span>=<span class="str">"Population"</span> <span class="attr">value</span>=<span class="str">"2.4M"</span> /&gt;</div>
-								<div class="code-line l5" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Button</span>&gt;<span class="str">Manage Trade</span>&lt;/<span class="tag">Button</span>&gt;</div>
-								<div class="code-line l6" style="--w:60ch">&lt;/<span class="tag">Panel</span>&gt;<span class="caret"></span></div>
+								<div class="prompt"># "build the state overview panel"</div>
+								<div class="code-line l1"><span class="reveal-inner"><span class="tag">containerWindowType</span> = {</span></div>
+								<div class="code-line l2"><span class="reveal-inner">&nbsp;&nbsp;<span class="attr">name</span> = <span class="str">"state_view"</span></span></div>
+								<div class="code-line l3"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"title"</span> <span class="attr">text</span> = <span class="str">"[This.GetName]"</span> }</span></div>
+								<div class="code-line l4"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"goods"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_goods"</span> }</span></div>
+								<div class="code-line l5"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"literacy"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_literacy"</span> }</span></div>
+								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"population"</span> <span class="attr">text</span> = <span class="str">"[This.GetPopulation]"</span> }</span></div>
+								<div class="code-line l7"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">buttonType</span> = { <span class="attr">name</span> = <span class="str">"trade_btn"</span> <span class="attr">buttonText</span> = <span class="str">"Manage Trade"</span> }</span></div>
+								<div class="code-line l8"><span class="reveal-inner">}<span class="caret"></span></span></div>
 							</div>
 							<div class="preview-pane">
 								<div class="ui-card gui-card">
@@ -252,13 +251,15 @@
 
 						<div class="demo-content" data-game="eu5">
 							<div class="code-pane">
-								<div class="prompt">// "build the province overview panel"</div>
-								<div class="code-line l1" style="--w:60ch">&lt;<span class="tag">Panel</span> <span class="attr">title</span>=<span class="str">"Burgundy"</span>&gt;</div>
-								<div class="code-line l2" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"development"</span> <span class="attr">value</span>={72} /&gt;</div>
-								<div class="code-line l3" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">ResourceBar</span> <span class="attr">icon</span>=<span class="str">"autonomy"</span> <span class="attr">value</span>={18} /&gt;</div>
-								<div class="code-line l4" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Stat</span> <span class="attr">label</span>=<span class="str">"Unrest"</span> <span class="attr">value</span>=<span class="str">"Low"</span> /&gt;</div>
-								<div class="code-line l5" style="--w:60ch">&nbsp;&nbsp;&lt;<span class="tag">Button</span>&gt;<span class="str">Assign Advisor</span>&lt;/<span class="tag">Button</span>&gt;</div>
-								<div class="code-line l6" style="--w:60ch">&lt;/<span class="tag">Panel</span>&gt;<span class="caret"></span></div>
+								<div class="prompt"># "build the province overview panel"</div>
+								<div class="code-line l1"><span class="reveal-inner"><span class="tag">containerWindowType</span> = {</span></div>
+								<div class="code-line l2"><span class="reveal-inner">&nbsp;&nbsp;<span class="attr">name</span> = <span class="str">"province_view"</span></span></div>
+								<div class="code-line l3"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"title"</span> <span class="attr">text</span> = <span class="str">"[This.GetName]"</span> }</span></div>
+								<div class="code-line l4"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"development"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_development"</span> }</span></div>
+								<div class="code-line l5"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"autonomy"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_autonomy"</span> }</span></div>
+								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"unrest"</span> <span class="attr">text</span> = <span class="str">"[This.GetUnrest]"</span> }</span></div>
+								<div class="code-line l7"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">buttonType</span> = { <span class="attr">name</span> = <span class="str">"advisor_btn"</span> <span class="attr">buttonText</span> = <span class="str">"Assign Advisor"</span> }</span></div>
+								<div class="code-line l8"><span class="reveal-inner">}<span class="caret"></span></span></div>
 							</div>
 							<div class="preview-pane">
 								<div class="ui-card gui-card">
@@ -290,6 +291,54 @@
 							</div>
 						</div>
 
+						<div class="demo-content" data-game="figma">
+							<div class="figma-layers">
+								<div class="figma-layers-title">Layers</div>
+								<div class="figma-layer figma-layer--frame"><span class="figma-layer-icon figma-icon-frame"></span>Colony Panel</div>
+								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-text"></span>Header</div>
+								<div class="figma-layer figma-layer--indent is-selected"><span class="figma-layer-icon figma-icon-rect"></span>Energy Bar</div>
+								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-rect"></span>Minerals Bar</div>
+								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-text"></span>Stability</div>
+								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-rect"></span>Survey Button</div>
+							</div>
+							<div class="preview-pane figma-canvas">
+								<div class="figma-frame-wrap">
+									<div class="figma-frame-label">Colony Panel</div>
+									<div class="ui-card gui-card figma-target">
+										<div class="gui-header">
+											<span class="gui-emblem"></span>
+											<span class="gui-title">Sol II <span class="gui-dash">&mdash;</span> New Terra</span>
+										</div>
+										<div class="gui-body">
+											<div class="gui-resource">
+												<div class="gui-resource-row">
+													<span class="gui-icon gui-icon--a"></span>
+													<span class="gui-label">Energy</span>
+													<span class="gui-value">82%</span>
+												</div>
+												<div class="gui-bar"><div class="gui-bar-fill" style="--bw:82%"></div></div>
+											</div>
+											<div class="gui-resource">
+												<div class="gui-resource-row">
+													<span class="gui-icon gui-icon--b"></span>
+													<span class="gui-label">Minerals</span>
+													<span class="gui-value">54%</span>
+												</div>
+												<div class="gui-bar"><div class="gui-bar-fill" style="--bw:54%"></div></div>
+											</div>
+											<div class="gui-stat">Stability <b>76%</b></div>
+											<div class="ui-btn gui-btn">Survey System</div>
+										</div>
+									</div>
+									<span class="figma-handle tl"></span>
+									<span class="figma-handle tr"></span>
+									<span class="figma-handle bl"></span>
+									<span class="figma-handle br"></span>
+									<div class="figma-dim-label">240 &times; 320</div>
+								</div>
+							</div>
+						</div>
+
 					</div>
 				</div>
 			</div>
@@ -306,7 +355,7 @@
 			<div class="col-11 text-center text-lg-left">
 			<!--<div class="col-11 mt-5 featured-text text-center text-lg-left">-->
 				<div class="col-11 mt-5 text-center text-lg-left"></div>
-				<div class="headline pb-0">
+				<div class="headline pb-0 mb-5">
 					<span class="logo firstName">The</span>
 					<span class="logo lastName">Portfolio</span>
 				</div>
@@ -318,14 +367,14 @@
 			<div class="nav">
 			<div class="next"></div>
 			<div class="prev"></div>
-			<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery()'>VIEW CASE</div>
+			<div class="explore-btn mt-5" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery()'>VIEW CASE</div>
 			</div>
 			<div class="item is-active">
 				<div class="content">
 					<div class="wrap project-title">Stellaris</div>
 				</div>
 				<div class="content">
-					<div class="test">UX for fast-paced interstellar strategy.</div>
+					<div class="test mb-5">UX for fast-paced interstellar strategy.</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -344,7 +393,7 @@
 					<div class="wrap project-title">Europa Universalis V</div>
 				</div>
 				<div class="content">
-					<div class="test">UX for complex grand strategy.</div>
+					<div class="test mb-5">UX for complex grand strategy.</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -360,7 +409,7 @@
 					<div class="wrap project-title">RentEstate</div>
 				</div>
 				<div class="content">
-					<div class="test">User management application for commercial tenants.</div>
+					<div class="test mb-5">User management application for commercial tenants.</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -376,7 +425,7 @@
 					<div class="wrap project-title">MyHouse</div>
 				</div>
 				<div class="content">
-				<div class="test">AR shopping application for doors and windows.</div>
+				<div class="test mb-5">AR shopping application for doors and windows.</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -392,7 +441,7 @@
 				<div class="wrap project-title">Kangerluk</div>
 				</div>
 				<div class="content">
-					<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
+					<div class="test mb-5">AR educational tool for the Greenlandic flora and fauna.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -408,7 +457,7 @@
 				<div class="wrap project-title">Luminaires Localizator</div>
 				</div>
 				<div class="content">
-					<div class="test pt-5">3D scan and mapping software to manage tunnel lighting systems.</div>
+					<div class="test mb-5">3D scan and mapping software to manage tunnel lighting systems.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -424,7 +473,7 @@
 				<div class="wrap project-title">Carelyo</div>
 				</div>
 				<div class="content">
-					<div class="test pt-5">Healthcare application intended for Sub-Saharan Africa.</div>
+					<div class="test mb-5">Healthcare application intended for Sub-Saharan Africa.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -440,7 +489,7 @@
 					<div class="wrap project-title">Female Invest</div>
 				</div>
 				<div class="content">
-				<div class="test">Financial learning community for female investors.</div>
+				<div class="test mb-5">Financial learning community for female investors.</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -457,8 +506,8 @@
 	<div class="container" id="mobile">
 		<div class="row align-items-center">
 			<div class="col-1"></div>
-			<div class="col-11 mt-5 mb-5 text-center text-lg-left">
-				<div class="col-11 mt-5 text-center text-lg-left"></div>
+			<div class="col-12 mt-5 mb-5 text-center text-lg-left">
+				<div class="col-12 mt-5 text-center text-lg-left"></div>
 				<div class="headline">
 					<span class="logo firstName">The</span>
 					<span class="logo lastName">Portfolio</span>
@@ -498,7 +547,7 @@
 					<div class="wrap project-title">Europa Universalis V</div>
 				</div>
 				<div class="content mt-2">
-					<div class="test mt-5">UX for complex grand strategy.</div>
+					<div class="test mt-5 mb-4">UX for complex grand strategy.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -561,7 +610,7 @@
 				<div class="wrap project-title">Kangerluk</div>
 				</div>
 				<div class="content">
-					<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
+					<div class="test mt-3">AR educational tool for the Greenlandic flora and fauna.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -582,7 +631,7 @@
 				<div class="wrap project-title">Luminaires Localizator</div>
 				</div>
 				<div class="content">
-					<div class="test mt-5">3D scan and mapping software to manage tunnel lighting systems.</div>
+					<div class="test mt-5 mb-1">3D scan and mapping software to manage tunnel lighting systems.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
@@ -624,7 +673,7 @@
 				<div class="wrap project-title">Female Invest</div>
 				</div>
 				<div class="content">
-					<div class="test mt-5">Financial learning community for female investors.</div>
+					<div class="test">Financial learning community for female investors.</div>
 					</div>
 				<div class="imgs">
 					<div class="grid">
