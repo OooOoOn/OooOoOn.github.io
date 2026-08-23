@@ -432,10 +432,10 @@ const common = {
           };
 
           const setActiveGame = function(game) {
-              switchBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.game === game));
+              switchBtns.forEach(btn => btn.classList.toggle('is-selected', btn.dataset.game === game));
               panels.forEach(panel => {
                   const isMatch = panel.dataset.game === game;
-                  panel.classList.toggle('is-active', isMatch);
+                  panel.classList.toggle('is-selected', isMatch);
                   if (isMatch) playPanel(panel);
               });
               if (filenameEl && filenames[game]) filenameEl.textContent = filenames[game];
@@ -448,7 +448,7 @@ const common = {
           const runOnce = function(entries, observer) {
               entries.forEach(entry => {
                   if (entry.isIntersecting) {
-                      const activePanel = claudeDemo.querySelector('.demo-content.is-active');
+                      const activePanel = claudeDemo.querySelector('.demo-content.is-selected');
                       if (activePanel) playPanel(activePanel);
                       observer.unobserve(entry.target);
                   }
@@ -642,7 +642,7 @@ const common = {
         var projectKey = project ? project : document.getElementsByClassName('is-active')[0].childNodes[1].textContent.toString().replace(regexPattern, "").toLowerCase();
     
         // List of projects where DETAILS button should be hidden
-        var hideDetailsFor = ["stellaris", "europauniversalisv"];
+        var hideDetailsFor = ["stellaris", "europauniversalisv", "victoria3"];
     
         // Show/hide DETAILS button
         var desktopBtn = document.getElementById("downloadable_project");
@@ -686,7 +686,22 @@ const common = {
                 document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
                 document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
                 document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                break;                
+                break;   
+
+            case "victoria3":
+                localStorage.setItem('projectTitle_storage', 'Victoria 3');
+                localStorage.setItem('projectDescription_storage', 'UX for macro-economic simulation.');
+                localStorage.setItem('projectProblem_storage', 'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.');
+                localStorage.setItem('projectSolution_storage', 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Exposed additional information for improved understanding. Optimized layouts by refining spacing and grouping content clearly.');
+                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
+                break;  				
     
             case "luminaireslocalizator":
                 localStorage.setItem('projectTitle_storage', 'Luminaires Localizator');
@@ -790,7 +805,6 @@ const common = {
     
         // Update modal content
         document.getElementById("projectTitle").innerHTML = localStorage.getItem('projectTitle_storage');
-        document.getElementById("projectTitleLarge").innerHTML = localStorage.getItem('projectTitle_storage');
         document.getElementById("projectDescription").innerHTML = localStorage.getItem('projectDescription_storage');
         document.getElementById("projectProblem").innerHTML = localStorage.getItem('projectProblem_storage');
         // document.getElementById("projectSolution").innerHTML = localStorage.getItem('projectSolution_storage');
