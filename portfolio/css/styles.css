@@ -13939,7 +13939,7 @@ li.prev2 {
 	display: none;
 }
 
-.claude-demo .demo-content.is-active {
+.claude-demo .demo-content.is-selected {
 	display: block;
 }
 
