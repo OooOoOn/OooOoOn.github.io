@@ -155,17 +155,17 @@
 				<div class="claude-demo" id="claudeDemo">
 					<div class="demo-tab">
 						<div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-						<span id="demoFilename">colony_view.gui — Claude</span>
+						<span id="demoFilename">Colony Panel.fig — Figma</span>
 					</div>
 					<div class="demo-switcher">
-						<button type="button" class="demo-switch-btn is-selected" data-game="stellaris">Stellaris</button>
+						<button type="button" class="demo-switch-btn is-selected" data-game="figma">Figma</button>
+						<button type="button" class="demo-switch-btn" data-game="stellaris">Stellaris</button>
 						<button type="button" class="demo-switch-btn" data-game="victoria">Victoria 3</button>
 						<button type="button" class="demo-switch-btn" data-game="eu5">EU5</button>
-						<button type="button" class="demo-switch-btn" data-game="figma">Figma</button>
 					</div>
 					<div class="demo-body">
 
-						<div class="demo-content is-selected" data-game="stellaris">
+						<div class="demo-content" data-game="stellaris">
 							<div class="code-pane">
 								<div class="prompt"># "build the colony overview panel"</div>
 								<div class="code-line l1"><span class="reveal-inner"><span class="tag">containerWindowType</span> = {</span></div>
@@ -291,52 +291,72 @@
 							</div>
 						</div>
 
-						<div class="demo-content" data-game="figma">
-							<div class="figma-layers">
-								<div class="figma-layers-title">Layers</div>
-								<div class="figma-layer figma-layer--frame"><span class="figma-layer-icon figma-icon-frame"></span>Colony Panel</div>
-								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-text"></span>Header</div>
-								<div class="figma-layer figma-layer--indent is-selected"><span class="figma-layer-icon figma-icon-rect"></span>Energy Bar</div>
-								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-rect"></span>Minerals Bar</div>
-								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-text"></span>Stability</div>
-								<div class="figma-layer figma-layer--indent"><span class="figma-layer-icon figma-icon-rect"></span>Survey Button</div>
+						<div class="demo-content is-selected" data-game="figma">
+							<div class="figma-lib">
+								<div class="figma-lib-title">Components</div>
+								<div class="figma-lib-item" data-comp="header"><span class="figma-lib-icon figma-icon-text"></span>Header</div>
+								<div class="figma-lib-item" data-comp="energy"><span class="figma-lib-icon figma-icon-rect"></span>Energy Bar</div>
+								<div class="figma-lib-item" data-comp="minerals"><span class="figma-lib-icon figma-icon-rect"></span>Minerals Bar</div>
+								<div class="figma-lib-item" data-comp="stability"><span class="figma-lib-icon figma-icon-text"></span>Stability</div>
+								<div class="figma-lib-item" data-comp="button"><span class="figma-lib-icon figma-icon-rect"></span>Button</div>
 							</div>
 							<div class="preview-pane figma-canvas">
-								<div class="figma-frame-wrap">
-									<div class="figma-frame-label">Colony Panel</div>
-									<div class="ui-card gui-card figma-target">
-										<div class="gui-header">
-											<span class="gui-emblem"></span>
-											<span class="gui-title">Sol II <span class="gui-dash">&mdash;</span> New Terra</span>
-										</div>
-										<div class="gui-body">
-											<div class="gui-resource">
-												<div class="gui-resource-row">
-													<span class="gui-icon gui-icon--a"></span>
-													<span class="gui-label">Energy</span>
-													<span class="gui-value">82%</span>
-												</div>
-												<div class="gui-bar"><div class="gui-bar-fill" style="--bw:82%"></div></div>
+								<div class="figma-stage">
+									<span class="figma-guide-v"></span>
+									<span class="figma-guide-h"></span>
+									<span class="figma-frame-draw"></span>
+									<div class="figma-frame-wrap">
+										<div class="figma-frame-label">Colony Panel</div>
+										<div class="ui-card gui-card figma-target">
+											<div class="gui-header">
+												<span class="gui-emblem"></span>
+												<span class="gui-title"><span class="figma-type-text" style="--tw:175px">Sol II <span class="gui-dash">&mdash;</span> New Terra</span><span class="figma-caret"></span><span class="figma-value-pill figma-pill-font">12px</span></span>
 											</div>
-											<div class="gui-resource">
-												<div class="gui-resource-row">
-													<span class="gui-icon gui-icon--b"></span>
-													<span class="gui-label">Minerals</span>
-													<span class="gui-value">54%</span>
+											<div class="gui-body">
+												<div class="gui-resource gui-r1">
+													<div class="gui-resource-row">
+														<span class="gui-icon gui-icon--a"></span>
+														<span class="gui-label">Energy</span>
+														<span class="gui-value"><span class="figma-type-text" style="--tw:27px">82%</span><span class="figma-caret"></span></span>
+													</div>
+													<div class="gui-bar"><div class="gui-bar-fill" style="--bw:82%"></div></div>
 												</div>
-												<div class="gui-bar"><div class="gui-bar-fill" style="--bw:54%"></div></div>
+												<div class="gui-resource gui-r2">
+													<div class="gui-resource-row">
+														<span class="gui-icon gui-icon--b"></span>
+														<span class="gui-label">Minerals</span>
+														<span class="gui-value"><span class="figma-type-text" style="--tw:27px">54%</span><span class="figma-caret"></span></span>
+													</div>
+													<div class="gui-bar"><div class="gui-bar-fill" style="--bw:54%"></div></div>
+												</div>
+												<div class="gui-stat"><span class="figma-type-text" style="--tw:112px">Stability <b>76%</b></span><span class="figma-caret"></span></div>
+												<div class="figma-btn-wrap">
+													<div class="ui-btn gui-btn"><span class="figma-type-text" style="--tw:100px">Survey System</span><span class="figma-caret"></span></div>
+													<span class="figma-mini-handle"></span>
+													<span class="figma-component-badge"></span>
+													<span class="figma-value-pill figma-pill-w">W 134</span>
+													<span class="figma-value-pill figma-pill-color"><span class="figma-swatch"></span>Component</span>
+												</div>
 											</div>
-											<div class="gui-stat">Stability <b>76%</b></div>
-											<div class="ui-btn gui-btn">Survey System</div>
 										</div>
+										<span class="figma-handle tl"></span>
+										<span class="figma-handle tr"></span>
+										<span class="figma-handle bl"></span>
+										<span class="figma-handle br"></span>
+										<div class="figma-dim-label">240 &times; 320</div>
 									</div>
-									<span class="figma-handle tl"></span>
-									<span class="figma-handle tr"></span>
-									<span class="figma-handle bl"></span>
-									<span class="figma-handle br"></span>
-									<div class="figma-dim-label">240 &times; 320</div>
 								</div>
 							</div>
+							<div class="figma-chat">
+								<div class="figma-chat-head"><span class="figma-chat-dot"></span>Claude</div>
+								<div class="figma-chat-msg figma-chat-msg--user"><span class="figma-type-text figma-chat-type" style="--tw:118px">Align to an 8px grid</span><span class="figma-caret"></span></div>
+								<div class="figma-chat-msg figma-chat-msg--reply">
+									<span class="figma-chat-dots"><i></i><i></i><i></i></span>
+									<span class="figma-chat-reply-text">Tightened the gaps and snapped it to the grid.</span>
+								</div>
+							</div>
+							<span class="figma-cursor"></span>
+							<span class="figma-drag-ghost"></span>
 						</div>
 
 					</div>

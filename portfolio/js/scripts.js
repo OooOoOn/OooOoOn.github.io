@@ -424,6 +424,7 @@ const common = {
           const filenameEl = document.getElementById('demoFilename');
           const switchBtns = claudeDemo.querySelectorAll('.demo-switch-btn');
           const panels = claudeDemo.querySelectorAll('.demo-content');
+          const demoBody = claudeDemo.querySelector('.demo-body');
 
           const playPanel = function(panel) {
               panel.classList.remove('run');
@@ -432,6 +433,9 @@ const common = {
           };
 
           const setActiveGame = function(game) {
+              const startHeight = demoBody ? demoBody.offsetHeight : null;
+              if (demoBody && startHeight) demoBody.style.height = startHeight + 'px';
+
               switchBtns.forEach(btn => btn.classList.toggle('is-selected', btn.dataset.game === game));
               panels.forEach(panel => {
                   const isMatch = panel.dataset.game === game;
@@ -439,10 +443,41 @@ const common = {
                   if (isMatch) playPanel(panel);
               });
               if (filenameEl && filenames[game]) filenameEl.textContent = filenames[game];
+
+              if (demoBody && startHeight) {
+                  void demoBody.offsetHeight; // commit the pinned starting height before measuring the new one
+                  const endHeight = demoBody.scrollHeight;
+                  demoBody.style.height = endHeight + 'px';
+                  const releaseHeight = function() {
+                      demoBody.style.height = 'auto';
+                      demoBody.removeEventListener('transitionend', releaseHeight);
+                  };
+                  demoBody.addEventListener('transitionend', releaseHeight);
+              }
+          };
+
+          const gameOrder = Array.from(switchBtns).map(btn => btn.dataset.game);
+          const advanceDurations = { figma: 30000 };
+          const defaultAdvanceDuration = 15000;
+          let autoAdvanceTimer = null;
+          const scheduleAutoAdvance = function() {
+              if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+              const current = claudeDemo.querySelector('.demo-switch-btn.is-selected');
+              const currentGame = current ? current.dataset.game : gameOrder[0];
+              const duration = advanceDurations[currentGame] || defaultAdvanceDuration;
+              autoAdvanceTimer = setTimeout(() => {
+                  const nextIndex = (gameOrder.indexOf(currentGame) + 1) % gameOrder.length;
+                  setActiveGame(gameOrder[nextIndex]);
+                  scheduleAutoAdvance();
+              }, duration);
           };
 
           switchBtns.forEach(btn => {
-              btn.addEventListener('click', () => setActiveGame(btn.dataset.game));
+              btn.addEventListener('click', () => {
+                  setActiveGame(btn.dataset.game);
+                  scheduleAutoAdvance();
+                  btn.blur();
+              });
           });
 
           const runOnce = function(entries, observer) {
@@ -450,6 +485,7 @@ const common = {
                   if (entry.isIntersecting) {
                       const activePanel = claudeDemo.querySelector('.demo-content.is-selected');
                       if (activePanel) playPanel(activePanel);
+                      scheduleAutoAdvance();
                       observer.unobserve(entry.target);
                   }
               });

@@ -13929,10 +13929,29 @@ li.prev2 {
 	color: rgba(255, 255, 255, 0.75);
 }
 
-.claude-demo .demo-switch-btn.is-active {
+.claude-demo .demo-switch-btn.is-active,
+.claude-demo .demo-switch-btn.is-selected {
 	color: white;
 	background: rgba(255, 255, 255, 0.03);
 	border-color: rgba(100, 161, 157, 0.25);
+}
+
+.claude-demo .demo-switch-btn:focus {
+	outline: none;
+}
+
+.claude-demo .demo-switch-btn:focus-visible {
+	outline: 2px solid rgba(100, 161, 157, 0.6);
+	outline-offset: -2px;
+}
+
+.claude-demo .demo-body {
+	overflow: hidden;
+	transition: height 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.claude-demo .demo-body { transition: none !important; }
 }
 
 .claude-demo .demo-content {
@@ -14425,81 +14444,115 @@ li.prev2 {
 	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset, 0 0 0 3px rgba(0, 0, 0, 0.15);
 }
 
-/* ---------- Figma tab: layers panel + canvas with selection chrome ---------- */
+/* ---------- Figma tab: component library + canvas, dragged and typed by hand ---------- */
 
-.claude-demo .figma-layers {
-	padding: 14px 16px 16px;
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-	min-height: 195px;
+.claude-demo .demo-content.is-selected[data-game="figma"] {
+	display: flex;
+	align-items: stretch;
+	position: relative;
+	min-height: 300px;
 }
 
-.claude-demo .figma-layers-title {
+.claude-demo .figma-lib {
+	width: 100px;
+	flex: 0 0 100px;
+	background: #161616;
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+	padding: 14px 8px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.claude-demo .figma-lib-title {
 	font-size: 10px;
 	letter-spacing: .06em;
 	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.35);
-	margin-bottom: 8px;
-	opacity: 0;
+	margin-bottom: 6px;
 }
 
-.claude-demo .figma-layer {
+.claude-demo .figma-lib-item {
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	font-size: 12px;
-	color: rgba(255, 255, 255, 0.65);
-	padding: 5px 6px;
+	gap: 6px;
+	height: 26px;
+	padding: 0 6px;
+	margin-bottom: 8px;
 	border-radius: 4px;
-	opacity: 0;
+	background: rgba(255, 255, 255, 0.045);
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	font-size: 10px;
+	color: rgba(255, 255, 255, 0.7);
+	transition: opacity 0.3s ease;
 }
 
-.claude-demo .figma-layer--indent {
-	padding-left: 24px;
-}
-
-.claude-demo .figma-layer.is-selected {
-	background: rgba(13, 153, 255, 0.18);
-	color: #6cbcff;
-}
-
-.claude-demo .figma-layer-icon {
-	width: 11px;
-	height: 11px;
+.claude-demo .figma-lib-icon {
+	width: 9px;
+	height: 9px;
 	flex: 0 0 auto;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
+	border: 1.5px solid currentColor;
+	border-radius: 2px;
 	color: rgba(255, 255, 255, 0.4);
 }
 
-.claude-demo .figma-layer.is-selected .figma-layer-icon {
-	color: #6cbcff;
-}
-
-.claude-demo .figma-icon-frame {
-	border: 1.5px solid currentColor;
-}
-
-.claude-demo .figma-icon-rect {
-	border: 1.5px solid currentColor;
-	border-radius: 2px;
-	width: 10px;
-	height: 8px;
-}
-
-.claude-demo .figma-icon-text::before {
-	content: 'T';
-	font-size: 10px;
+.claude-demo .figma-lib-icon.figma-icon-text {
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9px;
 	font-weight: 700;
-	line-height: 1;
+}
+
+.claude-demo .figma-lib-icon.figma-icon-text::before {
+	content: 'T';
 }
 
 .claude-demo .figma-canvas {
 	position: relative;
+	flex: 1 1 auto;
 	background-color: #1a1a1a;
 	background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
 	background-size: 14px 14px;
-	padding: 44px 24px 34px;
+	padding: 40px 28px 56px;
+	display: block;
+}
+
+.claude-demo .figma-stage {
+	position: relative;
+	display: inline-block;
+}
+
+.claude-demo .figma-frame-draw {
+	position: absolute;
+	inset: 0;
+	border: 1.5px dashed #0d99ff;
+	background: rgba(13, 153, 255, 0.07);
+	transform-origin: top left;
+	transform: scale(0.22, 0.16);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.claude-demo .figma-guide-v {
+	position: absolute;
+	top: -8px;
+	bottom: -8px;
+	left: 50%;
+	width: 0;
+	border-left: 1px dashed #ff2d95;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.claude-demo .figma-guide-h {
+	position: absolute;
+	left: -8px;
+	right: -8px;
+	top: 50%;
+	height: 0;
+	border-top: 1px dashed #ff2d95;
+	opacity: 0;
+	pointer-events: none;
 }
 
 .claude-demo .figma-frame-wrap {
@@ -14559,57 +14612,740 @@ li.prev2 {
 	pointer-events: none;
 }
 
-.claude-demo .figma-target .gui-header,
-.claude-demo .figma-target .gui-resource,
-.claude-demo .figma-target .gui-stat,
+/* Cursor + drag ghost travel in the shared coordinate space of the whole tab (library + canvas) */
+.claude-demo .figma-cursor {
+	position: absolute;
+	top: 40px;
+	left: 128px;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 5;
+}
+
+.claude-demo .figma-cursor::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 0 5px 8px 0;
+	border-color: transparent transparent white transparent;
+	transform: rotate(-35deg);
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.claude-demo .figma-drag-ghost {
+	position: absolute;
+	top: 40px;
+	left: 128px;
+	width: 60px;
+	height: 15px;
+	margin-top: 7px;
+	margin-left: 7px;
+	background: rgba(13, 153, 255, 0.18);
+	border: 1px dashed #0d99ff;
+	border-radius: 2px;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 4;
+}
+
+.claude-demo .figma-btn-wrap {
+	position: relative;
+	display: inline-block;
+}
+
+.claude-demo .gui-title {
+	position: relative;
+}
+
+.claude-demo .gui-stat {
+	position: relative;
+}
+
 .claude-demo .figma-target .ui-btn {
+	position: relative;
 	opacity: 1;
 	transform: none;
-	animation: none;
+	width: 46px;
+	max-width: 46px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.claude-demo .figma-mini-handle {
+	position: absolute;
+	width: 7px;
+	height: 7px;
+	background: white;
+	border: 1.5px solid #0d99ff;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.claude-demo .figma-btn-wrap .figma-mini-handle {
+	right: -4px;
+	bottom: -4px;
+}
+
+.claude-demo .figma-target .gui-bar {
+	overflow: visible;
 }
 
 .claude-demo .figma-target .gui-bar-fill {
-	width: var(--bw);
-	animation: none;
+	position: relative;
 }
 
-.demo-content.run[data-game="figma"] .figma-layers-title {
-	animation: fadeUp 0.3s ease forwards;
-	animation-delay: 0.1s;
+.claude-demo .gui-bar-fill .figma-mini-handle {
+	right: -4px;
+	top: 50%;
+	transform: translateY(-50%);
 }
 
-.demo-content.run[data-game="figma"] .figma-layer {
-	animation: fadeUp 0.3s ease forwards;
+.claude-demo .figma-value-pill {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translate(-50%, 2px);
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	white-space: nowrap;
+	background: #2b2b2b;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 4px;
+	padding: 2px 6px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 9.5px;
+	color: rgba(255, 255, 255, 0.85);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 3;
 }
 
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(2) { animation-delay: 0.3s; }
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(3) { animation-delay: 0.5s; }
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(4) { animation-delay: 0.7s; }
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(5) { animation-delay: 0.9s; }
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(6) { animation-delay: 1.1s; }
-.demo-content.run[data-game="figma"] .figma-layer:nth-child(7) { animation-delay: 1.3s; }
+.claude-demo .figma-swatch {
+	width: 7px;
+	height: 7px;
+	border-radius: 2px;
+	background: #0d99ff;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	flex: 0 0 auto;
+}
+
+.claude-demo .figma-component-badge {
+	position: absolute;
+	top: -5px;
+	left: -5px;
+	width: 9px;
+	height: 9px;
+	background: #a259ff;
+	clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+	opacity: 0;
+	box-shadow: 0 0 0 2px #16121c;
+	pointer-events: none;
+}
+
+/* Text fields: hidden until "typed", revealed via a steps() width wipe + blinking caret */
+.claude-demo .figma-type-text {
+	display: inline-block;
+	overflow: hidden;
+	white-space: nowrap;
+	vertical-align: bottom;
+	width: 0;
+}
+
+.claude-demo .figma-caret {
+	display: inline-block;
+	width: 1px;
+	height: 0.9em;
+	background: #0d99ff;
+	margin-left: 1px;
+	vertical-align: text-bottom;
+	opacity: 0;
+}
+
+.claude-demo .figma-target .gui-title {
+	font-size: 10px;
+}
+
+.claude-demo .figma-target .gui-header,
+.claude-demo .figma-target .gui-resource,
+.claude-demo .figma-target .gui-stat {
+	opacity: 0;
+	transform: scale(0.85);
+}
+
+.claude-demo .figma-target .figma-btn-wrap {
+	opacity: 0;
+	transform: scale(0.85);
+}
+
+/* ===== Choreography: grab from the library, carry it in, drop it, then click + type ===== */
+
+.claude-demo .figma-chat {
+	position: absolute;
+	top: 150px;
+	left: 384px;
+	width: 180px;
+	background: #1e1e1e;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	padding: 8px 10px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	transform: scale(0.92) translateY(6px);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	z-index: 6;
+}
+
+.claude-demo .figma-chat-head {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 10px;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.8);
+	margin-bottom: 6px;
+}
+
+.claude-demo .figma-chat-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #d97757;
+	flex: 0 0 auto;
+}
+
+.claude-demo .figma-chat-msg {
+	font-size: 9.5px;
+	line-height: 1.4;
+	border-radius: 6px;
+	padding: 5px 7px;
+	margin-bottom: 6px;
+}
+
+.claude-demo .figma-chat-msg--user {
+	background: rgba(255, 255, 255, 0.08);
+	color: rgba(255, 255, 255, 0.85);
+	margin-left: 14px;
+}
+
+.claude-demo .figma-chat-msg--reply {
+	background: rgba(217, 119, 87, 0.14);
+	color: rgba(255, 255, 255, 0.85);
+	margin-right: 14px;
+	margin-bottom: 0;
+	min-height: 12px;
+}
+
+.claude-demo .figma-chat-dots {
+	display: inline-flex;
+	gap: 3px;
+	opacity: 0;
+}
+
+.claude-demo .figma-chat-dots i {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.6);
+	display: inline-block;
+	opacity: 0.3;
+}
+
+.claude-demo .figma-chat-reply-text {
+	display: block;
+	opacity: 0;
+}
+
+.demo-content.run[data-game="figma"] .figma-guide-v,
+.demo-content.run[data-game="figma"] .figma-guide-h {
+	animation-name: figmaGuideBlip, figmaGuideBlip, figmaGuideBlip, figmaGuideBlip, figmaGuideBlip, figmaGuideBlip;
+	animation-duration: 0.4s, 0.4s, 0.4s, 0.4s, 0.4s, 0.4s;
+	animation-delay: 3.7s, 7.8s, 11.2s, 14.6s, 17.9s, 24.7s;
+	animation-fill-mode: forwards, forwards, forwards, forwards, forwards, forwards;
+	animation-timing-function: ease, ease, ease, ease, ease, ease;
+}
+
+.demo-content.run[data-game="figma"] .figma-frame-draw {
+	animation: figmaFrameDraw 1.35s ease-out forwards;
+	animation-delay: 0.2s;
+}
 
 .demo-content.run[data-game="figma"] .figma-frame-wrap {
-	animation: figmaFrameIn 0.5s ease forwards;
-	animation-delay: 1.6s;
+	animation: figmaFrameIn 0.35s ease forwards;
+	animation-delay: 1.5s;
+}
+
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="header"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 2.75s;
+}
+
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="energy"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 6.85s;
+}
+
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="minerals"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 10.25s;
+}
+
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="stability"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 13.65s;
+}
+
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="button"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 16.95s;
+}
+
+.demo-content.run[data-game="figma"] .figma-drag-ghost {
+	animation-name: figmaGhostHeader, figmaGhostEnergyRow, figmaGhostMineralsRow, figmaGhostStat, figmaGhostButton;
+	animation-duration: 0.8s, 0.8s, 0.8s, 0.8s, 0.8s;
+	animation-delay: 2.9s, 7.0s, 10.4s, 13.8s, 17.1s;
+	animation-fill-mode: forwards, forwards, forwards, forwards, forwards;
+	animation-timing-function: ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out;
+}
+
+.demo-content.run[data-game="figma"] .figma-cursor {
+	animation-name:
+		figmaCFrameDrag, figmaCGrab, figmaCRelease,
+		figmaCToLib1, figmaCGrab, figmaCLib1ToHeader, figmaCSquish, figmaCRelease,
+		figmaCGrab, figmaCRelease,
+		figmaCHeaderToLib2, figmaCGrab,
+		figmaCLib2ToRow1, figmaCSquish, figmaCRelease,
+		figmaCRow1ToValue1, figmaCGrab, figmaCRelease,
+		figmaCValue1ToLib3, figmaCGrab,
+		figmaCLib3ToRow2, figmaCSquish, figmaCRelease,
+		figmaCRow2ToValue2, figmaCGrab, figmaCRelease,
+		figmaCValue2ToLib4, figmaCGrab,
+		figmaCLib4ToStat, figmaCSquish, figmaCRelease,
+		figmaCGrab, figmaCRelease,
+		figmaCStatToLib5, figmaCGrab,
+		figmaCLib5ToButton, figmaCSquish, figmaCRelease,
+		figmaCButtonToHandle, figmaCGrab,
+		figmaCBtnDrag, figmaCRelease,
+		figmaCHandleToCenter, figmaCGrab, figmaCRelease,
+		figmaCCenterToChat, figmaCGrab, figmaCRelease,
+		figmaCFadeOut;
+	animation-duration:
+		1.05s, 0.1s, 0.2s,
+		0.75s, 0.15s, 0.8s, 0.15s, 0.15s,
+		0.15s, 0.15s,
+		0.75s, 0.15s,
+		0.8s, 0.15s, 0.15s,
+		0.2s, 0.15s, 0.15s,
+		0.75s, 0.15s,
+		0.8s, 0.15s, 0.15s,
+		0.2s, 0.15s, 0.15s,
+		0.75s, 0.15s,
+		0.8s, 0.15s, 0.15s,
+		0.15s, 0.15s,
+		0.75s, 0.15s,
+		0.8s, 0.15s, 0.15s,
+		0.8s, 0.15s,
+		1s, 0.15s,
+		0.2s, 0.15s, 0.15s,
+		0.6s, 0.15s, 0.15s,
+		0.4s;
+	animation-delay:
+		0.3s, 0.2s, 1.35s,
+		2s, 2.75s, 2.9s, 3.7s, 3.85s,
+		4.15s, 4.3s,
+		6.1s, 6.85s,
+		7s, 7.8s, 7.95s,
+		8.1s, 8.3s, 8.45s,
+		9.5s, 10.25s,
+		10.4s, 11.2s, 11.35s,
+		11.5s, 11.7s, 11.85s,
+		12.9s, 13.65s,
+		13.8s, 14.6s, 14.75s,
+		15s, 15.15s,
+		16.2s, 16.95s,
+		17.1s, 17.9s, 18.05s,
+		18.3s, 19.1s,
+		19.1s, 20.1s,
+		20.35s, 20.55s, 20.7s,
+		22.5s, 23.1s, 23.25s,
+		27s;
+	animation-fill-mode: forwards;
+	animation-timing-function: ease-in-out;
+}
+
+.demo-content.run[data-game="figma"] .gui-header {
+	animation: figmaMaterialize 0.3s ease forwards;
+	animation-delay: 3.7s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-title .figma-type-text {
+	animation: figmaTypewriter 0.75s steps(18, end) forwards;
+	animation-delay: 4.3s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-title .figma-caret {
+	animation: figmaCaretLife 1s ease forwards;
+	animation-delay: 4.3s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-title {
+	animation: figmaFontBump 0.4s ease forwards;
+	animation-delay: 5.5s;
+}
+
+.demo-content.run[data-game="figma"] .figma-pill-font {
+	animation: figmaValueBlip 0.9s ease forwards;
+	animation-delay: 5.5s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r1 {
+	animation: figmaMaterialize 0.3s ease forwards;
+	animation-delay: 7.8s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r1 .gui-value .figma-type-text {
+	animation: figmaTypewriter 0.3s steps(3, end) forwards;
+	animation-delay: 8.3s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r1 .gui-value .figma-caret {
+	animation: figmaCaretLife 0.55s ease forwards;
+	animation-delay: 8.3s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r1 .gui-bar-fill {
+	animation-duration: 0.7s;
+	animation-timing-function: cubic-bezier(.22, .9, .32, 1);
+	animation-delay: 8.6s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r2 {
+	animation: figmaMaterialize 0.3s ease forwards;
+	animation-delay: 11.2s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r2 .gui-value .figma-type-text {
+	animation: figmaTypewriter 0.3s steps(3, end) forwards;
+	animation-delay: 11.7s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r2 .gui-value .figma-caret {
+	animation: figmaCaretLife 0.55s ease forwards;
+	animation-delay: 11.7s;
+}
+
+.demo-content.run[data-game="figma"] .gui-r2 .gui-bar-fill {
+	animation-duration: 0.7s;
+	animation-timing-function: cubic-bezier(.22, .9, .32, 1);
+	animation-delay: 12s;
+}
+
+.demo-content.run[data-game="figma"] .gui-stat {
+	animation: figmaMaterialize 0.3s ease forwards;
+	animation-delay: 14.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-stat .figma-type-text {
+	animation: figmaTypewriter 0.65s steps(13, end) forwards;
+	animation-delay: 15.15s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-stat .figma-caret {
+	animation: figmaCaretLife 0.85s ease forwards;
+	animation-delay: 15.15s;
+}
+
+.demo-content.run[data-game="figma"] .figma-btn-wrap {
+	animation: figmaMaterialize 0.3s ease forwards;
+	animation-delay: 17.9s;
+}
+
+.demo-content.run[data-game="figma"] .figma-btn-wrap .figma-mini-handle {
+	animation: figmaHandleBlip 1.15s ease forwards;
+	animation-delay: 19s;
+}
+
+.demo-content.run[data-game="figma"] .figma-btn-wrap .ui-btn {
+	animation-name: figmaBtnGrow, figmaComponentGlow;
+	animation-duration: 1s, 0.7s;
+	animation-timing-function: cubic-bezier(.22, .9, .32, 1), ease;
+	animation-delay: 19.1s, 21.6s;
+	animation-fill-mode: forwards, forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-pill-w {
+	animation: figmaValueBlip 0.9s ease forwards;
+	animation-delay: 19.4s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .ui-btn .figma-type-text {
+	animation: figmaTypewriter 0.6s steps(13, end) forwards;
+	animation-delay: 20.55s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .ui-btn .figma-caret {
+	animation: figmaCaretLife 0.8s ease forwards;
+	animation-delay: 20.55s;
+}
+
+.demo-content.run[data-game="figma"] .figma-component-badge {
+	animation: fadeUp 0.3s ease forwards;
+	animation-delay: 21.7s;
+}
+
+.demo-content.run[data-game="figma"] .figma-pill-color {
+	animation: figmaValueBlip 0.7s ease forwards;
+	animation-delay: 21.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-pill-color .figma-swatch {
+	animation: figmaSwatchColor 0.7s ease forwards;
+	animation-delay: 21.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-type {
+	animation: figmaTypewriter 0.7s steps(21, end) forwards;
+	animation-delay: 23.1s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-msg--user .figma-caret {
+	animation: figmaCaretLife 0.9s ease forwards;
+	animation-delay: 23.1s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots {
+	animation: figmaValueBlip 0.45s ease forwards;
+	animation-delay: 24.1s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots i {
+	animation: figmaDotPulse 0.3s ease forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots i:nth-child(1) { animation-delay: 24.1s; }
+.demo-content.run[data-game="figma"] .figma-chat-dots i:nth-child(2) { animation-delay: 24.2s; }
+.demo-content.run[data-game="figma"] .figma-chat-dots i:nth-child(3) { animation-delay: 24.3s; }
+
+.demo-content.run[data-game="figma"] .figma-chat-reply-text {
+	animation: fadeUp 0.35s ease forwards;
+	animation-delay: 24.55s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-r1,
+.demo-content.run[data-game="figma"] .figma-target .gui-r2 {
+	animation-name: figmaMaterialize, figmaTightenGap;
+	animation-duration: 0.3s, 0.5s;
+	animation-timing-function: ease, ease;
+	animation-fill-mode: forwards, forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-r1 {
+	animation-delay: 7.8s, 24.55s;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-r2 {
+	animation-delay: 11.2s, 24.55s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat {
+	animation-name: figmaChatPanel, figmaChatPanelOut;
+	animation-duration: 0.35s, 0.35s;
+	animation-timing-function: ease, ease;
+	animation-delay: 22.3s, 27s;
+	animation-fill-mode: forwards, forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-handle,
+.demo-content.run[data-game="figma"] .figma-dim-label {
+	animation: fadeUp 0.35s ease forwards;
+	animation-delay: 27.7s;
+}
+
+/* ===== Keyframes ===== */
+
+@keyframes figmaFrameDraw {
+	0%   { opacity: 0; transform: scale(0.22, 0.16); }
+	12%  { opacity: 1; transform: scale(0.22, 0.16); }
+	85%  { opacity: 1; transform: scale(1, 1); }
+	100% { opacity: 0; transform: scale(1, 1); }
 }
 
 @keyframes figmaFrameIn {
 	to { opacity: 1; transform: scale(1); }
 }
 
-.demo-content.run[data-game="figma"] .figma-handle,
-.demo-content.run[data-game="figma"] .figma-dim-label {
-	animation: fadeUp 0.3s ease forwards;
-	animation-delay: 2.15s;
+@keyframes figmaLibUsed {
+	to { opacity: 0.4; }
+}
+
+@keyframes figmaMaterialize {
+	0%   { opacity: 0; transform: scale(0.8); }
+	55%  { opacity: 1; transform: scale(1.06); }
+	100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes figmaTightenGap {
+	to { margin-bottom: 8px; }
+}
+
+@keyframes figmaBtnGrow {
+	to { width: 134px; max-width: 134px; }
+}
+
+@keyframes figmaHandleBlip {
+	0%   { opacity: 0; }
+	14%  { opacity: 1; }
+	86%  { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes figmaComponentGlow {
+	0%   { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset; }
+	45%  { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 0 0 2px #a259ff, 0 0 14px 3px rgba(162, 89, 255, 0.65); }
+	100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 0 0 1px #a259ff; }
+}
+
+@keyframes figmaValueBlip {
+	0%   { opacity: 0; transform: translate(-50%, 2px); }
+	20%  { opacity: 1; transform: translate(-50%, 0); }
+	80%  { opacity: 1; transform: translate(-50%, 0); }
+	100% { opacity: 0; transform: translate(-50%, -2px); }
+}
+
+@keyframes figmaSwatchColor {
+	0%   { background: #0d99ff; }
+	60%  { background: #a259ff; }
+	100% { background: #a259ff; }
+}
+
+@keyframes figmaTypewriter {
+	to { width: var(--tw); }
+}
+
+@keyframes figmaCaretLife {
+	0%   { opacity: 0; }
+	3%   { opacity: 1; }
+	70%  { opacity: 1; }
+	76%  { opacity: 0; }
+	82%  { opacity: 1; }
+	88%  { opacity: 0; }
+	94%  { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes figmaFontBump {
+	to { font-size: 12px; }
+}
+
+@keyframes figmaGuideBlip {
+	0%   { opacity: 0; }
+	40%  { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes figmaChatPanel {
+	to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes figmaChatPanelOut {
+	to { opacity: 0; transform: scale(0.94) translateY(4px); }
+}
+
+@keyframes figmaDotPulse {
+	0%, 100% { opacity: 0.3; }
+	50%      { opacity: 1; }
+}
+
+/* ---- cursor: reusable grab/release/squish pulses (transform only) ---- */
+@keyframes figmaCGrab    { to { transform: scale(0.85); } }
+@keyframes figmaCSquish  { to { transform: scale(0.8); } }
+@keyframes figmaCRelease { to { transform: scale(1); } }
+
+@keyframes figmaCFadeOut {
+	to { opacity: 0; transform: scale(0.8); }
+}
+
+/* ---- cursor: travel legs (position only, explicit from -> to in the shared tab coordinate space) ---- */
+@keyframes figmaCFrameDrag        { 0% { top: 40px;  left: 128px; } 100% { top: 254px; left: 368px; } }
+@keyframes figmaCToLib1           { 0% { top: 254px; left: 368px; } 100% { top: 45px;  left: 50px;  } }
+@keyframes figmaCLib1ToHeader     { 0% { top: 45px;  left: 50px;  } 100% { top: 59px;  left: 248px; } }
+@keyframes figmaCHeaderToLib2     { 0% { top: 59px;  left: 248px; } 100% { top: 79px;  left: 50px;  } }
+@keyframes figmaCLib2ToRow1       { 0% { top: 79px;  left: 50px;  } 100% { top: 100px; left: 174px; } }
+@keyframes figmaCRow1ToValue1     { 0% { top: 100px; left: 174px; } 100% { top: 100px; left: 340px; } }
+@keyframes figmaCValue1ToLib3     { 0% { top: 100px; left: 340px; } 100% { top: 113px; left: 50px;  } }
+@keyframes figmaCLib3ToRow2       { 0% { top: 113px; left: 50px;  } 100% { top: 136px; left: 174px; } }
+@keyframes figmaCRow2ToValue2     { 0% { top: 136px; left: 174px; } 100% { top: 136px; left: 340px; } }
+@keyframes figmaCValue2ToLib4     { 0% { top: 136px; left: 340px; } 100% { top: 147px; left: 50px;  } }
+@keyframes figmaCLib4ToStat       { 0% { top: 147px; left: 50px;  } 100% { top: 184px; left: 198px; } }
+@keyframes figmaCStatToLib5       { 0% { top: 184px; left: 198px; } 100% { top: 181px; left: 50px;  } }
+@keyframes figmaCLib5ToButton     { 0% { top: 181px; left: 50px;  } 100% { top: 221px; left: 167px; } }
+@keyframes figmaCButtonToHandle   { 0% { top: 221px; left: 167px; } 100% { top: 234px; left: 190px; } }
+@keyframes figmaCBtnDrag          { 0% { top: 234px; left: 190px; } 100% { top: 234px; left: 278px; } }
+@keyframes figmaCHandleToCenter   { 0% { top: 234px; left: 278px; } 100% { top: 221px; left: 211px; } }
+@keyframes figmaCCenterToChat     { 0% { top: 221px; left: 211px; } 100% { top: 180px; left: 459px; } }
+
+/* ---- drag ghost: library item -> canvas target, self-contained opacity ---- */
+@keyframes figmaGhostHeader {
+	0%   { opacity: 1; top: 45px;  left: 50px;  width: 90px; }
+	90%  { opacity: 1; top: 59px;  left: 248px; width: 90px; }
+	100% { opacity: 0; top: 59px;  left: 248px; width: 90px; }
+}
+
+@keyframes figmaGhostEnergyRow {
+	0%   { opacity: 1; top: 79px;  left: 50px;  width: 70px; }
+	90%  { opacity: 1; top: 100px; left: 174px; width: 70px; }
+	100% { opacity: 0; top: 100px; left: 174px; width: 70px; }
+}
+
+@keyframes figmaGhostMineralsRow {
+	0%   { opacity: 1; top: 113px; left: 50px;  width: 75px; }
+	90%  { opacity: 1; top: 136px; left: 174px; width: 75px; }
+	100% { opacity: 0; top: 136px; left: 174px; width: 75px; }
+}
+
+@keyframes figmaGhostStat {
+	0%   { opacity: 1; top: 147px; left: 50px;  width: 60px; }
+	90%  { opacity: 1; top: 184px; left: 198px; width: 60px; }
+	100% { opacity: 0; top: 184px; left: 198px; width: 60px; }
+}
+
+@keyframes figmaGhostButton {
+	0%   { opacity: 1; top: 181px; left: 50px;  width: 50px; }
+	90%  { opacity: 1; top: 221px; left: 167px; width: 50px; }
+	100% { opacity: 0; top: 221px; left: 167px; width: 50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.claude-demo .figma-layers-title,
-	.claude-demo .figma-layer,
+	.claude-demo .figma-lib-item,
 	.claude-demo .figma-dim-label,
-	.claude-demo .figma-handle { opacity: 1 !important; animation: none !important; }
+	.claude-demo .figma-handle,
+	.claude-demo .figma-btn-wrap,
+	.claude-demo .figma-target .gui-header,
+	.claude-demo .figma-target .gui-resource,
+	.claude-demo .figma-target .gui-stat,
+	.claude-demo .figma-component-badge { opacity: 1 !important; animation: none !important; transform: none !important; }
 	.claude-demo .figma-frame-wrap { opacity: 1 !important; transform: none !important; animation: none !important; }
+	.claude-demo .figma-target .gui-title { font-size: 12px !important; animation: none !important; }
+	.claude-demo .figma-target .gui-r1, .claude-demo .figma-target .gui-r2 { margin-bottom: 8px !important; animation: none !important; }
+	.claude-demo .figma-type-text { width: var(--tw) !important; animation: none !important; }
+	.claude-demo .figma-target .ui-btn { width: 134px !important; max-width: 134px !important; animation: none !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 0 0 1px #a259ff !important; }
+	.claude-demo .figma-chat,
+	.claude-demo .figma-cursor,
+	.claude-demo .figma-frame-draw,
+	.claude-demo .figma-guide-v,
+	.claude-demo .figma-guide-h,
+	.claude-demo .figma-mini-handle,
+	.claude-demo .figma-drag-ghost,
+	.claude-demo .figma-caret,
+	.claude-demo .figma-value-pill { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
