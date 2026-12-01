@@ -23,71 +23,6 @@
     });
     
     
-    {
-    class SliderClip {
-      constructor(el) {
-        this.el = el;
-        this.Slides = Array.from(this.el.querySelectorAll('li'));
-        this.Nav = Array.from(this.el.querySelectorAll('nav a'));
-        this.totalSlides = this.Slides.length;
-        this.current = 0;
-        this.autoPlay = true; //true or false
-        this.timeTrans = 4000; //transition time in milliseconds
-        this.IndexElements = [];
-  
-        for (let i = 0; i < this.totalSlides; i++) {
-          this.IndexElements.push(i);
-        }
-  
-        this.setCurret();
-        this.initEvents();
-      }
-      setCurret() {
-        this.Slides[this.current].classList.add('current2');
-        this.Nav[this.current].classList.add('current_dot');
-      }
-      initEvents() {
-        const self = this;
-  
-        this.Nav.forEach(dot => {
-          dot.addEventListener('click', ele => {
-            ele.preventDefault();
-            this.changeSlide(this.Nav.indexOf(dot));
-          });
-        });
-  
-        this.el.addEventListener('mouseenter', () => self.autoPlay = false);
-        this.el.addEventListener('mouseleave', () => self.autoPlay = true);
-  
-        setInterval(function () {
-          if (self.autoPlay) {
-            self.current = self.current < self.Slides.length - 1 ? self.current + 1 : 0;
-            self.changeSlide(self.current);
-          }
-        }, this.timeTrans);
-  
-      }
-      changeSlide(index) {
-  
-        this.Nav.forEach(allDot => allDot.classList.remove('current_dot'));
-  
-        this.Slides.forEach(allSlides => allSlides.classList.remove('prev2', 'current2'));
-  
-        const getAllPrev = value => value < index;
-  
-        const prevElements = this.IndexElements.filter(getAllPrev);
-  
-        prevElements.forEach(indexPrevEle => this.Slides[indexPrevEle].classList.add('prev2'));
-  
-        this.Slides[index].classList.add('current2');
-        this.Nav[index].classList.add('current_dot');
-      }}
-  
-  
-    const slider = new SliderClip(document.querySelector('.slider2'));
-  }
-
-
 // Refs
 const wrapCta  = document.querySelector('#wrap-cta'),
       btnCta   = document.querySelector('#cta'),
@@ -359,29 +294,11 @@ const common = {
      
      
      
-     //Contact me animation*
-    $('button').click(function(){
-        $('button').toggleClass('active');
-        $('.title').toggleClass('active');
-        $('nav').toggleClass('active');
-    });
-
-    //Redirect to portfolio*
+     //Redirect to portfolio*
     function portfolioRedirect(){
         var url = "#projects";
         window.location.href = url;
     };
-
-    $('#myModal').on('shown.bs.modal', function () {
-        $('#myInput').trigger('focus');
-    });
-
-    const items = document.querySelectorAll(".accordion a");
-
-    function toggleAccordion(){
-    this.classList.toggle('active');
-    this.nextElementSibling.classList.toggle('active');
-    }
 
     //Fade in text animation*
     const intersectAnimation = function(entries, observer){
@@ -495,81 +412,6 @@ const common = {
       }
 
 
-    items.forEach(item => item.addEventListener('click', toggleAccordion));
-    
-    //Project slides*
-    function showSlide(n) {
-
-        const slides = document.getElementsByClassName('slide');
-        let modalPreviews = document.getElementsByClassName('modal-preview');
-
-        if (n > slides.length) {
-        slideIndex = 1;
-        }
-
-        if (n < 1) {
-            slideIndex = slides.length;
-        }
-
-        for (let i = 0; i < slides.length; i++) {
-            slides[i].style.display = "none";
-        }
-        for (let i = 0; i < modalPreviews.length; i++) {
-            modalPreviews[i].className = modalPreviews[i].className.replace(' active', '');
-        }
-        slides[slideIndex - 1].style.display = 'block';
-
-        if (modalPreviews.length < 1) {
-            return;
-        }
-        modalPreviews[slideIndex - 1].className += ' active';
-    }
-
-        function showGroup(n) {
-
-        const groups = document.getElementsByClassName('group');
-
-        if (n > groups.length) {
-        groupIndex = 1;
-        }
-
-        if (n < 1) {
-            groupIndex = groups.length;
-        }
-
-        for (let i = 0; i < groups.length; i++) {
-            groups[i].style.display = "none";
-        }
-        groups[groupIndex - 1].style.display = 'flex';
-    }
-
-    var slideIndex = 1;
-    showSlide(slideIndex);
-
-    var groupIndex = 1;
-    showGroup(groupIndex)
-
-    function openLightbox() {
-        document.getElementById('Lightbox').style.display = 'block';
-    }
-
-    function closeLightbox() {
-        document.getElementById('Lightbox').style.display = 'none';
-    }
-
-    function changeSlide(n) {
-        showSlide(slideIndex += n);
-    }
-
-    function changeGroup(n) {
-        showGroup(groupIndex += n);
-    }
-
-    function toSlide(n) {
-        showSlide(slideIndex = n);
-    }
-
-
         (function ($) {
         "use strict"; // Start of use strict
 
@@ -622,7 +464,7 @@ const common = {
         $(window).scroll(navbarCollapse);
     })(jQuery); // End of use strict
 
-    $(window).load(function(){
+    $(window).on('load', function(){
         $('#wrapper').addClass('loaded');
     });
 
@@ -634,220 +476,473 @@ const common = {
         $('#card').removeClass('flip');
     });
 
-    /* Downloadable project */
-    function addDownloadableItem(project) {
-        if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){
-            var div = document.getElementById('downloadable_project_mobile');  
+    /* Project popup data */
+    var projectData = {
+        stellaris: {
+            title: 'Stellaris',
+            description: 'UX for fast-paced interstellar strategy.',
+            problem: 'Game had grown content-heavy, bombarding the player with information. Gameplay mechanics were difficult to learn for new players, with more being added.',
+            solution: 'Reworked tutorial and overall early game flow. Redesigned several UI components. Reduced visual clutter and information overload. Refined spacing, readability, and visual consistency across existing interface. Designed two new features: Databank and Colonization',
+            details: '',
+            images: [
+                { src: 'assets/img/stellaris_ui_1.jpg', caption: 'Colony view \u2014 planet summary and build queue', focus: 'left center' },
+                { src: 'assets/img/stellaris_ui_2.jpg', caption: 'Databank \u2014 searchable concepts and articles', focus: '5% 50%' },
+                { src: 'assets/img/stellaris_ui_3.jpg', caption: 'Government \u2014 council, agendas and edicts', focus: '26% 50%' },
+                { src: 'assets/img/stellaris_ui_4.jpg', caption: 'Espionage \u2014 spy network operations and assets', focus: '16% 50%' },
+                { src: 'assets/img/stellaris_ui_5.jpg', caption: 'Archaeology \u2014 excavation site and log', focus: '71% 50%' },
+                { src: 'assets/img/stellaris_ui_6.jpg', caption: 'Colonization \u2014 species, designation and districts', focus: '30% 50%' },
+                { src: 'assets/img/stellaris_ui_7.jpg', caption: 'Star system \u2014 The Unbidden event', focus: 'center' },
+                { src: 'assets/img/stellaris_ui_8.jpg', caption: 'Galaxy map \u2014 empire borders and navigation', focus: 'right center' }
+            ]
+        },
+        europauniversalisv: {
+            title: 'Europa Universalis V',
+            description: 'UX for complex grand strategy.',
+            problem: 'The interface struggled with low readability, cluttered UI, and inconsistent visual hierarchy, making navigation and interactions frustrating.',
+            solution: 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Streamlined navigation for usability and flow. Optimized layouts by refining spacing and grouping content clearly.',
+            details: '',
+            images: [
+                { src: 'assets/img/eu5_ui_1.jpg', caption: 'Campaign view \u2014 outliner and top bar', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_2.jpg', caption: 'War \u2014 Battle of Gandia', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_3.jpg', caption: 'Diplomacy \u2014 Great Powers and relations', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_4.jpg', caption: 'Holy Roman Empire \u2014 imperial diet and princes', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_5.jpg', caption: 'Government \u2014 reforms and court', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_6.jpg', caption: 'Budget \u2014 income and expenses', focus: 'left center' },
+                { src: 'assets/img/eu5_ui_7.jpg', caption: 'Age of Renaissance \u2014 advances and era event', focus: 'center' },
+                { src: 'assets/img/eu5_ui_8.jpg', caption: 'Province view \u2014 Constantinople and a natural disaster', focus: 'left center' }
+            ]
+        },
+        victoria3: {
+            title: 'Victoria 3',
+            description: 'UX for macro-economic simulation.',
+            problem: 'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.',
+            solution: 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Exposed additional information for improved understanding. Optimized layouts by refining spacing and grouping content clearly.',
+            details: '',
+            images: [
+                { src: 'assets/img/victoria3_ui_1.jpg', caption: 'Power bloc \u2014 British Empire overview', focus: 'left center' },
+                { src: 'assets/img/victoria3_ui_2.jpg', caption: 'State view \u2014 buildings and local prices', focus: 'left center' },
+                { src: 'assets/img/victoria3_ui_3.jpg', caption: 'Population \u2014 state demographics', focus: 'left center' },
+                { src: 'assets/img/victoria3_ui_4.jpg', caption: 'Event \u2014 The Silk Expedition', focus: 'center' },
+                { src: 'assets/img/victoria3_ui_5.jpg', caption: 'Economy \u2014 GDP and standard of living', focus: 'left center' },
+                { src: 'assets/img/victoria3_ui_6.jpg', caption: 'Technology tree \u2014 research and innovation', focus: 'center' },
+                { src: 'assets/img/victoria3_ui_7.jpg', caption: 'Characters \u2014 agitator overview', focus: 'left center' },
+                { src: 'assets/img/victoria3_ui_8.jpg', caption: 'Journal \u2014 National Awakening', focus: 'left center' }
+            ]
+        },
+        luminaireslocalizator: {
+            title: 'Luminaires Localizator',
+            description: '3D scan and mapping software to manage tunnel lighting systems.',
+            problem: 'The process of assembling or adjusting tunnel lighting systems was manual, time-consuming, and relied heavily on machinery and multiple engineers.',
+            solution: 'Developed an AR application for engineers to scan, map, and configure tunnel lighting systems. Added digital ID tags to each unit to sync with the app.',
+            details: 'assets/docs/Signify.pdf',
+            images: [
+                { src: 'assets/img/signify_1.jpg' },
+                { src: 'assets/img/signify_2.jpg' },
+                { src: 'assets/img/signify_3.jpg' },
+                { src: 'assets/img/signify_4.jpg' },
+                { src: 'assets/img/signify_5.jpg' },
+                { src: 'assets/img/signify_6.jpg' },
+                { src: 'assets/img/signify_7.jpg' },
+                { src: 'assets/img/signify_8.jpg' }
+            ]
+        },
+        kangerluk: {
+            title: 'Kangerluk',
+            description: 'AR educational tool for the Greenlandic flora and fauna.',
+            problem: 'Students showed low engagement due to scattered, unformatted information and a lack of interactive teaching elements.',
+            solution: 'Standardized educational content and structured tasks. Built an AR application with gaming elements, progressive leveling, and interactive indoor and outdoor assignments.',
+            details: 'assets/docs/Kangerluk.pdf',
+            images: [
+                { src: 'assets/img/kangerluk_8.jpg' },
+                { src: 'assets/img/kangerluk_1.jpg' },
+                { src: 'assets/img/kangerluk_2.jpg' },
+                { src: 'assets/img/kangerluk_10.jpg' },
+                { src: 'assets/img/kangerluk_4.jpg' },
+                { src: 'assets/img/kangerluk_5.jpg' },
+                { src: 'assets/img/kangerluk_6.jpg' },
+                { src: 'assets/img/kangerluk_7.jpg' }
+            ]
+        },
+        carelyo: {
+            title: 'Carelyo',
+            description: 'Healthcare application intended for Sub-Saharan Africa.',
+            problem: 'The interface lacked coherence and structure, reflecting company vision rather than user needs, and was constrained by older phone models.',
+            solution: 'Revamped the interface to improve coherence and usability. Implemented a standardized, modular design system tailored to older phone models and user needs.',
+            details: 'assets/docs/Carelyo.pdf',
+            images: [
+                { src: 'assets/img/carelyo_8.jpg' },
+                { src: 'assets/img/carelyo_1.jpg' },
+                { src: 'assets/img/carelyo_2.jpg' },
+                { src: 'assets/img/carelyo_3.jpg' },
+                { src: 'assets/img/carelyo_5.jpg' },
+                { src: 'assets/img/carelyo_4.jpg' },
+                { src: 'assets/img/carelyo_6.jpg' },
+                { src: 'assets/img/carelyo_9.jpg' }
+            ]
+        },
+        myhouse: {
+            title: 'My House',
+            description: 'AR shopping application for doors and windows.',
+            problem: 'The client struggled to grow market share and lacked a strong digital presence, while needing an immersive AR experience on a limited budget.',
+            solution: 'Created an easy-to-use AR application focused on user-requested features. Integrated lead generation and brand awareness while connecting to the existing website.',
+            details: 'assets/docs/MyHouse.pdf',
+            images: [
+                { src: 'assets/img/MyHouse_Mockup_sketch-1.png' },
+                { src: 'assets/img/myhouse_2.jpg' },
+                { src: 'assets/img/myhouse_3.jpg' },
+                { src: 'assets/img/myhouse_4.jpg' },
+                { src: 'assets/img/myhouse_5.jpg' },
+                { src: 'assets/img/myhouse_6.jpg' },
+                { src: 'assets/img/myhouse_7.jpg' },
+                { src: 'assets/img/myhouse_8.jpg' }
+            ]
+        },
+        rentestate: {
+            title: 'RentEstate',
+            description: 'User management application for commercial tenants.',
+            problem: 'Managing commercial tenants was time-consuming and slow, with high call volumes and dependence on multiple external systems with different logins.',
+            solution: 'Designed a user management application to digitize, merge, and streamline tenant processes. Introduced self-service tools and a user-management system to regulate access levels.',
+            details: 'assets/docs/RentEstate.pdf',
+            images: [
+                { src: 'assets/img/rent_estate_1.jpg' },
+                { src: 'assets/img/rent_estate_2.jpg' },
+                { src: 'assets/img/rent_estate_3.jpg' },
+                { src: 'assets/img/rent_estate_4.jpg' },
+                { src: 'assets/img/rent_estate_5.jpg' },
+                { src: 'assets/img/rent_estate_6.jpg' },
+                { src: 'assets/img/rent_estate_7.jpg' },
+                { src: 'assets/img/rent_estate_8.jpg' }
+            ]
+        },
+        femaleinvest: {
+            title: 'Female Invest',
+            description: 'Financial learning community for female investors.',
+            problem: 'Users had difficulty finding relevant information, the community page design lacked coherence with the app, and few users completed their profiles.',
+            solution: 'Redesigned the app for clearer information access. Aligned community page design with the app, encouraging profile completion and engagement.',
+            details: 'assets/docs/FemaleInvest.pdf',
+            images: [
+                { src: 'assets/img/female_invest_1.png' },
+                { src: 'assets/img/female_invest_2.png' },
+                { src: 'assets/img/female_invest_3.png' },
+                { src: 'assets/img/female_invest_4.png' },
+                { src: 'assets/img/female_invest_5.png' },
+                { src: 'assets/img/female_invest_6.png' },
+                { src: 'assets/img/female_invest_7.png' },
+                { src: 'assets/img/female_invest_8.png' }
+            ]
         }
-        else {
-        var div = document.getElementById('downloadable_project');
-        }
-        div.href = project;
+    };
+
+    var galleryState = {
+        slides: [],
+        index: 0,
+        timer: null,
+        touchX: null,
+        wheelLock: false
+    };
+
+    var galleryPreloads = {};
+
+    function getActiveProjectKey() {
+        var el = document.querySelector('#desktop .slider .item.is-active .project-title') ||
+                 document.querySelector('.slider .item.is-active .project-title');
+        return el ? el.textContent.replace(/[^A-Za-z0-9]/g, '').toLowerCase() : '';
     }
 
-    /* UX design process */
-    function addTimelineItem(text, row) {
-        var div = document.createElement('div')
-        if(text !== '') {
-        div.classList.add('timeline__items--item')
+    function preloadGalleryImage(src) {
+        if (!src) return null;
+        if (!galleryPreloads[src]) {
+            var img = new Image();
+            img.src = src;
+            galleryPreloads[src] = img;
         }
-        var method = document.createElement('div')
-        method.id = `designprocess_${1}`
-        method.innerHTML = text
-        div.appendChild(method)
-        document.getElementsByClassName('timeline__items' + row)[0].appendChild(div)
+        return galleryPreloads[src];
+    }
+
+    function paintGallerySlide(index) {
+        var slide = galleryState.slides[index];
+        if (!slide || slide.dataset.painted === 'true') return;
+        var img = preloadGalleryImage(slide.dataset.src);
+        var paint = function () {
+            if (slide.dataset.painted === 'true') return;
+            slide.style.backgroundImage = 'url("' + slide.dataset.src + '")';
+            slide.dataset.painted = 'true';
+            slide.classList.add('is-loaded');
+        };
+        if (img.complete && img.naturalWidth) paint();
+        else img.addEventListener('load', paint, { once: true });
+    }
+
+    function scheduleGalleryAdvance(delay) {
+        clearTimeout(galleryState.timer);
+        if (galleryState.slides.length < 2) return;
+        var modal = document.getElementById('galleryModal');
+        if (!modal || !modal.classList.contains('show')) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        galleryState.timer = setTimeout(function () {
+            if (document.hidden) {
+                scheduleGalleryAdvance(2000);
+                return;
+            }
+            setGallerySlide(galleryState.index + 1);
+        }, delay || 6500);
+    }
+
+    function setGallerySlide(index, options) {
+        var slides = galleryState.slides;
+        var count = slides.length;
+        if (!count) return;
+        options = options || {};
+
+        var next = ((index % count) + count) % count;
+        galleryState.index = next;
+
+        slides.forEach(function (slide, i) {
+            slide.classList.toggle('current2', i === next);
+            slide.classList.toggle('prev2', i < next);
+            slide.setAttribute('aria-hidden', i === next ? 'false' : 'true');
+        });
+
+        var dots = document.querySelectorAll('#projectDots a');
+        Array.prototype.forEach.call(dots, function (dot, i) {
+            dot.classList.toggle('current_dot', i === next);
+            if (i === next) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+
+        // Lazy-load the current slide and preload its neighbours.
+        paintGallerySlide(next);
+        paintGallerySlide(next + 1);
+        paintGallerySlide(next - 1);
+
+        var caption = document.getElementById('projectCaption');
+        var text = slides[next].getAttribute('data-caption') || '';
+        caption.textContent = text;
+        caption.classList.toggle('is-visible', !!text);
+
+        document.getElementById('projectCount').textContent = (next + 1) + ' / ' + count;
+        document.getElementById('projectGallery').setAttribute('aria-label', text || 'Project screenshots');
+
+        scheduleGalleryAdvance(options.delay);
+    }
+
+    function buildGallery(project) {
+        var list = document.getElementById('projectSlides');
+        var dots = document.getElementById('projectDots');
+        var empty = document.getElementById('projectSlidesEmpty');
+        var counter = document.getElementById('projectCount');
+        var images = (project && project.images) || [];
+
+        clearTimeout(galleryState.timer);
+        list.innerHTML = '';
+        dots.innerHTML = '';
+        galleryState.slides = [];
+        galleryState.index = 0;
+        galleryState.touchX = null;
+
+        images.forEach(function (image, i) {
+            var slide = document.createElement('li');
+            slide.setAttribute('data-src', image.src);
+            slide.setAttribute('data-caption', image.caption || '');
+            slide.style.backgroundPosition = image.focus || '50% 50%';
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', (i + 1) + ' of ' + images.length + (image.caption ? ': ' + image.caption : ''));
+            list.appendChild(slide);
+            galleryState.slides.push(slide);
+
+            var dot = document.createElement('a');
+            dot.href = '#';
+            dot.setAttribute('role', 'button');
+            dot.setAttribute('aria-label', 'Go to screenshot ' + (i + 1) + (image.caption ? ': ' + image.caption : ''));
+            dot.addEventListener('click', function (event) {
+                event.preventDefault();
+                setGallerySlide(i);
+            });
+            dots.appendChild(dot);
+        });
+
+        empty.hidden = images.length > 0;
+        counter.style.display = images.length ? '' : 'none';
+        if (images.length) setGallerySlide(0, { delay: 6500 });
     }
 
     /* Project overview */
     function projectGallery(project) {
-        // Clear localStorage
-        localStorage.removeItem('projectTitle');
-        localStorage.removeItem('projectProblem');
-        localStorage.removeItem('projectSolution');
-        localStorage.removeItem('designprocess_1');
-        localStorage.removeItem('designprocess_2');
-        localStorage.removeItem('designprocess_3');
-        localStorage.removeItem('designprocess_4');
-        localStorage.removeItem('designprocess_5');
-        localStorage.removeItem('designprocess_6');
-        localStorage.removeItem('designprocess_7');
-    
-        var regexPattern = /[^A-Za-z0-9]/g;
-        
-        // Get project key from argument or from active slider
-        var projectKey = project ? project : document.getElementsByClassName('is-active')[0].childNodes[1].textContent.toString().replace(regexPattern, "").toLowerCase();
-    
-        // List of projects where DETAILS button should be hidden
-        var hideDetailsFor = ["stellaris", "europauniversalisv", "victoria3"];
-    
-        // Show/hide DETAILS button
-        var desktopBtn = document.getElementById("downloadable_project");
-        var mobileBtn = document.getElementById("downloadable_project_mobile");
-    
-        if (hideDetailsFor.includes(projectKey)) {
-            desktopBtn.style.display = "none";
-            mobileBtn.style.display = "none";
-        } else {
-            desktopBtn.style.display = "inline-block";
-            mobileBtn.style.display = "inline-block";
-        }
-    
-        // Set project data based on projectKey
-        switch (projectKey) {
-            case "stellaris":
-                localStorage.setItem('projectTitle_storage', 'Stellaris');
-                localStorage.setItem('projectDescription_storage', 'UX for fast-paced interstellar strategy.');
-                localStorage.setItem('projectProblem_storage', 'Game had grown content-heavy, bombarding the player with information. Gameplay mechanics were difficult to learn for new players, with more being added.');
-                localStorage.setItem('projectSolution_storage', 'Reworked tutorial and overall early game flow. Redesigned several UI components. Reduced visual clutter and information overload. Refined spacing, readability, and visual consistency across existing interface. Designed two new features: Databank and Colonization');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/stellaris_6.png')";
-                break;
+        var projectKey = project || getActiveProjectKey();
+        var data = projectData[projectKey];
+        if (!data) return;
 
-            case "europauniversalisv":
-                localStorage.setItem('projectTitle_storage', 'Europa Universalis V');
-                localStorage.setItem('projectDescription_storage', 'UX for complex grand strategy.');
-                localStorage.setItem('projectProblem_storage', 'The interface struggled with low readability, cluttered UI, and inconsistent visual hierarchy, making navigation and interactions frustrating.');
-                localStorage.setItem('projectSolution_storage', 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Streamlined navigation for usability and flow. Optimized layouts by refining spacing and grouping content clearly.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                break;   
+        document.getElementById('projectTitle').textContent = data.title;
+        document.getElementById('projectDescription').textContent = data.description;
+        document.getElementById('projectProblem').textContent = data.problem;
 
-            case "victoria3":
-                localStorage.setItem('projectTitle_storage', 'Victoria 3');
-                localStorage.setItem('projectDescription_storage', 'UX for macro-economic simulation.');
-                localStorage.setItem('projectProblem_storage', 'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.');
-                localStorage.setItem('projectSolution_storage', 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Exposed additional information for improved understanding. Optimized layouts by refining spacing and grouping content clearly.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/eu5_placeholder.png')";
-                break;  				
-    
-            case "luminaireslocalizator":
-                localStorage.setItem('projectTitle_storage', 'Luminaires Localizator');
-                localStorage.setItem('projectDescription_storage', '3D scan and mapping software to manage tunnel lighting systems.');
-                localStorage.setItem('projectProblem_storage', 'The process of assembling or adjusting tunnel lighting systems was manual, time-consuming, and relied heavily on machinery and multiple engineers.');
-                localStorage.setItem('projectSolution_storage', 'Developed an AR application for engineers to scan, map, and configure tunnel lighting systems. Added digital ID tags to each unit to sync with the app.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/signify_1.jpg')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/signify_2.jpg')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/signify_3.jpg')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/signify_4.jpg')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/signify_5.jpg')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/signify_6.jpg')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/signify_7.jpg')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/signify_8.jpg')";
-                addDownloadableItem('assets/docs/Signify.pdf');
-                break;
-    
-            case "kangerluk":
-                localStorage.setItem('projectTitle_storage', 'Kangerluk');
-                localStorage.setItem('projectDescription_storage', 'AR educational tool for the Greenlandic flora and fauna.');
-                localStorage.setItem('projectProblem_storage', 'Students showed low engagement due to scattered, unformatted information and a lack of interactive teaching elements.');
-                localStorage.setItem('projectSolution_storage', 'Standardized educational content and structured tasks. Built an AR application with gaming elements, progressive leveling, and interactive indoor and outdoor assignments.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/kangerluk_8.jpg')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/kangerluk_1.jpg')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/kangerluk_2.jpg')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/kangerluk_10.jpg')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/kangerluk_4.jpg')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/kangerluk_5.jpg')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/kangerluk_6.jpg')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/kangerluk_7.jpg')";
-                addDownloadableItem('assets/docs/Kangerluk.pdf');
-                break;
-    
-            case "carelyo":
-                localStorage.setItem('projectTitle_storage', 'Carelyo');
-                localStorage.setItem('projectDescription_storage', 'Healthcare application intended for Sub-Saharan Africa.');
-                localStorage.setItem('projectProblem_storage', 'The interface lacked coherence and structure, reflecting company vision rather than user needs, and was constrained by older phone models.');
-                localStorage.setItem('projectSolution_storage', 'Revamped the interface to improve coherence and usability. Implemented a standardized, modular design system tailored to older phone models and user needs.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/carelyo_8.jpg')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/carelyo_1.jpg')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/carelyo_2.jpg')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/carelyo_3.jpg')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/carelyo_12.jpg')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/carelyo_4.jpg')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/carelyo_6.jpg')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/carelyo_9.jpg')";
-                addDownloadableItem('assets/docs/Carelyo.pdf');
-                break;
-    
-            case "myhouse":
-                localStorage.setItem('projectTitle_storage', 'My House');
-                localStorage.setItem('projectDescription_storage', 'AR shopping application for doors and windows.');
-                localStorage.setItem('projectProblem_storage', 'The client struggled to grow market share and lacked a strong digital presence, while needing an immersive AR experience on a limited budget.');
-                localStorage.setItem('projectSolution_storage', 'Created an easy-to-use AR application focused on user-requested features. Integrated lead generation and brand awareness while connecting to the existing website.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/MyHouse_Mockup_sketch-1.png')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/myhouse_2.jpg')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/myhouse_3.jpg')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/myhouse_4.jpg')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/myhouse_5.jpg')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/myhouse_6.jpg')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/myhouse_7.jpg')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/myhouse_8.jpg')";
-                addDownloadableItem('assets/docs/MyHouse.pdf');
-                break;
-    
-            case "rentestate":
-                localStorage.setItem('projectTitle_storage', 'RentEstate');
-                localStorage.setItem('projectDescription_storage', 'User management application for commercial tenants.');
-                localStorage.setItem('projectProblem_storage', 'Managing commercial tenants was time-consuming and slow, with high call volumes and dependence on multiple external systems with different logins.');
-                localStorage.setItem('projectSolution_storage', 'Designed a user management application to digitize, merge, and streamline tenant processes. Introduced self-service tools and a user-management system to regulate access levels.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/rent_estate_1.jpg')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/rent_estate_2.jpg')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/rent_estate_3.jpg')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/rent_estate_4.jpg')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/rent_estate_5.jpg')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/rent_estate_6.jpg')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/rent_estate_7.jpg')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/rent_estate_8.jpg')";
-                addDownloadableItem('assets/docs/RentEstate.pdf');
-                break;
-    
-            case "femaleinvest":
-                localStorage.setItem('projectTitle_storage', 'Female Invest');
-                localStorage.setItem('projectDescription_storage', 'Financial learning community for female investors.');
-                localStorage.setItem('projectProblem_storage', 'Users had difficulty finding relevant information, the community page design lacked coherence with the app, and few users completed their profiles.');
-                localStorage.setItem('projectSolution_storage', 'Redesigned the app for clearer information access. Aligned community page design with the app, encouraging profile completion and engagement.');
-                document.getElementById("project_image_1").style.backgroundImage = "url('assets/img/female_invest_1.png')";
-                document.getElementById("project_image_2").style.backgroundImage = "url('assets/img/female_invest_2.png')";
-                document.getElementById("project_image_3").style.backgroundImage = "url('assets/img/female_invest_3.png')";
-                document.getElementById("project_image_4").style.backgroundImage = "url('assets/img/female_invest_4.png')";
-                document.getElementById("project_image_5").style.backgroundImage = "url('assets/img/female_invest_5.png')";
-                document.getElementById("project_image_6").style.backgroundImage = "url('assets/img/female_invest_6.png')";
-                document.getElementById("project_image_7").style.backgroundImage = "url('assets/img/female_invest_7.png')";
-                document.getElementById("project_image_8").style.backgroundImage = "url('assets/img/female_invest_8.png')";
-                addDownloadableItem('assets/docs/FemaleInvest.pdf');
-                break;
-    
-            default:
-                break;
+        var solution = document.getElementById('projectSolution');
+        solution.innerHTML = '';
+        if (data.solution) {
+            var list = document.createElement('ul');
+            data.solution.split('.').forEach(function (line) {
+                var text = line.trim();
+                if (!text) return;
+                var item = document.createElement('li');
+                item.textContent = text;
+                list.appendChild(item);
+            });
+            solution.appendChild(list);
         }
-    
-        // Update modal content
-        document.getElementById("projectTitle").innerHTML = localStorage.getItem('projectTitle_storage');
-        document.getElementById("projectDescription").innerHTML = localStorage.getItem('projectDescription_storage');
-        document.getElementById("projectProblem").innerHTML = localStorage.getItem('projectProblem_storage');
-        // document.getElementById("projectSolution").innerHTML = localStorage.getItem('projectSolution_storage');
-        document.getElementById("projectSolution").innerHTML = '<ul>' + localStorage.getItem('projectSolution_storage').split('.').filter(x=>x.trim()).map(x=>`<li>${x.trim()}</li>`).join('') + '</ul>';
+
+        ['downloadable_project', 'downloadable_project_mobile'].forEach(function (id) {
+            var link = document.getElementById(id);
+            if (!link) return;
+            if (data.details) {
+                link.href = data.details;
+                link.style.display = 'inline-block';
+                link.removeAttribute('aria-hidden');
+            } else {
+                link.href = '#';
+                link.style.display = 'none';
+                link.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        buildGallery(data);
+
+        var panel = document.querySelector('#galleryModal .left');
+        if (panel) panel.scrollTop = 0;
     }
-    
+
+    (function bindGalleryControls() {
+        var prev = document.getElementById('projectPrev');
+        var next = document.getElementById('projectNext');
+        var gallery = document.getElementById('projectGallery');
+        if (!prev || !next || !gallery) return;
+
+        prev.addEventListener('click', function () { setGallerySlide(galleryState.index - 1); });
+        next.addEventListener('click', function () { setGallerySlide(galleryState.index + 1); });
+
+        gallery.addEventListener('mouseenter', function () { clearTimeout(galleryState.timer); });
+        gallery.addEventListener('mouseleave', function () { scheduleGalleryAdvance(4000); });
+
+        gallery.addEventListener('focusin', function () { clearTimeout(galleryState.timer); });
+        gallery.addEventListener('focusout', function (event) {
+            if (!gallery.contains(event.relatedTarget)) scheduleGalleryAdvance(4000);
+        });
+
+        gallery.addEventListener('touchstart', function (event) {
+            galleryState.touchX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        gallery.addEventListener('touchend', function (event) {
+            if (galleryState.touchX === null) return;
+            var delta = event.changedTouches[0].clientX - galleryState.touchX;
+            galleryState.touchX = null;
+            if (Math.abs(delta) > 40) setGallerySlide(galleryState.index + (delta < 0 ? 1 : -1));
+        }, { passive: true });
+
+        document.addEventListener('keydown', function (event) {
+            var modal = document.getElementById('galleryModal');
+            if (!modal || !modal.classList.contains('show')) return;
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                setGallerySlide(galleryState.index + 1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                setGallerySlide(galleryState.index - 1);
+            }
+        });
+
+        if (window.jQuery) {
+            jQuery('#galleryModal')
+                .on('hidden.bs.modal', function () { clearTimeout(galleryState.timer); })
+                .on('shown.bs.modal', function () { scheduleGalleryAdvance(6500); });
+        }
+    })();
+
 
     
         
     
+
+// Contact card: copy email address (fallback for visitors without a mail app)
+(function () {
+    var btn = document.querySelector('.contact-card__copy');
+    if (!btn) return;
+    var label = btn.textContent;
+    var timer = null;
+    var done = function () {
+        btn.textContent = 'Copied \u2713';
+        btn.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            btn.textContent = label;
+            btn.classList.remove('is-copied');
+        }, 2000);
+    };
+    var legacyCopy = function (text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+    };
+    btn.addEventListener('click', function () {
+        var email = btn.getAttribute('data-email');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () { legacyCopy(email); });
+        } else {
+            legacyCopy(email);
+        }
+    });
+})();
+
+// Contact form: send through Formspree without leaving the page
+(function () {
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+    var status = document.getElementById('contactStatus');
+    var sendBtn = form.querySelector('.contact-modal__send');
+    var setStatus = function (msg, kind) {
+        status.textContent = msg || '';
+        status.className = 'contact-modal__status' + (kind ? ' is-' + kind : '');
+    };
+    form.addEventListener('submit', function (e) {
+        if (!window.fetch || !window.FormData) return; // very old browser: let the normal post happen
+        e.preventDefault();
+        setStatus('Sending\u2026', 'pending');
+        sendBtn.disabled = true;
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+            if (res.ok) {
+                form.reset();
+                setStatus('Thanks! Your message is on its way. I\u2019ll get back to you soon.', 'ok');
+                return;
+            }
+            return res.json().then(function (data) {
+                var msg = data && data.errors && data.errors[0] && data.errors[0].message;
+                throw { formspree: true, message: msg || 'The form service rejected that.' };
+            }, function () {
+                throw { formspree: true, message: 'The form service rejected that.' };
+            });
+        }).catch(function (err) {
+            var msg = err && err.formspree ? err.message : 'Sorry, that didn\u2019t go through.';
+            setStatus(msg.replace(/[.!?]*$/, '.') + ' You can also email me at aadrianswe@gmail.com.', 'error');
+        }).then(function () {
+            sendBtn.disabled = false;
+        });
+    });
+    if (window.jQuery) {
+        jQuery('#contactModal').on('shown.bs.modal', function () {
+            var first = document.getElementById('contactName');
+            if (first) first.focus();
+        }).on('hidden.bs.modal', function () {
+            setStatus('');
+        });
+    }
+})();
