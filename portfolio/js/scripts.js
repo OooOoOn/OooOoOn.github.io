@@ -333,10 +333,10 @@ const common = {
       const claudeDemo = document.getElementById('claudeDemo');
       if (claudeDemo) {
           const filenames = {
-              stellaris: 'colony_view.gui — Claude',
-              victoria: 'state_view.gui — Claude',
-              eu5: 'province_view.gui — Claude',
-              figma: 'Colony Panel.fig — Figma'
+              stellaris: 'colony_view.gui â€” Claude',
+              victoria: 'state_view.gui â€” Claude',
+              eu5: 'province_view.gui â€” Claude',
+              figma: 'Colony Panel.fig â€” Figma'
           };
           const filenameEl = document.getElementById('demoFilename');
           const switchBtns = claudeDemo.querySelectorAll('.demo-switch-btn');
@@ -486,11 +486,11 @@ const common = {
             details: '',
             images: [
                 { src: 'assets/img/stellaris_ui_1.jpg', caption: 'Colony view \u2014 planet summary and build queue', focus: 'left center' },
-                { src: 'assets/img/stellaris_ui_2.jpg', caption: 'Databank \u2014 searchable concepts and articles', focus: '5% 50%' },
+                { src: 'assets/img/stellaris_ui_2.jpg', caption: 'Databank \u2014 searchable concepts and articles', focus: '0% 50%', size: '108% auto' },
                 { src: 'assets/img/stellaris_ui_3.jpg', caption: 'Government \u2014 council, agendas and edicts', focus: '26% 50%' },
                 { src: 'assets/img/stellaris_ui_4.jpg', caption: 'Espionage \u2014 spy network operations and assets', focus: '16% 50%' },
                 { src: 'assets/img/stellaris_ui_5.jpg', caption: 'Archaeology \u2014 excavation site and log', focus: '71% 50%' },
-                { src: 'assets/img/stellaris_ui_6.jpg', caption: 'Colonization \u2014 species, designation and districts', focus: '30% 50%' },
+                { src: 'assets/img/stellaris_ui_6.jpg', caption: 'Colonization \u2014 species, designation and districts', focus: '0% 50%', size: '108% auto' },
                 { src: 'assets/img/stellaris_ui_7.jpg', caption: 'Star system \u2014 The Unbidden event', focus: 'center' },
                 { src: 'assets/img/stellaris_ui_8.jpg', caption: 'Galaxy map \u2014 empire borders and navigation', focus: 'right center' }
             ]
@@ -745,6 +745,7 @@ const common = {
             slide.setAttribute('data-src', image.src);
             slide.setAttribute('data-caption', image.caption || '');
             slide.style.backgroundPosition = image.focus || '50% 50%';
+            if (image.size) slide.style.backgroundSize = image.size;
             slide.setAttribute('role', 'group');
             slide.setAttribute('aria-roledescription', 'slide');
             slide.setAttribute('aria-label', (i + 1) + ' of ' + images.length + (image.caption ? ': ' + image.caption : ''));
