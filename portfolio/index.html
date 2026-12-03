@@ -44,6 +44,9 @@
 					<a class="nav-link js-scroll-trigger" href="#about">About</a>
 				</li>
 				<li class="nav-item">
+					<a class="nav-link js-scroll-trigger" href="#projects">Work</a>
+				</li>
+				<li class="nav-item">
 					<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
 				</li>
 			</ul>
@@ -116,19 +119,21 @@
 					<span class="logo firstName">Recent</span>
 					<span class="logo lastName">Experience</span>
 				</div>
-				<div class="exp-entry FadeInSegment">
-					<span class="exp-year">2023&mdash;</span>
-					<div class="exp-role"><b>UX Designer / UI Programmer</b> &mdash; Paradox Interactive</div>
-					<div class="tag-row">
-						<span class="tag-pill">Europa Universalis V</span>
-						<span class="tag-pill">Stellaris</span>
-						<span class="tag-pill">Victoria 3</span>
-						<span class="tag-pill">Unannounced</span>
+				<div class="exp-list">
+					<div class="exp-entry FadeInSegment">
+						<span class="exp-year">2023&mdash;</span>
+						<div class="exp-role"><b>UX Designer / UI Programmer</b> &mdash; Paradox Interactive</div>
+						<div class="tag-row">
+							<span class="tag-pill">Europa Universalis V</span>
+							<span class="tag-pill">Stellaris</span>
+							<span class="tag-pill">Victoria 3</span>
+							<span class="tag-pill">Unannounced</span>
+						</div>
 					</div>
-				</div>
-				<div class="exp-entry FadeInSegment mt-4">
-					<span class="exp-year">2022</span>
-					<div class="exp-role"><b>UX Designer</b> &mdash; Adesso Denmark <span class="text-white-50">(consultant)</span></div>
+					<div class="exp-entry FadeInSegment mt-4">
+						<span class="exp-year">2022</span>
+						<div class="exp-role"><b>UX Designer</b> &mdash; Adesso Denmark <span class="text-white-50">(consultant)</span></div>
+					</div>
 				</div>
 			</div>
 
@@ -139,7 +144,7 @@
 				</div>
 				<p class="text-white-50 FadeInSegment mb-4">Want the full breakdown of roles, tools and titles?</p>
 				<div class="active" id="wrap-cta2">
-					<a href="assets/docs/Jon_Olsson_-_UX_Designer__UI_Programmer.pdf" id="cta2" download="Jon_Olsson_CV.pdf" rel="noreferrer" target="_blank">Download CV</a>
+					<a href="assets/docs/Jon_Olsson_-_UX_Designer__UI_Programmer.pdf" id="cta2" download="Jon_Olsson_CV.pdf" rel="noreferrer" target="_blank">Download CV <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
 				</div>
 			</div>
 		</div>
@@ -149,7 +154,7 @@
 					<span class="logo firstName">AI</span>
 					<span class="logo lastName">in Daily Workflow</span>
 				</div>
-				<p class="text-white-50 FadeInSegment">Over the past year I've folded AI into my everyday workflow rather than treating it as a separate tool. Claude now sits alongside my usual design process — I still make the calls, I just get to a working screen a lot faster.</p>
+				<p class="text-white-50 FadeInSegment claude-hero__intro">Over the past year I've folded AI into my everyday workflow rather than treating it as a separate tool. Claude now sits alongside my usual design process. I still make the calls, I just get to a working screen a lot faster.</p>
 			</div>
 			<div class="col-12 col-lg-7 claude-hero__demo">
 				<div class="claude-demo" id="claudeDemo">
@@ -375,9 +380,14 @@
 			<div class="col-11 text-center text-lg-left">
 			<!--<div class="col-11 mt-5 featured-text text-center text-lg-left">-->
 				<div class="col-11 mt-5 text-center text-lg-left"></div>
-				<div class="headline pb-0 mb-5">
+				<div class="headline pb-0 mb-3">
 					<span class="logo firstName">The</span>
 					<span class="logo lastName">Portfolio</span>
+				</div>
+				<div class="slider-chrome" aria-hidden="true">
+					<span class="slider-chrome__label">Project</span>
+					<span class="slider-chrome__count"><span class="slider-chrome__current">01</span> / <span class="slider-chrome__total">09</span></span>
+					<span class="slider-chrome__track"><span class="slider-chrome__fill"></span></span>
 				</div>
 				<!--<h4>Portfolio</h4>
 				<p class="text-black-50 mb-0">Showcasing some of my recent work.</p>-->
@@ -385,8 +395,8 @@
 		</div>
 		<div class="slider">
 			<div class="nav">
-			<div class="next"></div>
-			<div class="prev"></div>
+			<button class="prev" type="button" aria-label="Previous project"></button>
+			<button class="next" type="button" aria-label="Next project"></button>
 			<div class="explore-btn mt-5" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery()'>VIEW CASE</div>
 			</div>
 			<div class="item is-active">
@@ -556,11 +566,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-					<div class="wrap project-title">Stellaris</div>
-				</div>
-				<div class="content">
-					<div class="test">UX for fast-paced interstellar strategy.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Stellaris</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">01</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 12.5%"></span></span>
+						</div>
+						<div class="test">UX for fast-paced interstellar strategy.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/stellaris_1.gif"/></div>
@@ -580,11 +594,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-					<div class="wrap project-title">Europa Universalis V</div>
-				</div>
-				<div class="content mt-2">
-					<div class="test mt-5 mb-4">UX for complex grand strategy.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Europa Universalis V</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">02</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 25%"></span></span>
+						</div>
+						<div class="test">UX for complex grand strategy.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
@@ -601,11 +619,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-					<div class="wrap project-title">RentEstate</div>
-				</div>
-				<div class="content">
-					<div class="test">User management application for commercial tenants.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">RentEstate</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">03</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 37.5%"></span></span>
+						</div>
+						<div class="test">User management application for commercial tenants.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
@@ -622,10 +644,14 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-					<div class="wrap project-title">MyHouse</div>
-				</div>
-				<div class="content">
-				<div class="test">AR shopping application for doors and windows.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">MyHouse</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">04</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 50%"></span></span>
+						</div>
+						<div class="test">AR shopping application for doors and windows.</div>
+					</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
@@ -643,11 +669,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-				<div class="wrap project-title">Kangerluk</div>
-				</div>
-				<div class="content">
-					<div class="test mt-3">AR educational tool for the Greenlandic flora and fauna.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Kangerluk</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">05</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 62.5%"></span></span>
+						</div>
+						<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/kangerluk_6.jpg"/></div>
@@ -664,11 +694,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-				<div class="wrap project-title">Luminaires Localizator</div>
-				</div>
-				<div class="content">
-					<div class="test mt-5 mb-1">3D scan and mapping software to manage tunnel lighting systems.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Luminaires Localizator</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">06</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 75%"></span></span>
+						</div>
+						<div class="test">3D scan and mapping software to manage tunnel lighting systems.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/signify_1.jpg"/></div>
@@ -685,11 +719,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-				<div class="wrap project-title">Carelyo</div>
-				</div>
-				<div class="content">
-					<div class="test">Healthcare application intended for Sub-Saharan Africa.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Carelyo</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">07</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 87.5%"></span></span>
+						</div>
+						<div class="test">Healthcare application intended for Sub-Saharan Africa.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/carelyo_1.jpg"/></div>
@@ -706,11 +744,15 @@
 			</div>
 			<div class="item is-active">
 				<div class="content">
-				<div class="wrap project-title">Female Invest</div>
-				</div>
-				<div class="content">
-					<div class="test">Financial learning community for female investors.</div>
+					<div class="project-heading">
+						<div class="wrap project-title">Female Invest</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">08</span> / 08</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 100%"></span></span>
+						</div>
+						<div class="test">Financial learning community for female investors.</div>
 					</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
 						<div class="img img-1"><img src="assets/img/female_invest_1.png"/></div>

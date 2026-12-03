@@ -78,6 +78,22 @@ const common = {
         const nextBtn = slider.querySelector(".slider .nav .next");
         const prevBtn = slider.querySelector(".slider .nav .prev");
         const items = slider.querySelectorAll(".slider .item");
+        const chromeRoot = slider.closest("#desktop") || slider;
+        const chromeCurrent = chromeRoot.querySelector(".slider-chrome__current");
+        const chromeTotal = chromeRoot.querySelector(".slider-chrome__total");
+        const chromeFill = chromeRoot.querySelector(".slider-chrome__fill");
+
+        function padCount(value) {
+            return String(value).padStart(2, "0");
+        }
+
+        function updateChrome(index) {
+            if (chromeTotal) chromeTotal.textContent = padCount(items.length);
+            if (chromeCurrent) chromeCurrent.textContent = padCount(index + 1);
+            if (chromeFill) chromeFill.style.width = ((index + 1) / items.length) * 100 + "%";
+        }
+
+        updateChrome(0);
     
         let current = 0;
     
@@ -244,6 +260,7 @@ const common = {
             currentItem.classList.remove("is-active");
             newItem.classList.add("is-active");
             current = newIndex;
+            updateChrome(newIndex);
             isPlaying = false;
         }
     

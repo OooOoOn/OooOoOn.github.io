@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visual Preview</title>
+<base href="/">
+<style>html,body{margin:0;padding:0;overflow:hidden;background:#111}#frame{border:0;display:block}</style>
+</head>
+<body>
+<iframe src="/index.html" id="frame"></iframe>
+<script>
+  var params = new URLSearchParams(location.search);
+  var section = params.get('section') || '';
+  var offset = parseInt(params.get('offset') || '0', 10);
+  var w = parseInt(params.get('w') || '0', 10);
+  var h = parseInt(params.get('h') || '0', 10);
+  var frame = document.getElementById('frame');
+  frame.style.width = (w || window.innerWidth) + 'px';
+  frame.style.height = (h || window.innerHeight) + 'px';
+  frame.addEventListener('load', function () {
+    var win = this.contentWindow;
+    setTimeout(function () {
+      try {
+        win.document.head.insertAdjacentHTML('beforeend', '<style>*{animation:none!important}.FadeInSegment{opacity:1!important;transform:none!important;transition:none!important}.logo{opacity:1!important}.fade{opacity:1!important}</style>');
+        if (params.get('shrunk') === '1') {
+          win.document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important}</style>');
+          win.document.getElementById('mainNav').classList.add('navbar-shrink');
+        }
+        if (params.get('noblur') === '1') {
+          win.document.head.insertAdjacentHTML('beforeend', '<style>#mainNav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>');
+        }
+        if (params.get('navmid') === '1') {
+          win.document.head.insertAdjacentHTML('beforeend', '<style>#mainNav{background-color:rgba(24,30,30,.36)!important}#mainNav::before{opacity:.5!important}</style>');
+          win.document.getElementById('mainNav').classList.add('navbar-shrink');
+        }
+        win.document.documentElement.style.scrollBehavior = 'auto';
+        var target = 0;
+        if (section) {
+          var el = win.document.getElementById(section);
+          if (el) target = el.getBoundingClientRect().top + win.pageYOffset;
+        }
+        target += offset;
+        if (params.get('navtest') === '1') {
+          target = parseInt(params.get('navy') || '150', 10);
+        }
+        win.scrollTo(0, target);
+        setTimeout(function () {
+          var v = win.document.getElementById('background-video');
+          if (v) { v.play().catch(function () {}); }
+        }, 300);
+      } catch (e) { document.title = 'ERR ' + e.message; }
+    }, 400);
+  });
+</script>
+</body>
+</html>
