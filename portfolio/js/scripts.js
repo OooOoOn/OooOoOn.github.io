@@ -479,6 +479,30 @@ const common = {
         navbarCollapse();
         // Collapse the navbar when page is scrolled
         $(window).scroll(navbarCollapse);
+
+        // Flash the hero CTA label twice, first 2s after load, then every 10s
+        var heroCtas = document.querySelectorAll('.masthead .btn-one');
+        if (heroCtas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var promoteCta = function (btn) {
+                // Two quick blinks: short flash, tiny gap, second flash.
+                btn.classList.add('is-promoting');
+                window.setTimeout(function () { btn.classList.remove('is-promoting'); }, 260);
+                window.setTimeout(function () { btn.classList.add('is-promoting'); }, 360);
+                window.setTimeout(function () { btn.classList.remove('is-promoting'); }, 620);
+            };
+            var nudgeCta = function () {
+                var eligible = Array.prototype.filter.call(heroCtas, function (btn) {
+                    var rect = btn.getBoundingClientRect();
+                    var inView = rect.top < window.innerHeight && rect.bottom > 0;
+                    return inView && !btn.matches(':hover') && !btn.contains(document.activeElement);
+                });
+                eligible.forEach(promoteCta);
+            };
+            window.setTimeout(function () {
+                nudgeCta();
+                window.setInterval(nudgeCta, 10000);
+            }, 2000);
+        }
     })(jQuery); // End of use strict
 
     $(window).on('load', function(){
@@ -498,6 +522,9 @@ const common = {
         stellaris: {
             title: 'Stellaris',
             description: 'UX for fast-paced interstellar strategy.',
+            year: '2024\u20132025',
+            meta: ['UX / UI', 'PC', 'Strategy game'],
+            outcome: 'Reduced cognitive load and made the game easier to learn.',
             problem: 'Game had grown content-heavy, bombarding the player with information. Gameplay mechanics were difficult to learn for new players, with more being added.',
             solution: 'Reworked tutorial and overall early game flow. Redesigned several UI components. Reduced visual clutter and information overload. Refined spacing, readability, and visual consistency across existing interface. Designed two new features: Databank and Colonization',
             details: '',
@@ -515,6 +542,9 @@ const common = {
         europauniversalisv: {
             title: 'Europa Universalis V',
             description: 'UX for complex grand strategy.',
+            year: '2023\u20132025',
+            meta: ['UX / UI', 'PC', 'Grand strategy'],
+            outcome: 'Rebuilt hierarchy and navigation for one of grand strategy\u2019s densest interfaces.',
             problem: 'The interface struggled with low readability, cluttered UI, and inconsistent visual hierarchy, making navigation and interactions frustrating.',
             solution: 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Streamlined navigation for usability and flow. Optimized layouts by refining spacing and grouping content clearly.',
             details: '',
@@ -532,6 +562,9 @@ const common = {
         victoria3: {
             title: 'Victoria 3',
             description: 'UX for macro-economic simulation.',
+            year: '2026\u2013',
+            meta: ['UX / UI', 'PC', 'Simulation'],
+            outcome: 'Exposed hidden systems so players could understand cause and effect.',
             problem: 'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.',
             solution: 'Redesigned and implemented several UI components. Reworked visual hierarchy to improve readability. Exposed additional information for improved understanding. Optimized layouts by refining spacing and grouping content clearly.',
             details: '',
@@ -549,6 +582,9 @@ const common = {
         luminaireslocalizator: {
             title: 'Luminaires Localizator',
             description: '3D scan and mapping software to manage tunnel lighting systems.',
+            year: '2022',
+            meta: ['UX', 'AR', 'Enterprise'],
+            outcome: 'Turned a multi-engineer tunnel-lighting process into a single scan-and-map flow.',
             problem: 'The process of assembling or adjusting tunnel lighting systems was manual, time-consuming, and relied heavily on machinery and multiple engineers.',
             solution: 'Developed an AR application for engineers to scan, map, and configure tunnel lighting systems. Added digital ID tags to each unit to sync with the app.',
             details: 'assets/docs/Signify.pdf',
@@ -566,6 +602,9 @@ const common = {
         kangerluk: {
             title: 'Kangerluk',
             description: 'AR educational tool for the Greenlandic flora and fauna.',
+            year: '2022',
+            meta: ['UX', 'AR', 'Education'],
+            outcome: 'Made outdoor learning feel like a game instead of a worksheet.',
             problem: 'Students showed low engagement due to scattered, unformatted information and a lack of interactive teaching elements.',
             solution: 'Standardized educational content and structured tasks. Built an AR application with gaming elements, progressive leveling, and interactive indoor and outdoor assignments.',
             details: 'assets/docs/Kangerluk.pdf',
@@ -583,6 +622,9 @@ const common = {
         carelyo: {
             title: 'Carelyo',
             description: 'Healthcare application intended for Sub-Saharan Africa.',
+            year: '2022',
+            meta: ['UX', 'Mobile', 'Healthcare'],
+            outcome: 'Gave an older-device healthcare app a coherent, modular interface.',
             problem: 'The interface lacked coherence and structure, reflecting company vision rather than user needs, and was constrained by older phone models.',
             solution: 'Revamped the interface to improve coherence and usability. Implemented a standardized, modular design system tailored to older phone models and user needs.',
             details: 'assets/docs/Carelyo.pdf',
@@ -600,6 +642,9 @@ const common = {
         myhouse: {
             title: 'My House',
             description: 'AR shopping application for doors and windows.',
+            year: '2022',
+            meta: ['UX', 'AR', 'Commerce'],
+            outcome: 'Turned a limited-budget AR idea into a usable shopping flow.',
             problem: 'The client struggled to grow market share and lacked a strong digital presence, while needing an immersive AR experience on a limited budget.',
             solution: 'Created an easy-to-use AR application focused on user-requested features. Integrated lead generation and brand awareness while connecting to the existing website.',
             details: 'assets/docs/MyHouse.pdf',
@@ -617,6 +662,9 @@ const common = {
         rentestate: {
             title: 'RentEstate',
             description: 'User management application for commercial tenants.',
+            year: '2022',
+            meta: ['UX', 'Mobile', 'Prop-tech'],
+            outcome: 'Replaced slow, call-heavy tenant admin with self-service workflows.',
             problem: 'Managing commercial tenants was time-consuming and slow, with high call volumes and dependence on multiple external systems with different logins.',
             solution: 'Designed a user management application to digitize, merge, and streamline tenant processes. Introduced self-service tools and a user-management system to regulate access levels.',
             details: 'assets/docs/RentEstate.pdf',
@@ -634,6 +682,9 @@ const common = {
         femaleinvest: {
             title: 'Female Invest',
             description: 'Financial learning community for female investors.',
+            year: '2022',
+            meta: ['UX', 'Mobile', 'Fintech'],
+            outcome: 'Helped more users find the right content and finish their profiles.',
             problem: 'Users had difficulty finding relevant information, the community page design lacked coherence with the app, and few users completed their profiles.',
             solution: 'Redesigned the app for clearer information access. Aligned community page design with the app, encouraging profile completion and engagement.',
             details: 'assets/docs/FemaleInvest.pdf',
@@ -659,6 +710,78 @@ const common = {
     };
 
     var galleryPreloads = {};
+
+    function projectKeyFromCard(card) {
+        var titleEl = card.querySelector('.project-title');
+        if (!titleEl) return '';
+        var norm = function (value) {
+            return value.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        };
+        var wanted = norm(titleEl.textContent || '');
+        var keys = Object.keys(projectData);
+        for (var i = 0; i < keys.length; i++) {
+            if (norm(projectData[keys[i]].title) === wanted) return keys[i];
+        }
+        return '';
+    }
+
+    function fillProjectMeta(metaEl, outcomeEl, data) {
+        if (metaEl) {
+            metaEl.innerHTML = '';
+            var chips = [];
+            if (data.year) chips.push(data.year);
+            (data.meta || []).forEach(function (chip) { chips.push(chip); });
+            chips.forEach(function (text) {
+                var chip = document.createElement('div');
+                chip.className = 'project-meta__chip';
+                chip.textContent = text;
+                metaEl.appendChild(chip);
+            });
+            metaEl.hidden = chips.length === 0;
+        }
+        if (outcomeEl) {
+            outcomeEl.textContent = data.outcome || '';
+            var deliverable = outcomeEl.closest ? outcomeEl.closest('.project-deliverable') : null;
+            if (deliverable) {
+                deliverable.hidden = !data.outcome;
+            } else {
+                outcomeEl.hidden = !data.outcome;
+            }
+        }
+    }
+
+    function renderProjectCards() {
+        // Cards carry only the compact meta chips. The outcome line lives in
+        // the popup, so the slide stays quiet until someone opens the case.
+        var desktopItems = document.querySelectorAll('#desktop .slider .item');
+        Array.prototype.forEach.call(desktopItems, function (item) {
+            var data = projectData[projectKeyFromCard(item)];
+            if (!data) return;
+            var details = document.createElement('div');
+            details.className = 'content project-card-details';
+            var inner = document.createElement('div');
+            inner.className = 'project-card-details__inner';
+            var meta = document.createElement('div');
+            meta.className = 'project-meta';
+            fillProjectMeta(meta, null, data);
+            inner.appendChild(meta);
+            details.appendChild(inner);
+            item.appendChild(details);
+        });
+
+        var headings = document.querySelectorAll('#mobile .project-heading');
+        Array.prototype.forEach.call(headings, function (heading) {
+            var data = projectData[projectKeyFromCard(heading)];
+            if (!data) return;
+            var btn = heading.querySelector('.explore-btn');
+            var meta = document.createElement('div');
+            meta.className = 'project-meta';
+            fillProjectMeta(meta, null, data);
+            heading.insertBefore(meta, btn);
+        });
+    }
+
+    renderProjectCards();
 
     function getActiveProjectKey() {
         var el = document.querySelector('#desktop .slider .item.is-active .project-title') ||
@@ -794,6 +917,7 @@ const common = {
         document.getElementById('projectTitle').textContent = data.title;
         document.getElementById('projectDescription').textContent = data.description;
         document.getElementById('projectProblem').textContent = data.problem;
+        fillProjectMeta(document.getElementById('projectMeta'), document.getElementById('projectOutcome'), data);
 
         var solution = document.getElementById('projectSolution');
         solution.innerHTML = '';
@@ -871,8 +995,17 @@ const common = {
 
         if (window.jQuery) {
             jQuery('#galleryModal')
-                .on('hidden.bs.modal', function () { clearTimeout(galleryState.timer); })
-                .on('shown.bs.modal', function () { scheduleGalleryAdvance(6500); });
+                .on('hidden.bs.modal', function () {
+                    clearTimeout(galleryState.timer);
+                    this.classList.remove('is-revealed');
+                })
+                .on('shown.bs.modal', function () {
+                    scheduleGalleryAdvance(6500);
+                    // Replay the overview + workflow draw-in each time it opens.
+                    this.classList.remove('is-revealed');
+                    void this.offsetWidth;
+                    this.classList.add('is-revealed');
+                });
         }
     })();
 

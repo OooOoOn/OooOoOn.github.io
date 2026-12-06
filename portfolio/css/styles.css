@@ -166,7 +166,14 @@ html {
     top: 0; left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0,0,0,0.2);  /* adjust darkness: 0.2–0.7 */
+    /* One full-width cinematic fade: the top of the scene is darkened and
+       softly blurred, resolving to the crisp, bright room further down.
+       Vertical-only so there are no patch edges or visible cut-offs. */
+    background: linear-gradient(to bottom, rgba(12, 11, 10, 0.68) 0%, rgba(12, 11, 10, 0.50) 16%, rgba(12, 11, 10, 0.22) 36%, rgba(12, 11, 10, 0.06) 50%, rgba(12, 11, 10, 0) 64%);
+    -webkit-backdrop-filter: blur(4px) saturate(1.04);
+    backdrop-filter: blur(4px) saturate(1.04);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 66%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 66%);
     z-index: -1;
 }
 
@@ -199,6 +206,7 @@ html {
 	font-size: clamp(2.5rem, -4.6rem + 17.86vw, 6.5rem);
 	letter-spacing: 0.8rem;
 	margin-bottom: 0;
+	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .masthead h2 {
@@ -210,12 +218,50 @@ html {
 }
 
 .masthead h4 {
-	background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.5));
-	width: 250px;
+	/* Keep the cream plates, but faded back so they support the text without
+	   reading as solid buttons. */
+	background: rgba(250, 247, 241, 0.78);
+	width: 280px;
+	padding: 0.1rem 0;
 	text-align: center;
 	margin-left: auto;
 	margin-right: auto;
 	box-sizing: border-box;
+	box-shadow: none;
+}
+
+/* The empty typewriter placeholder is a spacer; it should not show a glow. */
+.masthead h4.typewriter:empty {
+	background: none;
+	box-shadow: none;
+}
+
+/* Tablet: give the name and role labels more air below the nav, while
+   keeping the name, role plates and CTA in one tight, readable stack. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+	.masthead {
+		min-height: 40rem;
+	}
+
+	.masthead .hero-copy h4 {
+		margin-top: 0.3rem !important;
+		margin-bottom: 0.3rem !important;
+	}
+
+	/* Trim the tall empty spacer row that sat between the roles and CTA. */
+	.masthead .hero-copy .row {
+		margin-top: 1.25rem !important;
+		margin-bottom: 0 !important;
+	}
+
+	.masthead .hero-copy .empty-spacing {
+		margin-bottom: 2rem;
+	}
+
+	.masthead .hero-copy .btn-one {
+		margin-top: 0 !important;
+		margin-bottom: 1.75rem !important;
+	}
 }
 
 .masthead h5 {
@@ -621,7 +667,7 @@ mark,
 }
 
 .blockquote-footer::before {
-	content: "— ";
+	content: "â€”Â ";
 }
 
 .img-fluid {
@@ -11201,7 +11247,6 @@ body {
 	padding-top: 8rem;
 	padding-bottom: 6rem;
 	background-color: #0a0908; 
-	box-shadow: 0 -80px 140px rgba(24, 34, 32, 0.94);
 
     /* Gradient colors */
     background: linear-gradient(-45deg, #120b0e, #223c3a, #120b0e, #223c3a);
@@ -12656,6 +12701,9 @@ i {
 .masthead .btn-one {
 	background: #0b0d0c;
 	border-radius: 2px;
+	/* Match the Download CV button's outer height (57.6px at the base 16px). */
+	height: 3.6rem;
+	line-height: 3.6rem;
 	letter-spacing: 0.12em;
 	font-weight: 700;
 	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
@@ -12696,6 +12744,22 @@ i {
 
 .masthead .btn-one:hover i {
 	transform: translateX(3px);
+  }
+
+/* Unprompted CTA prompt: twice, 2s after load and then every 10 seconds,
+   the label and arrow react.
+   JS toggles .is-promoting. The button chrome itself never changes: same
+   background, border, shadow and position. Only the text flashes to sand and
+   the arrow nudges, so the pulse reads as a wink rather than a blinking box. */
+.masthead .btn-one.is-promoting span,
+.masthead .btn-one.is-promoting a {
+	color: var(--sand);
+	transition-duration: 0.12s;
+  }
+
+.masthead .btn-one.is-promoting i {
+	transform: translateX(3px);
+	transition-duration: 0.12s;
   }
 
 .FadeInSegment {
@@ -12879,6 +12943,16 @@ mark {
 	grid-row-gap: 32px;
 	transform: rotate(-20deg);
 	opacity: 0.65;
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  }
+
+/* Desktop: a gentle push-in on the tilted collage makes the work feel alive
+   without fighting the slide transition (which animates the child images). */
+@media (hover: hover) and (min-width: 992px) {
+	.slider .item.is-active .imgs:hover .grid {
+		transform: rotate(-20deg) scale(1.035);
+		opacity: 0.78;
+	}
   }
 
 .slider .item {
@@ -12975,6 +13049,51 @@ mark {
 	text-align: justify;
   }
 
+/* ------------------------------------------------------------------
+   Project cards: meta chips + one-line outcome
+   Shared by the desktop slider, stacked mobile cards and the popup.
+   ------------------------------------------------------------------ */
+.project-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+  }
+
+.project-meta[hidden],
+.project-outcome[hidden] {
+	display: none;
+  }
+
+.project-meta__chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.32rem 0.62rem;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 999px;
+	background: rgba(10, 9, 8, 0.34);
+	font-family: "Nunito", sans-serif;
+	font-size: 0.58rem;
+	font-weight: 700;
+	letter-spacing: 0.13em;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: rgba(255, 255, 255, 0.8);
+  }
+
+.project-outcome {
+	margin: 0.7rem 0 0;
+	max-width: 34rem;
+	font-family: "Nunito", sans-serif;
+	font-size: 0.95rem;
+	font-weight: 400;
+	line-height: 1.45;
+	color: rgba(255, 255, 255, 0.92);
+	text-shadow: 0 1px 12px rgba(10, 9, 8, 0.75);
+  }
+
 .slider-chrome {
 	display: flex;
 	align-items: center;
@@ -13032,6 +13151,14 @@ mark {
 #mobile .project-heading .test {
 	margin-top: 1.25rem;
 	margin-bottom: 0;
+	margin-left: 1rem;
+	margin-right: 1rem;
+	text-align: center;
+  }
+
+#mobile .project-heading .project-meta {
+	margin-top: 1.1rem;
+	justify-content: center;
   }
 
 .project-index {
@@ -13071,6 +13198,168 @@ mark {
 	height: 2px;
 	background: var(--sand);
 	box-shadow: 0 0 10px rgba(230, 201, 154, 0.45);
+  }
+
+/* Below desktop, use the stacked project list so titles, counters and the
+   VIEW CASE button share one flow and cannot overlap. */
+@media (max-width: 991px) {
+	#desktop {
+		display: none;
+	}
+
+	#mobile {
+		display: block;
+	}
+
+	/* Cards no longer need the per-project 01 / 09 counter. */
+	#mobile .project-index {
+		display: none;
+	}
+
+	#mobile .project-title {
+		font-size: 3rem;
+	}
+
+	#mobile .slider .item .imgs {
+		position: initial;
+		width: 100%;
+		padding-top: 0;
+		height: 75vh;
+	}
+
+	/* Tablet: match the centered headline/paragraph used across About */
+	.claude-hero__text {
+		text-align: center;
+	}
+
+	.claude-hero__text .headline {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.claude-hero__intro {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.about-section p.claude-hero__intro {
+		text-align: center;
+	}
+  }
+
+/* Phones: keep the AI block left-aligned with the stacked project slides,
+   and drop the per-project index from the list. */
+@media (max-width: 575px) {
+	.claude-hero__text {
+		text-align: left;
+	}
+
+	.claude-hero__text .headline {
+		margin-left: 0;
+		margin-right: auto;
+	}
+
+	.claude-hero__intro {
+		margin-left: 0;
+		margin-right: auto;
+	}
+
+	.about-section p.claude-hero__intro {
+		text-align: left;
+	}
+  }
+
+#mobile .project-heading .explore-btn {
+	position: static;
+	display: inline-block;
+	width: auto;
+	min-width: 9.5em;
+	margin-top: 1.75rem;
+	padding: 0.95rem 1.6rem;
+	border: solid 2px rgba(255, 255, 255, 0.85);
+	background: rgba(10, 9, 8, 0.35);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: #ffffff;
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.16em;
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+#mobile .project-heading .explore-btn:hover {
+	color: #1b150b;
+	background: var(--sand);
+	border-color: var(--sand);
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px rgba(230, 201, 154, 0.22);
+  }
+
+/* Narrow screens: give the Figma demo room, and move its chat below the
+   canvas so none of the copy is clipped off the right edge. */
+@media (max-width: 620px) {
+	.claude-demo .demo-content.is-selected[data-game="figma"] {
+		flex-wrap: wrap;
+	}
+
+	.claude-demo .demo-content[data-game="figma"] .figma-lib {
+		display: none;
+	}
+
+	.claude-demo .demo-content[data-game="figma"] .figma-canvas {
+		flex: 1 0 100%;
+		padding: 26px 16px 42px;
+	}
+
+	.claude-demo .demo-content[data-game="figma"] .figma-chat {
+		position: static;
+		top: auto;
+		left: auto;
+		flex: 1 0 calc(100% - 24px);
+		width: auto;
+		margin: 0 12px 12px;
+		transform: none;
+	}
+
+	/* Code demo: wrap the generated lines instead of scrolling sideways, and
+	   reveal them top-to-bottom rather than typing across the frame. */
+	.claude-demo .demo-content .code-pane {
+		overflow-x: hidden;
+		font-size: 10px;
+	}
+
+	.claude-demo .code-pane .reveal-inner {
+		white-space: normal !important;
+		overflow: visible !important;
+		max-width: 100% !important;
+		overflow-wrap: anywhere;
+		animation: none !important;
+	}
+
+	.claude-demo .code-line {
+		overflow-wrap: anywhere;
+	}
+
+	.demo-content.run .code-line {
+		animation: codeLineIn 0.4s ease both;
+	}
+
+	.demo-content.run .l1 { animation-delay: 0.2s; }
+	.demo-content.run .l2 { animation-delay: 0.55s; }
+	.demo-content.run .l3 { animation-delay: 0.9s; }
+	.demo-content.run .l4 { animation-delay: 1.35s; }
+	.demo-content.run .l5 { animation-delay: 1.8s; }
+	.demo-content.run .l6 { animation-delay: 2.25s; }
+	.demo-content.run .l7 { animation-delay: 2.7s; }
+	.demo-content.run .l8 { animation-delay: 3.15s; }
+  }
+
+@keyframes codeLineIn {
+	from { opacity: 0; transform: translateY(5px); }
+	to { opacity: 1; transform: translateY(0); }
   }
 
 .slider .nav .next,
@@ -13186,6 +13475,43 @@ mark {
 	opacity: 0;
 	pointer-events: none;
   }
+
+/* Desktop: the meta chips sit directly under the project tagline and above
+   the VIEW CASE button, so the facts read as part of the project description. */
+@media (min-width: 992px) {
+	.slider .item .project-card-details {
+		z-index: 3;
+		top: calc(50% + 0.9rem);
+		bottom: auto;
+		left: 50%;
+		width: min(42rem, calc(100% - 4rem));
+		height: auto;
+		display: block;
+		transform: translateX(-50%);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.45;
+		pointer-events: none;
+	}
+
+	.slider .item .project-card-details__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.slider .item .project-card-details .project-meta {
+		justify-content: center;
+	}
+}
+
+/* Very short windows: the stack would crowd the CTA, so drop the footer. */
+@media (min-width: 992px) and (max-height: 600px) {
+	.slider .item .project-card-details {
+		display: none;
+	}
+}
 
 .exp-entry {
 	position: relative;
@@ -15701,6 +16027,11 @@ li.prev2 {
 		padding: 0;
 	}
 
+	/* Pull the portfolio button up a little by trimming the empty spacer row. */
+	.masthead .hero-copy .empty-spacing {
+		margin-bottom: 6rem;
+	}
+
 	.masthead .name {
 		/* padding: 0.75rem 0.5rem 0.5rem 1.25rem; */
 		padding-left: 1rem;
@@ -16074,15 +16405,112 @@ li.prev2 {
 	float: none;
 	width: 50%;
 	height: 100%;
-	padding: 2.5rem 2.75rem;
+	padding: 2.25rem 2.5rem 1.6rem;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: flex-start;
 	overflow-y: auto;
 }
 
+/* Auto margins centre the panel when it fits, yet let it scroll from the top
+   when the copy is taller than the modal (the added meta line can push it). */
 #galleryModal .left > div {
 	display: block;
+	margin: auto 0;
+}
+
+/* Keep the copy compact enough that the workflow strip stays in view. */
+#galleryModal .description {
+	padding-top: 0.55rem;
+	padding-bottom: 0.3rem;
+}
+
+#galleryModal .project-meta {
+	margin-top: 0.9rem;
+	gap: 0.35rem;
+}
+
+#galleryModal .project-meta__chip {
+	border-color: rgba(20, 18, 14, 0.22);
+	background: rgba(20, 18, 14, 0.03);
+	color: rgba(20, 18, 14, 0.68);
+}
+
+#galleryModal .project-outcome {
+	margin-top: 0.8rem;
+	max-width: 30rem;
+	font-size: 0.98rem;
+	line-height: 1.5;
+	color: rgba(20, 18, 14, 0.78);
+	text-shadow: none;
+}
+
+/* Deliverable: the payoff of the case, so it gets a tinted callout, a check
+   badge and a heavier line than the Problems / Contributions copy. */
+#galleryModal .project-deliverable {
+	margin-top: 0.7rem;
+	padding: 0.8rem 1.05rem 0.85rem;
+	border: 1px solid rgba(205, 176, 131, 0.55);
+	border-left: 4px solid var(--sand-deep);
+	border-radius: 5px;
+	background: linear-gradient(90deg, rgba(230, 201, 154, 0.3), rgba(230, 201, 154, 0.12));
+	box-shadow: 0 8px 20px rgba(60, 46, 24, 0.08);
+}
+
+#galleryModal .project-deliverable[hidden] {
+	display: none;
+}
+
+#galleryModal .project-deliverable__head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.35rem;
+}
+
+#galleryModal .project-deliverable__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.35rem;
+	height: 1.35rem;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--sand-deep);
+	color: #1b150b;
+	font-size: 0.62rem;
+	letter-spacing: normal;
+	text-transform: none;
+	box-shadow: 0 2px 6px rgba(205, 176, 131, 0.5);
+}
+
+#galleryModal .project-deliverable__label {
+	margin: 0;
+	font-family: "Nunito", sans-serif;
+	font-size: 0.62rem;
+	font-weight: 800;
+	letter-spacing: 0.18em;
+	line-height: 1;
+	text-transform: uppercase;
+	color: #6b5430;
+}
+
+#galleryModal .project-deliverable .project-outcome {
+	margin-top: 0;
+	max-width: none;
+	font-size: 1.02rem;
+	font-weight: 600;
+	line-height: 1.45;
+	color: #2b2113;
+}
+
+#galleryModal .modal-body h2 {
+	font-size: 2.25rem;
+}
+
+/* Let the deliverable callout breathe before the Problems heading. */
+#galleryModal .project-deliverable + h2 {
+	margin-top: 1.1rem;
 }
 
 #galleryModal .description__column--header,
@@ -16314,6 +16742,125 @@ li.prev2 {
 	display: none;
 }
 
+/* ------------------------------------------------------------------
+   Project overview: workflow timeline
+   The line, dots and labels draw in sequence when the modal opens.
+   ------------------------------------------------------------------ */
+#galleryModal .project-process {
+	margin-top: 0.6rem;
+	padding-top: 0.25rem;
+}
+
+#galleryModal .project-process__head {
+	font-family: "Nunito", sans-serif;
+	font-size: 0.62rem;
+	font-weight: 800;
+	letter-spacing: 0.24em;
+	line-height: 1;
+	text-transform: uppercase;
+	color: rgba(20, 18, 14, 0.42);
+	margin-bottom: 0.9rem;
+}
+
+#galleryModal .project-process__steps {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+}
+
+#galleryModal .project-process__step {
+	position: relative;
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+}
+
+/* Connector: from the previous dot's centre to this dot's centre. */
+#galleryModal .project-process__step::before {
+	content: "";
+	position: absolute;
+	top: 6px;
+	left: -50%;
+	width: 100%;
+	height: 1px;
+	background: rgba(20, 18, 14, 0.18);
+	transform: scaleX(1);
+	transform-origin: left center;
+}
+
+#galleryModal .project-process__step:first-child::before {
+	display: none;
+}
+
+#galleryModal .project-process__dot {
+	position: relative;
+	z-index: 1;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 2px solid #1b150b;
+	box-sizing: content-box;
+}
+
+#galleryModal .project-process__step:last-child .project-process__dot {
+	background: var(--sand-deep);
+}
+
+#galleryModal .project-process__name {
+	margin-top: 0.55rem;
+	font-family: "Nunito", sans-serif;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.1;
+	text-transform: uppercase;
+	color: rgba(20, 18, 14, 0.62);
+	white-space: nowrap;
+}
+
+@keyframes projectOverviewIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes projectProcessLine {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+@keyframes projectProcessDot {
+	0% { opacity: 0; transform: scale(0.2); }
+	70% { opacity: 1; transform: scale(1.25); }
+	100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes projectProcessName {
+	from { opacity: 0; transform: translateY(5px); }
+	to { opacity: 1; transform: none; }
+}
+
+#galleryModal.is-revealed .left > div {
+	animation: projectOverviewIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+#galleryModal.is-revealed .project-process__step::before {
+	animation: projectProcessLine 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	animation-delay: calc(var(--i) * 110ms);
+}
+
+#galleryModal.is-revealed .project-process__dot {
+	animation: projectProcessDot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+	animation-delay: calc(var(--i) * 110ms + 60ms);
+}
+
+#galleryModal.is-revealed .project-process__name {
+	animation: projectProcessName 0.45s ease backwards;
+	animation-delay: calc(var(--i) * 110ms + 110ms);
+}
+
 @media (hover: none) {
 	#galleryModal .gallery-arrow {
 		opacity: 0.9;
@@ -16324,6 +16871,13 @@ li.prev2 {
 	#galleryModal .slider2 li,
 	#galleryModal .gallery-caption {
 		transition: none;
+	}
+
+	#galleryModal.is-revealed .left > div,
+	#galleryModal.is-revealed .project-process__step::before,
+	#galleryModal.is-revealed .project-process__dot,
+	#galleryModal.is-revealed .project-process__name {
+		animation: none;
 	}
 }
 
@@ -16374,6 +16928,19 @@ li.prev2 {
 
 	#galleryModal .description {
 		font-size: 1rem;
+	}
+
+	#galleryModal .project-process {
+		margin-top: 1.35rem;
+	}
+
+	#galleryModal .project-process__head {
+		margin-bottom: 0.75rem;
+	}
+
+	#galleryModal .project-process__name {
+		font-size: 0.56rem;
+		letter-spacing: 0.03em;
 	}
 
 	#galleryModal .gallery-caption {
