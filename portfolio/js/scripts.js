@@ -684,7 +684,7 @@ const common = {
         },
         victoria3: {
             title: 'Victoria 3',
-            description: 'Macro-economic simulation.',
+            description: 'Macro-economic simulation of a 19th-century nation.',
             year: '2026\u2013',
             meta: ['UX / UI', 'PC', 'Simulation'],
             outcome: 'Exposed hidden systems so players could understand cause and effect.',

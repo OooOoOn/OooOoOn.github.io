@@ -11242,6 +11242,44 @@ body {
 	background-color: transparent;
 }
 
+/* EN / SV language toggle */
+.lang-toggle {
+	background: none;
+	border: 0;
+	font: inherit;
+	cursor: pointer;
+	letter-spacing: 0.08em;
+}
+
+.lang-toggle .lang-opt {
+	opacity: 0.55;
+	transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle .lang-opt.is-active {
+	opacity: 1;
+	color: var(--sand);
+}
+
+.lang-toggle .lang-sep {
+	opacity: 0.35;
+	margin: 0 0.15rem;
+}
+
+.lang-toggle:hover .lang-opt {
+	opacity: 0.85;
+}
+
+.lang-toggle:focus,
+.lang-toggle:focus-visible {
+	outline: none;
+}
+
+.lang-toggle:focus-visible .lang-opt.is-active {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
 .about-section {
 	position: relative;
 	padding-top: 8rem;
