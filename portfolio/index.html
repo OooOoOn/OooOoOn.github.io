@@ -49,7 +49,7 @@
 				<li class="nav-item">
 					<a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
 				</li>
-				<li class="nav-item">
+				<li class="nav-item lang-item">
 					<button type="button" class="nav-link lang-toggle" id="langToggle" aria-label="Switch to Swedish">
 						<span class="lang-opt lang-opt--en is-active">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt lang-opt--sv">SV</span>
 					</button>
@@ -84,6 +84,7 @@
 						<div class="btn-animated btn-one mb-5 mt-5" onclick="portfolioRedirect()">
 							<span>PORTFOLIO <i class="fa-solid fa-arrow-right"></i></span>
 						</div>
+						<p class="hero-positioning FadeInSegment">Designing complex, data-intensive products and experiences.</p>
 					</div>
 				</div>
 				<div class="row d-block d-sm-none">
@@ -100,6 +101,7 @@
 						<div class="btn-animated btn-one mb-5 mt-5">
 							<a href="#projects">PORTFOLIO <i class="fa-solid fa-arrow-right"></i> </a>
 						</div>
+						<p class="hero-positioning">Designing complex, data-intensive products and experiences.</p>
 						<!--<a class="btn btn-primary js-scroll-trigger button mb-5 mt-5" href="#projects" id="portfolioButton">Portfolio</a>-->
 					</div>
 				</div>
@@ -178,8 +180,6 @@
 					<div class="demo-switcher">
 						<button type="button" class="demo-switch-btn is-selected" data-game="figma">Figma</button>
 						<button type="button" class="demo-switch-btn" data-game="stellaris">Stellaris</button>
-						<button type="button" class="demo-switch-btn" data-game="victoria">Victoria 3</button>
-						<button type="button" class="demo-switch-btn" data-game="eu5">EU5</button>
 					</div>
 					<div class="demo-body">
 
@@ -309,6 +309,48 @@
 							</div>
 						</div>
 
+						<div class="demo-content" data-game="kangerluk">
+							<div class="code-pane">
+								<div class="prompt"># "build the plant detail screen"</div>
+								<div class="code-line l1"><span class="reveal-inner"><span class="tag">struct</span> <span class="attr">PlantDetailView</span>: <span class="tag">View</span> {</span></div>
+								<div class="code-line l2"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">var</span> body: <span class="tag">some View</span> {</span></div>
+								<div class="code-line l3"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">VStack</span> {</span></div>
+								<div class="code-line l4"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">PlantHeader</span>(<span class="str">"Arctic Poppy"</span>)</span></div>
+								<div class="code-line l5"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">MatchBar</span>(value: <span class="str">0.92</span>)</span></div>
+								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">LevelBadge</span>(level: <span class="str">3</span>, xp: <span class="str">240</span>)</span></div>
+								<div class="code-line l7"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">PrimaryButton</span>(<span class="str">"Scan plant"</span>)</span></div>
+								<div class="code-line l8"><span class="reveal-inner">&nbsp;&nbsp;&nbsp;&nbsp;}<span class="caret"></span></span></div>
+							</div>
+							<div class="preview-pane">
+								<div class="ui-card gui-card">
+									<div class="gui-header">
+										<span class="gui-emblem"></span>
+										<span class="gui-title">Kangerluk <span class="gui-dash">&middot;</span> Plant guide</span>
+									</div>
+									<div class="gui-body">
+										<div class="gui-resource gui-r1">
+											<div class="gui-resource-row">
+												<span class="gui-icon gui-icon--a"></span>
+												<span class="gui-label">Species match</span>
+												<span class="gui-value">92%</span>
+											</div>
+											<div class="gui-bar"><div class="gui-bar-fill" style="--bw:92%"></div></div>
+										</div>
+										<div class="gui-resource gui-r2">
+											<div class="gui-resource-row">
+												<span class="gui-icon gui-icon--b"></span>
+												<span class="gui-label">Level 3</span>
+												<span class="gui-value">240 XP</span>
+											</div>
+											<div class="gui-bar"><div class="gui-bar-fill" style="--bw:40%"></div></div>
+										</div>
+										<div class="gui-stat">Arctic Poppy <b>Papaver radicatum</b></div>
+										<div class="ui-btn gui-btn">Scan plant</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
 						<div class="demo-content is-selected" data-game="figma">
 							<div class="figma-lib">
 								<div class="figma-lib-title">Components</div>
@@ -433,49 +475,17 @@
 			</div>
 			<div class="item">
 				<div class="content">
-					<div class="wrap project-title">Europa Universalis V</div>
+				<div class="wrap project-title">Kangerluk</div>
 				</div>
 				<div class="content">
-					<div class="test mb-5">Complex grand strategy.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
-						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
-						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
+					<div class="test mb-5">AR educational tool for the Greenlandic flora and fauna.</div>
 					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">Victoria 3</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">Macro-economic simulation of a 19th-century nation.</div>
-				</div>
 				<div class="imgs">
 					<div class="grid">
-						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
-						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
-						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
-						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">RentEstate</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">User management application for commercial tenants.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
+						<div class="img img-1"><img src="assets/img/kangerluk_7.jpg"/></div>
+						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
+						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
+						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
 					</div>
 				</div>
 			</div>
@@ -497,17 +507,49 @@
 			</div>
 			<div class="item">
 				<div class="content">
-				<div class="wrap project-title">Kangerluk</div>
+					<div class="wrap project-title">Europa Universalis V</div>
 				</div>
 				<div class="content">
-					<div class="test mb-5">AR educational tool for the Greenlandic flora and fauna.</div>
-					</div>
+					<div class="test mb-5">Complex grand strategy.</div>
+				</div>
 				<div class="imgs">
 					<div class="grid">
-						<div class="img img-1"><img src="assets/img/kangerluk_7.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
+						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
+						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
+						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
+						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">RentEstate</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">User management application for commercial tenants.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
+						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
+						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
+						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">Victoria 3</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">Macro-economic society simulation.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
+						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
+						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
+						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
 					</div>
 				</div>
 			</div>
@@ -615,67 +657,21 @@
 			<div class="item is-active">
 				<div class="content">
 					<div class="project-heading">
-						<div class="wrap project-title">Europa Universalis V</div>
+						<div class="wrap project-title">Kangerluk</div>
 						<div class="project-index" aria-hidden="true">
 							<span class="project-index__count"><span class="project-index__current">02</span> / 09</span>
 							<span class="project-index__track"><span class="project-index__fill" style="width: 22.22%"></span></span>
 						</div>
-						<div class="test">Complex grand strategy.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("europauniversalisv")'>VIEW CASE</div>
+						<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("kangerluk")'>VIEW CASE</div>
 					</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
-						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
-						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
-						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Victoria 3</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">03</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 33.33%"></span></span>
-						</div>
-						<div class="test">Macro-economic simulation of a 19th-century nation.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("victoria3")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
-						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
-						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
-						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">RentEstate</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">04</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 44.44%"></span></span>
-						</div>
-						<div class="test">User management application for commercial tenants.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("rentestate")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
+						<div class="img img-1"><img src="assets/img/kangerluk_6.jpg"/></div>
+						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
+						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
+						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
 					</div>
 				</div>
 			</div>
@@ -686,8 +682,8 @@
 					<div class="project-heading">
 						<div class="wrap project-title">MyHouse</div>
 						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">05</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 55.56%"></span></span>
+							<span class="project-index__count"><span class="project-index__current">03</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 33.33%"></span></span>
 						</div>
 						<div class="test">AR shopping application for doors and windows.</div>
 						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("myhouse")'>VIEW CASE</div>
@@ -707,21 +703,67 @@
 			<div class="item is-active">
 				<div class="content">
 					<div class="project-heading">
-						<div class="wrap project-title">Kangerluk</div>
+						<div class="wrap project-title">Europa Universalis V</div>
 						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">06</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 66.67%"></span></span>
+							<span class="project-index__count"><span class="project-index__current">04</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 44.44%"></span></span>
 						</div>
-						<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("kangerluk")'>VIEW CASE</div>
+						<div class="test">Complex grand strategy.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("europauniversalisv")'>VIEW CASE</div>
 					</div>
 				</div>
 				<div class="imgs">
 					<div class="grid">
-						<div class="img img-1"><img src="assets/img/kangerluk_6.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
+						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
+						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
+						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
+						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">RentEstate</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">05</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 55.56%"></span></span>
+						</div>
+						<div class="test">User management application for commercial tenants.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("rentestate")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
+						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
+						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
+						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Victoria 3</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">06</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 66.67%"></span></span>
+						</div>
+						<div class="test">Macro-economic society simulation.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("victoria3")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
+						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
+						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
+						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
 					</div>
 				</div>
 			</div>

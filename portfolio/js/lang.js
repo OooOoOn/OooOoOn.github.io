@@ -27,6 +27,12 @@
 		/* Hero */
 		'UX Designer.': 'UX-designer.',
 		'UI Programmer.': 'UI-programmerare.',
+		'Designing complex, data-intensive products and experiences.': 'Designar komplexa, dataintensiva produkter och upplevelser.',
+		'Plant guide': 'Växtguide',
+		'Species match': 'Artmatchning',
+		'Level 3': 'Nivå 3',
+		'Arctic Poppy': 'Fjällvallmo',
+		'Scan plant': 'Skanna växt',
 
 		/* Experience */
 		'Want the full breakdown of roles, skills and titles?': 'Vill du se hela listan med roller, kompetenser och titlar?',
@@ -42,7 +48,7 @@
 		'Strategy game': 'Strategispel',
 		'Complex grand strategy.': 'Komplext storstrategispel.',
 		'Grand strategy': 'Storstrategi',
-		'Macro-economic simulation of a 19th-century nation.': 'Makroekonomisk simulering av en 1800-talsnation.',
+		'Macro-economic society simulation.': 'Makroekonomisk samhällssimulering.',
 		'User management application for commercial tenants.': 'Användarhanteringsapp för kommersiella hyresgäster.',
 		'AR shopping application for doors and windows.': 'AR-shoppingapp för dörrar och fönster.',
 		'Commerce': 'Handel',
@@ -79,7 +85,7 @@
 		/* Project problems */
 		'Game had grown content-heavy, bombarding the player with information. Gameplay mechanics were difficult to learn for new players, with more being added.': 'Spelet hade vuxit sig innehållstungt och bombarderade spelaren med information. Spelmekaniken var svår att lära sig för nya spelare, samtidigt som nytt innehåll lades till kontinuerligt.',
 		'The interface struggled with low readability, cluttered UI, and inconsistent visual hierarchy, making navigation and interactions frustrating.': 'Låg läsbarhet, rörigt gränssnitt och inkonsekvent visuell hierarki gjorde navigering och interaktioner frustrerande.',
-		'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.': 'Befintliga användarflöden var forhastade, flera funktioner förklarades inte ordentligt och spelarna fick överlag för lite information.',
+		'Existing user flows were rushed, several features not thoroughly explained, and an overall lack of information exposed to players.': 'Befintliga användarflöden var hastigt framtagna, flera funktioner förklarades inte ordentligt och spelarna fick överlag för lite information.',
 		'The process of assembling or adjusting tunnel lighting systems was manual, time-consuming, and relied heavily on machinery and multiple engineers.': 'Processen att montera eller justera tunnelljussystem var manuell, tidskrävande och beroende av maskiner och flera ingenjörer.',
 		'Students showed low engagement due to scattered, unformatted information and a lack of interactive teaching elements.': 'Eleverna visade lågt engagemang på grund av spridd, oformaterad information och brist på interaktiva lärandeinslag.',
 		'The interface lacked coherence and structure, reflecting company vision rather than user needs, and was constrained by older phone models.': 'Gränssnittet saknade konsistens och struktur, speglade företagets vision snarare än användarnas behov och var begränsat av äldre telefonmodeller.',
@@ -88,7 +94,8 @@
 		'Users had difficulty finding relevant information, the community page design lacked coherence with the app, and few users completed their profiles.': 'Användare hade svårt att hitta relevant information, community-sidan stämde inte överens med appen och få användare slutförde sina profiler.',
 
 		/* Project contributions (rendered as list items, without the final period) */
-		'Reworked tutorial and overall early game flow': 'Omarbetade onboarding och det tidiga spelets flöde',
+		'Redesigned the tutorial and reworked how and when information is presented': 'Designade om handledningen och gjorde om hur och när information presenteras',
+		'Reworked the information flow to be less spammy and disruptive': 'Omarbetade informationsflödet för att göra det mindre påträngande och obstruktivt',
 		'Redesigned several UI components': 'Designade om flera UI-komponenter',
 		'Reduced visual clutter and information overload': 'Minskade visuellt brus och informationsöverbelastning',
 		'Refined spacing, readability, and visual consistency across existing interface': 'Finjusterade avstånd, läsbarhet och visuell konsekvens i det befintliga gränssnittet',

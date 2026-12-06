@@ -476,6 +476,7 @@ const common = {
               stellaris: 'colony_view.gui â€” Claude',
               victoria: 'state_view.gui â€” Claude',
               eu5: 'province_view.gui â€” Claude',
+              kangerluk: 'Plant Detail.swift \u2014 Claude',
               figma: 'Colony Panel.fig â€” Figma'
           };
           const filenameEl = document.getElementById('demoFilename');
@@ -649,7 +650,7 @@ const common = {
             meta: ['UX / UI', 'PC', 'Strategy game'],
             outcome: 'Reduced cognitive load and made the game easier to learn.',
             problem: 'Game had grown content-heavy, bombarding the player with information. Gameplay mechanics were difficult to learn for new players, with more being added.',
-            solution: 'Reworked tutorial and overall early game flow. Redesigned several UI components. Reduced visual clutter and information overload. Refined spacing, readability, and visual consistency across existing interface. Designed two new features: Databank and Colonization',
+            solution: 'Redesigned the tutorial and reworked how and when information is presented. Reworked the information flow to be less spammy and disruptive. Redesigned several UI components. Reduced visual clutter and information overload. Refined spacing, readability, and visual consistency across existing interface. Designed two new features: Databank and Colonization',
             details: '',
             images: [
                 { src: 'assets/img/stellaris_ui_1.jpg', caption: 'Colony view \u2014 planet summary and build queue', focus: 'left center' },
@@ -684,7 +685,7 @@ const common = {
         },
         victoria3: {
             title: 'Victoria 3',
-            description: 'Macro-economic simulation of a 19th-century nation.',
+            description: 'Macro-economic society simulation.',
             year: '2026\u2013',
             meta: ['UX / UI', 'PC', 'Simulation'],
             outcome: 'Exposed hidden systems so players could understand cause and effect.',
@@ -856,11 +857,39 @@ const common = {
     /* Experience pills get the same one-liner we show under the project
        header in the slider, so the two can never drift apart. */
     function annotateTagPills() {
+        var PLATFORM_ICONS = {
+            desktop: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8.5 20.5h7M12 17v3.5"/></svg>',
+            mobile: '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',
+            tablet: '<svg viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="2.4"/><path d="M10 16.5h4"/></svg>'
+        };
+
+        var platformKind = function (meta) {
+            if (!meta) return 'desktop';
+            if (meta.indexOf('Mobile') !== -1) return 'mobile';
+            if (meta.indexOf('AR') !== -1) return 'tablet';
+            return 'desktop';
+        };
+
         Array.prototype.forEach.call(document.querySelectorAll('.tag-pill'), function (pill) {
             var key = projectKeyFromTitle(pill.textContent);
-            var tip = key && projectData[key].description ? projectData[key].description : 'Unannounced project.';
+            var data = key ? projectData[key] : null;
+            var tip = data && data.description ? data.description : 'Unannounced project.';
             pill.setAttribute('data-tip', tip);
             pill.setAttribute('tabindex', '0');
+
+            if (!pill.querySelector('.tag-tip')) {
+                var tipEl = document.createElement('span');
+                tipEl.className = 'tag-tip';
+                tipEl.setAttribute('aria-hidden', 'true');
+                var icon = document.createElement('span');
+                icon.className = 'tag-tip__icon';
+                icon.innerHTML = PLATFORM_ICONS[platformKind(data ? data.meta : null)];
+                var text = document.createElement('span');
+                text.textContent = tip;
+                tipEl.appendChild(icon);
+                tipEl.appendChild(text);
+                pill.appendChild(tipEl);
+            }
         });
 
         // The About section clips overflow, so slide a tooltip sideways when
