@@ -480,7 +480,7 @@ const common = {
         // Collapse the navbar when page is scrolled
         $(window).scroll(navbarCollapse);
 
-        // Flash the hero CTA label twice, first 2s after load, then every 10s
+        // Flash the hero CTA label twice, first 2s after load, then every 6s
         var heroCtas = document.querySelectorAll('.masthead .btn-one');
         if (heroCtas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             var promoteCta = function (btn) {
@@ -500,7 +500,7 @@ const common = {
             };
             window.setTimeout(function () {
                 nudgeCta();
-                window.setInterval(nudgeCta, 10000);
+                window.setInterval(nudgeCta, 6000);
             }, 2000);
         }
     })(jQuery); // End of use strict
@@ -579,8 +579,8 @@ const common = {
                 { src: 'assets/img/victoria3_ui_8.jpg', caption: 'Journal \u2014 National Awakening', focus: 'left center' }
             ]
         },
-        luminaireslocalizator: {
-            title: 'Luminaires Localizator',
+        luminaires: {
+            title: 'Luminaires',
             description: '3D scan and mapping software to manage tunnel lighting systems.',
             year: '2022',
             meta: ['UX', 'AR', 'Enterprise'],
@@ -783,10 +783,276 @@ const common = {
 
     renderProjectCards();
 
+    groupProjectText();
+
+    /* Non-game collages rotate through their project's image set with a soft
+       crossfade instead of a zoom. The timing and image order are randomized,
+       and a cell never picks an image another cell is showing, so the card
+       stays varied without repeating the same shot twice at once. Each shot
+       fills its frame edge to edge. GIF cards and reduced-motion users are left
+       alone. */
+    var projectCycleGroups = [];
+
+    function projectCycleMotionAllowed() {
+        return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function projectCycleSources(data) {
+        return (data.images || []).map(function (image) {
+            return typeof image === 'string' ? image : image.src;
+        }).filter(Boolean);
+    }
+
+    function projectCycleRandom(min, max) {
+        return min + Math.random() * (max - min);
+    }
+
+    function projectCycleKey(src) {
+        // Compare images by their resolved URL so the same file can never be
+        // treated as two different images because of path formatting.
+        var link = document.createElement('a');
+        link.href = src;
+        return link.href;
+    }
+
+    function setupProjectCycleCell(cell, sources, cellIndex) {
+        var sourceImg = cell.querySelector('img');
+        var src = sourceImg ? sourceImg.getAttribute('src') : '';
+        if (!src) return;
+
+        var list = sources.slice();
+        var startIndex = list.indexOf(src);
+        if (startIndex === -1) {
+            list.push(src);
+            startIndex = list.length - 1;
+        }
+        if (list.length < 2) return;
+
+        // Keep the original image as the first layer so the card looks the same
+        // before any rotation has happened.
+        var currentLayer = document.createElement('div');
+        currentLayer.className = 'project-cycle__layer is-visible';
+        cell.insertBefore(currentLayer, sourceImg);
+        currentLayer.appendChild(sourceImg);
+        cell.classList.add('is-cycling');
+
+        var item = cell.closest('.item');
+        var state = {
+            cell: cell,
+            item: item,
+            sources: list,
+            index: startIndex,
+            currentSrc: src,
+            pending: '',
+            cellIndex: cellIndex,
+            group: null
+        };
+
+        var group = item.__cycleGroup;
+        if (!group) {
+            group = {
+                item: item,
+                desktop: !!cell.closest('#desktop'),
+                states: [],
+                nextAt: 0,
+                started: false,
+                lastState: null
+            };
+            item.__cycleGroup = group;
+            projectCycleGroups.push(group);
+        }
+        group.states.push(state);
+        state.group = group;
+    }
+
+    function projectCycleLayerSources(state) {
+        // Every layer still in the cell counts, including one that is fading out
+        // underneath, so a fading image can never reappear in another cell.
+        var used = {};
+        Array.prototype.forEach.call(state.cell.querySelectorAll('.project-cycle__layer'), function (layer) {
+            var img = layer.querySelector('img');
+            var src = img ? img.getAttribute('src') : '';
+            if (src) used[projectCycleKey(src)] = true;
+        });
+        return used;
+    }
+
+    function usedProjectCycleSources(state) {
+        var used = {};
+        state.group.states.forEach(function (sibling) {
+            if (sibling.pending) used[projectCycleKey(sibling.pending)] = true;
+            var siblingUsed = projectCycleLayerSources(sibling);
+            Object.keys(siblingUsed).forEach(function (key) {
+                used[key] = true;
+            });
+        });
+        return used;
+    }
+
+    function pickProjectCycleSource(state) {
+        var used = usedProjectCycleSources(state);
+        var candidates = state.sources.filter(function (src) {
+            return !used[projectCycleKey(src)];
+        });
+
+        if (!candidates.length) {
+            // Extremely small image set: fall back to anything but this cell's
+            // current image.
+            candidates = state.sources.filter(function (src) {
+                return projectCycleKey(src) !== projectCycleKey(state.currentSrc);
+            });
+        }
+        if (!candidates.length) candidates = state.sources;
+
+        return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function showProjectCycleLayer(state, src) {
+        var layer = document.createElement('div');
+        layer.className = 'project-cycle__layer';
+        layer.style.zIndex = '2';
+
+        var img = document.createElement('img');
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.src = src;
+        layer.appendChild(img);
+        state.cell.appendChild(layer);
+
+        // Put the new layer above the old before starting the fade.
+        Array.prototype.forEach.call(state.cell.querySelectorAll('.project-cycle__layer'), function (el) {
+            if (el !== layer) el.style.zIndex = '1';
+        });
+
+        // Force layout so the opacity transition runs from 0 to 1.
+        void layer.offsetWidth;
+        layer.classList.add('is-visible');
+
+        state.pending = '';
+        state.index = state.sources.indexOf(src);
+        state.currentSrc = src;
+
+        // Once the new image is fully opaque, drop every older layer. The new
+        // one stays, so the cell always has exactly one visible frame.
+        window.setTimeout(function () {
+            Array.prototype.forEach.call(state.cell.querySelectorAll('.project-cycle__layer'), function (el) {
+                if (el !== layer && el.parentNode) el.parentNode.removeChild(el);
+            });
+        }, 1500);
+    }
+
+    function advanceProjectCycle(state) {
+        var src = pickProjectCycleSource(state);
+        if (!src) return;
+
+        state.pending = src;
+
+        var preload = new Image();
+        preload.onload = function () {
+            preload.onload = null;
+            // The scheduler may have moved on; only build if this pick is still
+            // the pending one.
+            if (state.pending !== src) return;
+            showProjectCycleLayer(state, src);
+        };
+        preload.onerror = function () {
+            preload.onerror = null;
+            if (state.pending === src) state.pending = '';
+        };
+        preload.src = src;
+    }
+
+    function projectCycleGroupLive(group) {
+        var item = group.item;
+        if (!item || !item.__cycleVisible) return false;
+        if (group.desktop) return item.classList.contains('is-active');
+        return true;
+    }
+
+    function tickProjectCycles() {
+        if (document.hidden) return;
+
+        var now = Date.now();
+        projectCycleGroups.forEach(function (group) {
+            if (!projectCycleGroupLive(group)) {
+                group.started = false;
+                return;
+            }
+            if (!group.started) {
+                group.started = true;
+                group.nextAt = now + projectCycleRandom(600, 3500);
+            }
+            if (now < group.nextAt) return;
+
+            // Pick a different cell than last time, then let the image choice
+            // itself be random too. The gap is re-rolled after every change.
+            var candidates = group.states.filter(function (state) {
+                return state !== group.lastState;
+            });
+            if (!candidates.length) candidates = group.states;
+            var state = candidates[Math.floor(Math.random() * candidates.length)];
+
+            advanceProjectCycle(state);
+            group.lastState = state;
+            group.nextAt = now + projectCycleRandom(2300, 5400);
+        });
+    }
+
+    function initProjectImageCycles() {
+        var items = document.querySelectorAll('.slider .item');
+        if (!items.length) return;
+
+        var cycleItems = [];
+        Array.prototype.forEach.call(items, function (item) {
+            // GIF cards already animate; only rotate the still collages.
+            if (item.querySelector('.img img[src$=".gif"]')) return;
+
+            var data = projectData[projectKeyFromCard(item)];
+            if (!data) return;
+
+            var sources = projectCycleSources(data);
+            if (sources.length < 2) return;
+
+            item.__cycleVisible = false;
+            Array.prototype.forEach.call(item.querySelectorAll('.img'), function (cell, cellIndex) {
+                setupProjectCycleCell(cell, sources, cellIndex);
+            });
+            cycleItems.push(item);
+        });
+
+        if (!projectCycleGroups.length) return;
+
+        // Reduced motion keeps the full-image framing but never starts the
+        // rotation or its crossfades.
+        if (!projectCycleMotionAllowed()) return;
+
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    entry.target.__cycleVisible = entry.isIntersecting;
+                });
+            }, { rootMargin: '180px 0px' });
+            cycleItems.forEach(function (item) { observer.observe(item); });
+        } else {
+            cycleItems.forEach(function (item) { item.__cycleVisible = true; });
+        }
+
+        tickProjectCycles();
+        window.setInterval(tickProjectCycles, 400);
+    }
+
+    initProjectImageCycles();
+
     function getActiveProjectKey() {
         var el = document.querySelector('#desktop .slider .item.is-active .project-title') ||
                  document.querySelector('.slider .item.is-active .project-title');
-        return el ? el.textContent.replace(/[^A-Za-z0-9]/g, '').toLowerCase() : '';
+        if (!el) return '';
+        var slug = el.textContent.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        if (projectData[slug]) return slug;
+        // Fall back to matching the card title against the project data, so a
+        // renamed title can never leave the popup empty.
+        var item = el.closest('.item');
+        return item ? projectKeyFromCard(item) : '';
     }
 
     function preloadGalleryImage(src) {
@@ -1097,3 +1363,30 @@ const common = {
         });
     }
 })();
+
+    /* Group each project header + tagline into one shared .project-text block
+       so they sit close together under a single blurred background. */
+    function groupProjectText() {
+        var sliderItems = document.querySelectorAll('.slider .item');
+        Array.prototype.forEach.call(sliderItems, function (item) {
+            var title = item.querySelector('.wrap.project-title');
+            var test = item.querySelector('.test');
+            if (!title || !test) return;
+            if (title.parentElement.classList.contains('project-text')) return;
+            var group = document.createElement('div');
+            group.className = 'project-text';
+            var titleParent = title.parentElement;
+            var testParent = test.parentElement;
+            titleParent.parentNode.insertBefore(group, titleParent);
+            group.appendChild(title);
+            group.appendChild(test);
+            if (titleParent !== testParent && titleParent.classList.contains('content') && !titleParent.children.length) {
+                titleParent.parentNode.removeChild(titleParent);
+            }
+            if (testParent.classList.contains('content') && !testParent.children.length && testParent.parentNode) {
+                testParent.parentNode.removeChild(testParent);
+            } else if (testParent !== group && !testParent.children.length && testParent.parentNode && testParent !== titleParent) {
+                /* leave mobile headings intact */
+            }
+        });
+    }
