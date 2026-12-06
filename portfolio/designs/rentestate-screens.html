@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>RentEstate - screen set</title>
+<style>
+	:root {
+		--ink: #0e2b28;
+		--sand: #e6c99a;
+		--sand-deep: #d9b884;
+		--line: rgba(255, 255, 255, 0.14);
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		background: #0a0908;
+		color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+		padding: 40px 20px;
+	}
+	.gallery {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 44px 36px;
+		justify-content: center;
+		align-items: flex-start;
+	}
+	.mock { width: 300px; }
+	.mock figcaption {
+		margin-top: 14px;
+		text-align: center;
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.45);
+	}
+	.phone {
+		position: relative;
+		width: 300px;
+		height: 620px;
+		border-radius: 38px;
+		border: 8px solid #161412;
+		background: #0b2b28;
+		overflow: hidden;
+		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+	}
+	.screen {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		padding: 56px 18px 16px;
+		background:
+			radial-gradient(120% 70% at 85% -10%, rgba(230, 201, 154, 0.2), transparent 55%),
+			radial-gradient(120% 60% at -10% 110%, rgba(120, 200, 190, 0.16), transparent 60%),
+			linear-gradient(165deg, #174743, #0b2b28 70%);
+	}
+	.app-head {
+		text-align: center;
+		margin-bottom: 32px;
+	}
+	.app-head h1 {
+		font-size: 14px;
+		letter-spacing: 0.14em;
+		font-weight: 600;
+	}
+	.app-head .back {
+		display: block;
+		text-align: left;
+		font-size: 10px;
+		letter-spacing: 0.1em;
+		color: var(--sand);
+		margin-top: -20px;
+		margin-bottom: 30px;
+	}
+	.section-title {
+		font-size: 10px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.45);
+		margin: 14px 0 8px 2px;
+	}
+
+	/* list rows */
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 11px 2px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+	.icon {
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		flex: 0 0 auto;
+		display: grid;
+		place-items: center;
+		background: var(--sand);
+		color: var(--ink);
+	}
+	.icon svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.row .label { font-size: 12.5px; }
+	.row .chev { margin-left: auto; color: var(--sand); font-size: 13px; }
+
+	/* tab bar */
+	.tabbar {
+		margin-top: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-around;
+		background: rgba(0, 0, 0, 0.38);
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		border-radius: 999px;
+		padding: 8px 12px;
+	}
+	.tab {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 3px;
+		font-size: 8.5px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.6);
+	}
+	.tab svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.tab-plus {
+		width: 38px;
+		height: 38px;
+		border-radius: 50%;
+		background: var(--sand);
+		color: var(--ink);
+		display: grid;
+		place-items: center;
+	}
+	.tab-plus svg {
+		width: 16px;
+		height: 16px;
+		display: block;
+		stroke: currentColor;
+		fill: none;
+		stroke-width: 2.4;
+		stroke-linecap: round;
+	}
+
+	/* forms */
+	.field {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 44px;
+		padding: 0 12px;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid var(--line);
+		margin-bottom: 9px;
+	}
+	.field svg { width: 15px; height: 15px; flex: 0 0 auto; stroke: var(--sand); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+	.field span { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+	.field textarea { flex: 1; height: 36px; background: none; border: 0; outline: none; resize: none; color: #fff; font: inherit; font-size: 12px; }
+	.field textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+	.seg {
+		display: flex;
+		background: rgba(0, 0, 0, 0.3);
+		border-radius: 10px;
+		padding: 3px;
+		margin-bottom: 12px;
+	}
+	.seg span {
+		flex: 1;
+		text-align: center;
+		font-size: 11px;
+		padding: 7px 0;
+		border-radius: 8px;
+		color: rgba(255, 255, 255, 0.55);
+	}
+	.seg .on { background: var(--sand); color: var(--ink); font-weight: 600; }
+
+	.cta {
+		margin-top: 10px;
+		width: 100%;
+		height: 46px;
+		border: 0;
+		border-radius: 12px;
+		background: var(--sand);
+		color: var(--ink);
+		font: inherit;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+
+	/* role cards */
+	.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+	.role {
+		border-radius: 12px;
+		padding: 14px 10px;
+		text-align: center;
+		font-size: 11px;
+		border: 1px solid var(--line);
+		background: rgba(255, 255, 255, 0.05);
+	}
+	.role svg { width: 18px; height: 18px; display: block; margin: 0 auto 6px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+	.role.on { background: var(--sand); color: var(--ink); font-weight: 600; border-color: var(--sand); }
+
+	/* notification cards */
+	.notif {
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.09);
+		border-radius: 12px;
+		padding: 11px 12px;
+		margin-bottom: 9px;
+	}
+	.notif .t { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; }
+	.notif .t small { font-weight: 400; color: rgba(255, 255, 255, 0.4); font-size: 9.5px; }
+	.notif p { margin-top: 4px; font-size: 10.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
+	.notif.warn { border-color: rgba(230, 201, 154, 0.45); }
+
+	/* faq */
+	.faq {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		padding: 12px 2px;
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		font-size: 12px;
+	}
+	.faq span { color: var(--sand); }
+
+	/* bricks */
+	.counter {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 26px;
+		background: rgba(0, 0, 0, 0.28);
+		border-radius: 14px;
+		padding: 16px;
+		margin: 16px 0 6px;
+	}
+	.counter b {
+		font-size: 26px;
+		line-height: 1;
+		color: var(--sand);
+		font-variant-numeric: tabular-nums;
+	}
+	.num {
+		font-size: 11px;
+		color: rgba(255, 255, 255, 0.55);
+		text-align: center;
+		margin-bottom: 14px;
+	}
+	.pm {
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		display: grid;
+		place-items: center;
+		font-size: 15px;
+		color: #fff;
+	}
+	.name-row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 9px 2px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		font-size: 12px;
+	}
+	.name-row .idx {
+		width: 20px;
+		height: 20px;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.1);
+		display: grid;
+		place-items: center;
+		font-size: 10px;
+	}
+	.name-row .muted { margin-left: auto; color: rgba(255, 255, 255, 0.4); font-size: 10.5px; }
+</style>
+</head>
+<body>
+
+<div class="gallery">
+
+	<!-- 1. Menu -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><h1>MENU</h1></header>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="label">Giv feedback</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span><span class="label">Indstillinger</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 5.5a3 3 0 0 1 0 5M17.5 19c0-2 -.5-3.5-1.7-4.6"/></svg></span><span class="label">Administrer brugere</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="label">Om Rent Estate</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M15 4h4v4M19 4l-6.5 6.5M9 20H5v-4M5 20l6.5-6.5"/></svg></span><span class="label">Log ud</span><span class="chev">›</span></div>
+			<nav class="tabbar">
+				<span class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Søg</span>
+				<span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+				<span class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</span>
+			</nav>
+		</div></div>
+		<figcaption>Menu</figcaption>
+	</figure>
+
+	<!-- 2. Vigtig information -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><span class="back">‹ HJEM</span><h1>VIGTIG INFORMATION</h1></header>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><span class="label">Åbningstider</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="label">Velkomstoplysninger</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C10 20 4 14 4 5a1 1 0 0 1 1-1z"/></svg></span><span class="label">Kontakt</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="label">Nyheder</span><span class="chev">›</span></div>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.5M12 17h.01"/></svg></span><span class="label">FAQ</span><span class="chev">›</span></div>
+			<nav class="tabbar">
+				<span class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Søg</span>
+				<span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+				<span class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</span>
+			</nav>
+		</div></div>
+		<figcaption>Vigtig information</figcaption>
+	</figure>
+
+	<!-- 3. Notifikationer -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><h1>NOTIFIKATIONER</h1></header>
+			<div class="notif"><div class="t">Ny indberetning <small>nu</small></div><p>Der er en ny indberetning på vej: “Utæt vandhane i køkkenet”.</p></div>
+			<div class="notif warn"><div class="t">Indberetninger <small>2 t</small></div><p>I tilfælde af akut skade: ring 00 00 00 00 - eller indberet teknisk skade direkte i appen.</p></div>
+			<div class="notif"><div class="t">Selvbetjening <small>i går</small></div><p>Din seneste sag er nu markeret som løst.</p></div>
+			<div class="notif"><div class="t">Nyhed <small>man</small></div><p>Nye åbningstider i administrationen fra 1. næste måned.</p></div>
+			<nav class="tabbar">
+				<span class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Søg</span>
+				<span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+				<span class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</span>
+			</nav>
+		</div></div>
+		<figcaption>Notifikationer</figcaption>
+	</figure>
+
+	<!-- 4. Kontakt håndværker -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><span class="back">‹ SAMARBEJDER</span><h1>HÅNDVÆRKERE</h1></header>
+			<div class="seg"><span class="on">Email</span><span>Telefon</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span>Jon Olsson</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><path d="M6 3h3.5L11 8l-2 1.5a10 10 0 0 0 4 4L14.5 11 20 12.5V16a1.5 1.5 0 0 1-1.6 1.5C10 17 5 12 5 4.6A1.5 1.5 0 0 1 6 3z"/></svg><span>22 88 22 88</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>jon.olsson@rentestate.dk</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-5h5v5"/></svg><span>1-234-22-1</span></div>
+			<div class="field"><textarea placeholder="Skriv dit meddelelse..."></textarea></div>
+			<div class="field" style="height:52px;border-style:dashed;"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M5 19h14"/></svg><span>Tilføj fil · jpg, png, pdf</span></div>
+			<button class="cta">Send</button>
+		</div></div>
+		<figcaption>Kontakt håndværker</figcaption>
+	</figure>
+
+	<!-- 5. Ny bruger -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><span class="back">‹ ADMINISTRER BRUGERE</span><h1>NY BRUGER</h1></header>
+			<div class="section-title">Brugertype *</div>
+			<div class="roles">
+				<div class="role"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Administrator</div>
+				<div class="role on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Medarbejder</div>
+			</div>
+			<div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span>Jon Olsson</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><span>••••••••</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><path d="M6 3h3.5L11 8l-2 1.5a10 10 0 0 0 4 4L14.5 11 20 12.5V16a1.5 1.5 0 0 1-1.6 1.5C10 17 5 12 5 4.6A1.5 1.5 0 0 1 6 3z"/></svg><span>22 22 83 42</span></div>
+			<div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>jon.olsson@rentestate.dk</span></div>
+			<button class="cta">Opret bruger</button>
+		</div></div>
+		<figcaption>Ny bruger</figcaption>
+	</figure>
+
+	<!-- 6. FAQ -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><span class="back">‹ VIGTIG INFORMATION</span><h1>FAQ</h1></header>
+			<div class="section-title">Ofte stillede spørgsmål</div>
+			<div class="faq">Jeg kan ikke finde min kontrakt. Hvad gør jeg? <span>⌄</span></div>
+			<div class="faq">Hvordan indberetter jeg en skade? <span>⌄</span></div>
+			<div class="faq">Hvor finder jeg mine dokumenter? <span>⌄</span></div>
+			<div class="faq">Kan jeg skifte adgangskode? <span>⌄</span></div>
+			<div class="faq">Hvem kontakter jeg ved akut skade? <span>⌄</span></div>
+			<nav class="tabbar">
+				<span class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Søg</span>
+				<span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+				<span class="tab"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</span>
+			</nav>
+		</div></div>
+		<figcaption>FAQ</figcaption>
+	</figure>
+
+	<!-- 7. Bestille -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="app-head"><span class="back">‹ EJENDOMSADMINISTRATION</span><h1>BESTILLE</h1></header>
+			<div class="row"><span class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="18" rx="2"/><circle cx="12" cy="18" r="0.8"/></svg></span><span class="label">Ankendte brikker: 6</span></div>
+			<div class="section-title">Nøgler · Brikker</div>
+			<div class="counter"><span class="pm">−</span><b>3</b><span class="pm">+</span></div>
+			<div class="num">Antal brikker</div>
+			<div class="name-row"><span class="idx">1</span>Navn <span class="muted">Brik 2041</span></div>
+			<div class="name-row"><span class="idx">2</span>Navn <span class="muted">Brik 2042</span></div>
+			<div class="name-row"><span class="idx">3</span>Navn <span class="muted">Brik 2043</span></div>
+			<button class="cta" style="margin-top:16px;">Bestil</button>
+		</div></div>
+		<figcaption>Bestille</figcaption>
+	</figure>
+
+</div>
+
+</body>
+</html>

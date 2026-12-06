@@ -751,16 +751,16 @@ const common = {
             outcome: 'Gave an older-device healthcare app a coherent, modular interface.',
             problem: 'The interface lacked coherence and structure, reflecting company vision rather than user needs, and was constrained by older phone models.',
             solution: 'Revamped the interface to improve coherence and usability. Implemented a standardized, modular design system tailored to older phone models and user needs.',
-            details: 'assets/docs/Carelyo.pdf',
+            details: '',
             images: [
-                { src: 'assets/img/carelyo_8.jpg' },
                 { src: 'assets/img/carelyo_1.jpg' },
                 { src: 'assets/img/carelyo_2.jpg' },
                 { src: 'assets/img/carelyo_3.jpg' },
-                { src: 'assets/img/carelyo_5.jpg' },
                 { src: 'assets/img/carelyo_4.jpg' },
+                { src: 'assets/img/carelyo_5.jpg' },
                 { src: 'assets/img/carelyo_6.jpg' },
-                { src: 'assets/img/carelyo_9.jpg' }
+                { src: 'assets/img/carelyo_7.jpg' },
+                { src: 'assets/img/carelyo_8.jpg' }
             ]
         },
         myhouse: {
@@ -791,7 +791,7 @@ const common = {
             outcome: 'Replaced slow, call-heavy tenant admin with self-service workflows.',
             problem: 'Managing commercial tenants was time-consuming and slow, with high call volumes and dependence on multiple external systems with different logins.',
             solution: 'Designed a user management application to digitize, merge, and streamline tenant processes. Introduced self-service tools and a user-management system to regulate access levels.',
-            details: 'assets/docs/RentEstate.pdf',
+            details: '',
             images: [
                 { src: 'assets/img/rent_estate_1.jpg' },
                 { src: 'assets/img/rent_estate_2.jpg' },

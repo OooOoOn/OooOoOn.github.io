@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carelyo - screen redesigns</title>
+<style>
+	:root {
+		--green: #0e7c5f;
+		--green-deep: #0a5b46;
+		--mint: #d9f2ea;
+		--paper: #faf8f2;
+		--ink: #17211d;
+		--muted: #6b7a73;
+		--line: #e2ded2;
+		--sand: #e6c99a;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		background: #0a0908;
+		color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+		padding: 40px 20px;
+	}
+	.gallery { display: flex; flex-wrap: wrap; gap: 44px 36px; justify-content: center; align-items: flex-start; }
+	.mock { width: 300px; }
+	.mock figcaption, .desk-mock figcaption {
+		margin-top: 14px; text-align: center; font-size: 12px;
+		letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45);
+	}
+
+	/* ---------- mobile ---------- */
+	.phone {
+		position: relative; width: 300px; height: 620px;
+		border-radius: 38px; border: 8px solid #161412;
+		background: var(--paper); overflow: hidden;
+		box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+	}
+	.screen {
+		height: 100%; display: flex; flex-direction: column;
+		background: var(--paper); color: var(--ink);
+		overflow: hidden;
+	}
+	.topbar {
+		display: flex; align-items: center; justify-content: space-between;
+		background: linear-gradient(100deg, var(--green), var(--green-deep));
+		color: #fff; padding: 14px 16px 12px;
+	}
+	.topbar .brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+	.topbar .mark { width: 18px; height: 18px; border-radius: 50%; background: #fff; color: var(--green); display: grid; place-items: center; font-size: 9px; font-weight: 800; }
+	.topbar .burger { width: 16px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+	.topbar .burger span { height: 2px; border-radius: 2px; background: #fff; display: block; }
+	.page-title {
+		font-size: 17px; font-weight: 700; letter-spacing: .02em;
+		padding: 14px 16px 6px;
+	}
+	.body { flex: 1; padding: 6px 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+	.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+	.field {
+		display: flex; align-items: center; gap: 8px;
+		background: #fff; border: 1px solid var(--line); border-radius: 10px;
+		padding: 8px 10px; font-size: 11px; color: var(--ink);
+	}
+	.field svg { width: 13px; height: 13px; flex: 0 0 auto; stroke: var(--green); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.field .val { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.field .eye { color: var(--muted); }
+	.label { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 6px 2px 2px; }
+	.btn {
+		border: 0; border-radius: 10px; padding: 10px 12px;
+		background: var(--green); color: #fff; font: inherit; font-size: 11.5px; font-weight: 700;
+		letter-spacing: .03em;
+	}
+	.btn.sand { background: var(--sand); color: #2a2214; }
+	.btn.ghost { background: transparent; color: var(--green); border: 1px solid var(--green); }
+	.social { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 0 2px; color: var(--green); font-size: 9px; }
+	.social .dot { width: 14px; height: 14px; border-radius: 4px; background: var(--mint); border: 1px solid var(--green); }
+
+	.avatar {
+		width: 54px; height: 54px; border-radius: 50%;
+		background: var(--mint); border: 2px solid var(--green);
+		display: grid; place-items: center; margin: 0 auto;
+		color: var(--green); font-weight: 800; font-size: 16px;
+	}
+
+	/* chat */
+	.msg { max-width: 82%; border-radius: 12px; padding: 8px 10px; font-size: 10.5px; line-height: 1.45; }
+	.msg.in { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+	.msg.out { background: var(--mint); border: 1px solid #bfe4d7; border-bottom-right-radius: 4px; align-self: flex-end; }
+	.composer { display: flex; gap: 6px; margin-top: auto; }
+	.composer .field { flex: 1; }
+	.send { width: 32px; height: 32px; border-radius: 9px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 12px; }
+
+	/* pill list */
+	.list-row {
+		display: flex; align-items: center; gap: 9px;
+		background: #fff; border: 1px solid var(--line); border-radius: 10px;
+		padding: 9px 10px; font-size: 11px;
+	}
+	.list-row .ico { width: 20px; height: 20px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; font-size: 9px; font-weight: 800; flex: 0 0 auto; }
+	.list-row .meta { margin-left: auto; color: var(--muted); font-size: 9px; text-align: right; }
+	.list-row.unread { border-color: #bfe4d7; }
+	.unread-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: 0 0 auto; }
+
+	/* QR block */
+	.qr { width: 54px; height: 54px; background:
+		linear-gradient(90deg, #17211d 25%, transparent 25% 50%, #17211d 50% 75%, transparent 75%),
+		linear-gradient(#17211d 25%, transparent 25% 50%, #17211d 50% 75%, transparent 75%);
+		background-size: 12px 12px; border: 3px solid #fff; outline: 1px solid var(--line); }
+
+	/* ---------- desktop ---------- */
+	.desk-mock { width: 680px; }
+	.monitor {
+		width: 680px; height: 420px;
+		border-radius: 14px; border: 9px solid #161412;
+		background: #fff; overflow: hidden; position: relative;
+		box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+	}
+	.monitor::after {
+		content: ""; position: absolute; bottom: -34px; left: 50%;
+		width: 90px; height: 34px; transform: translateX(-50%);
+		background: #161412; border-radius: 0 0 10px 10px;
+	}
+	.desk { display: flex; height: 100%; background: var(--paper); color: var(--ink); }
+	.sidebar {
+		width: 168px; flex: 0 0 auto; padding: 14px 0;
+		background: linear-gradient(180deg, var(--green), var(--green-deep));
+		color: #fff; display: flex; flex-direction: column; gap: 2px;
+	}
+	.sidebar .brand { display: flex; align-items: center; gap: 8px; padding: 0 14px 16px; font-size: 12px; font-weight: 800; }
+	.sidebar .mark { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--green); display: grid; place-items: center; font-size: 9px; font-weight: 800; }
+	.nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 14px; font-size: 11px; color: rgba(255,255,255,.82); }
+	.nav-item svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.nav-item.on { background: rgba(255,255,255,.14); color: #fff; font-weight: 700; border-left: 3px solid var(--sand); padding-left: 11px; }
+	.sidebar .foot { margin-top: auto; padding: 12px 14px 4px; font-size: 9px; color: rgba(255,255,255,.65); }
+	.side-main { flex: 1; padding: 14px 18px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+	.desk-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+	.desk-head h2 { font-size: 15px; font-weight: 700; }
+	.desk-user { width: 24px; height: 24px; border-radius: 50%; background: var(--mint); border: 1px solid var(--green); display: grid; place-items: center; color: var(--green); font-size: 10px; font-weight: 800; }
+	.two-col { display: flex; gap: 10px; flex: 1; min-height: 0; }
+	.panel { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow: hidden; }
+	.panel h3 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+	.panel .list-row { margin-bottom: 6px; font-size: 10px; padding: 7px 8px; }
+	.panel .list-row .meta { font-size: 8.5px; }
+	.stepper { display: flex; align-items: center; justify-content: center; gap: 0; padding: 8px 0 14px; }
+	.step { display: flex; align-items: center; gap: 6px; font-size: 9px; color: var(--muted); }
+	.step .n { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 9px; background: #fff; }
+	.step.on .n { background: var(--green); border-color: var(--green); color: #fff; }
+	.step.on { color: var(--green); font-weight: 700; }
+	.step-line { width: 42px; height: 1px; background: var(--line); margin: 0 6px; }
+	.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+	.form-grid .field { font-size: 9.5px; padding: 6px 8px; color: var(--muted); }
+	.form-grid .label { margin: 0 1px 2px; font-size: 8.5px; }
+	.foot-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+	.foot-actions .btn { padding: 7px 14px; font-size: 10px; }
+
+	/* Legibility pass: slightly larger type across the mockups. */
+	.field { font-size: 12px; }
+	.label { font-size: 10.5px; }
+	.msg { font-size: 11.5px; }
+	.list-row { font-size: 12px; }
+	.list-row .meta { font-size: 10px; }
+	.nav-item { font-size: 11.5px; }
+	.panel h3 { font-size: 11.5px; }
+	.panel .list-row { font-size: 11px; }
+	.form-grid .field { font-size: 10.5px; }
+	.form-grid .label { font-size: 9.5px; }
+	.step { font-size: 9.5px; }
+	.card { font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="gallery">
+
+	<!-- Profile -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Profile</div>
+			<div class="body">
+				<div class="avatar">TA</div>
+				<div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span class="val">Tokunmi Ayoolomi</span></div>
+				<div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="val">tokunmi.ayoolomi@carelyo.ng</span></div>
+				<div class="field"><svg viewBox="0 0 24 24"><path d="M6 3h3.5L11 8l-2 1.5a10 10 0 0 0 4 4L14.5 11 20 12.5V16a1.5 1.5 0 0 1-1.6 1.5C10 17 5 12 5 4.6A1.5 1.5 0 0 1 6 3z"/></svg><span class="val">+234 909 555 2234</span></div>
+				<div class="field"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><span class="val">Scientist</span></div>
+				<div class="label">Change password</div>
+				<div class="field"><span class="val">Enter current password</span><span class="eye">👁</span></div>
+				<div class="field"><span class="val">Enter new password</span><span class="eye">👁</span></div>
+				<div class="field"><span class="val">Confirm new password</span><span class="eye">👁</span></div>
+				<button class="btn">Change password</button>
+				<div class="social"><span class="dot"></span><span class="dot"></span><span class="dot"></span> Powered by SWEDCON AB</div>
+			</div>
+		</div></div>
+		<figcaption>Profile</figcaption>
+	</figure>
+
+	<!-- Chat -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Chat</div>
+			<div class="body">
+				<div class="msg in">Hej! Jag har ont i halsen sedan i går, vad rekommenderar ni?</div>
+				<div class="msg out">Hej! Hur länge har du haft besvär, och har du feber?</div>
+				<div class="msg in">Ungefär ett dygn, lite feber. Jag har redan ett recept på penicillin.</div>
+				<div class="msg out">Då föreslår jag att du bokar en konsultation så tittar vi på det tillsammans. Vill du det?</div>
+				<div class="msg in">Ja tack, gärna i eftermiddag.</div>
+				<div class="composer">
+					<div class="field"><span class="val">Write message…</span></div>
+					<span class="send">➤</span>
+				</div>
+				<div class="social"><span class="dot"></span><span class="dot"></span><span class="dot"></span> © 2022 Carelyo Nigeria</div>
+			</div>
+		</div></div>
+		<figcaption>Chat</figcaption>
+	</figure>
+
+	<!-- Prescription -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Prescriptions</div>
+			<div class="body">
+				<div class="card" style="display:flex;flex-direction:column;gap:6px;">
+					<div style="font-size:12px;font-weight:800;">Prescription</div>
+					<div style="font-size:10px;color:var(--muted);">Patient: <b style="color:var(--ink);">Maria White</b></div>
+					<div style="font-size:10px;color:var(--muted);">Blood summary: <b style="color:var(--ink);">Full blood count</b></div>
+					<div style="font-size:10px;color:var(--muted);">Date: <b style="color:var(--ink);">20/04/2022</b></div>
+					<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:10px;margin-top:4px;">
+						<span>Medicine name:</span><b>Metformin</b>
+						<span>Form:</span><b>Tablet</b>
+						<span>Strength:</span><b>500 mg</b>
+						<span>Dose:</span><b>1 tab</b>
+						<span>Route:</span><b>Oral</b>
+						<span>Frequency:</span><b>2× day</b>
+					</div>
+					<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+						<div class="qr"></div>
+						<div style="font-size:9px;color:var(--muted);line-height:1.4;">This QR code should only be scanned by a registered pharmacist. Tap to show code if QR code reader is not available.</div>
+					</div>
+				</div>
+			</div>
+		</div></div>
+		<figcaption>Prescription</figcaption>
+	</figure>
+
+	<!-- Search -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Search</div>
+			<div class="body">
+				<div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span class="val">Search doctors, medicine, articles…</span></div>
+				<div class="list-row"><span class="ico">DR</span>Dr. L. Hansen <span class="meta">General<br>practitioner</span></div>
+				<div class="list-row"><span class="ico">RX</span>Penicillin V <span class="meta">Antibiotic</span></div>
+				<div class="list-row"><span class="ico">DR</span>Dr. A. Okonkwo <span class="meta">Pediatrics</span></div>
+				<div class="list-row"><span class="ico">AR</span>Sore throat <span class="meta">Article</span></div>
+				<div class="list-row"><span class="ico">DR</span>Dr. M. White <span class="meta">Dermatology</span></div>
+			</div>
+		</div></div>
+		<figcaption>Search</figcaption>
+	</figure>
+
+	<!-- Support -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Support</div>
+			<div class="body">
+				<div class="field"><span class="val">How can we help you today?</span></div>
+				<div class="card" style="font-size:10.5px;line-height:1.5;color:var(--muted);">Hi! I can't log in to my account after the update.</div>
+				<textarea class="field" style="height:70px;align-items:flex-start;" readonly>Describe your issue…</textarea>
+				<button class="btn" style="align-self:flex-start;">Send</button>
+				<div class="label">Popular answers</div>
+				<div class="list-row"><span class="ico">?</span>Reset your password <span class="meta">›</span></div>
+				<div class="list-row"><span class="ico">?</span>Book an appointment <span class="meta">›</span></div>
+			</div>
+		</div></div>
+		<figcaption>Support</figcaption>
+	</figure>
+
+	<!-- Inbox -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="topbar"><span class="brand"><span class="mark">C</span>Carelyo</span><span class="burger"><span></span><span></span><span></span></span></div>
+			<div class="page-title">Inbox</div>
+			<div class="body">
+				<div class="list-row unread"><span class="unread-dot"></span><span class="ico">M</span>New message from Dr. Hansen <span class="meta">10:48</span></div>
+				<div class="list-row unread"><span class="unread-dot"></span><span class="ico">C</span>Your prescription is ready <span class="meta">09:12</span></div>
+				<div class="list-row"><span class="ico">C</span>Appointment confirmed - Thu 14:30 <span class="meta">Mon</span></div>
+				<div class="list-row"><span class="ico">C</span>Welcome to Carelyo <span class="meta">18-02</span></div>
+				<div class="list-row"><span class="ico">C</span>Privacy policy update <span class="meta">18-02</span></div>
+			</div>
+		</div></div>
+		<figcaption>Inbox</figcaption>
+	</figure>
+
+	<!-- Desktop: Dashboard -->
+	<figure class="desk-mock">
+		<div class="monitor"><div class="desk">
+			<aside class="sidebar">
+				<div class="brand"><span class="mark">C</span>Carelyo</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Bookings</div>
+				<div class="nav-item on"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>Inbox</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Metrics</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 16v-4M12 8h.01"/></svg>Feedback</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.5M12 17h.01"/></svg>Support</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 0 8H5z"/><path d="M5 12h11a4 4 0 0 1 0 8H5z"/></svg>FAQ</div>
+				<div class="foot">© SWEDCON AB</div>
+			</aside>
+			<div class="side-main">
+				<div class="desk-head"><h2>Dashboard</h2><span class="desk-user">DH</span></div>
+				<div class="two-col">
+					<div class="panel">
+						<h3>Inbox <span>↗</span></h3>
+						<div class="list-row"><span class="ico">M</span>Message title <span class="meta">12:56</span></div>
+						<div class="list-row"><span class="ico">M</span>Update to our privacy policy <span class="meta">10:49</span></div>
+						<div class="list-row"><span class="ico">M</span>Message title <span class="meta">09:48</span></div>
+						<div class="list-row"><span class="ico">M</span>Message title <span class="meta">Mon</span></div>
+					</div>
+					<div class="panel">
+						<h3>Consultation bookings <span>↗</span></h3>
+						<div class="list-row"><span class="ico">B</span>Body part · Symptoms <span class="meta">24-02-22<br>08:15</span><span class="btn" style="padding:4px 8px;font-size:8px;">Open</span></div>
+						<div class="list-row"><span class="ico">B</span>Body part · Symptoms <span class="meta">24-02-22<br>08:15</span><span class="btn" style="padding:4px 8px;font-size:8px;">Open</span></div>
+						<div class="list-row"><span class="ico">B</span>Body part · Symptoms <span class="meta">24-02-22<br>08:15</span><span class="btn ghost" style="padding:4px 8px;font-size:8px;">View</span></div>
+					</div>
+				</div>
+			</div>
+		</div></div>
+		<figcaption>Dashboard (desktop)</figcaption>
+	</figure>
+
+	<!-- Desktop: Complete Profile -->
+	<figure class="desk-mock">
+		<div class="monitor"><div class="desk">
+			<aside class="sidebar">
+				<div class="brand"><span class="mark">C</span>Carelyo</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Bookings</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>Inbox</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Metrics</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 16v-4M12 8h.01"/></svg>Feedback</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.5M12 17h.01"/></svg>Support</div>
+				<div class="nav-item"><svg viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 0 8H5z"/><path d="M5 12h11a4 4 0 0 1 0 8H5z"/></svg>FAQ</div>
+				<div class="foot">© SWEDCON AB</div>
+			</aside>
+			<div class="side-main">
+				<div class="desk-head"><h2>Complete Profile</h2><span class="desk-user">TA</span></div>
+				<div class="stepper">
+					<span class="step on"><span class="n">1</span>Step 1</span><span class="step-line"></span>
+					<span class="step"><span class="n">2</span>Step 2</span><span class="step-line"></span>
+					<span class="step"><span class="n">3</span>Step 3</span><span class="step-line"></span>
+					<span class="step"><span class="n">4</span>Review</span>
+				</div>
+				<div class="form-grid">
+					<div><div class="label">Title</div><div class="field"><span class="val">Select title ▾</span></div></div>
+					<div><div class="label">References</div><div class="field"><span class="val">Enter full name of reference</span></div></div>
+					<div><div class="label">Fullname</div><div class="field"><span class="val">Enter full name</span></div></div>
+					<div><div class="label">Phone number</div><div class="field"><span class="val">Enter phone number</span></div></div>
+					<div><div class="label">National identification number</div><div class="field"><span class="val">Enter national identification number</span></div></div>
+					<div><div class="label">Email</div><div class="field"><span class="val">Enter email</span></div></div>
+					<div><div class="label">Occupation</div><div class="field"><span class="val">Doctor · Student</span></div></div>
+					<div><div class="label">Academic qualifications</div><div class="field"><span class="val">Enter academic qualifications</span></div></div>
+					<div><div class="label">Student identification number</div><div class="field"><span class="val">Enter student identification number</span></div></div>
+					<div><div class="label">Clinical focus</div><div class="field"><span class="val">Enter clinical focus</span></div></div>
+					<div><div class="label">Name of university</div><div class="field"><span class="val">Enter name of university</span></div></div>
+					<div><div class="label">Graduation date</div><div class="field"><span class="val">dd/mm/yyyy</span></div></div>
+				</div>
+				<div class="foot-actions">
+					<button class="btn ghost">Cancel</button>
+					<button class="btn">Next</button>
+				</div>
+			</div>
+		</div></div>
+		<figcaption>Complete Profile (desktop)</figcaption>
+	</figure>
+
+</div>
+</body>
+</html>
