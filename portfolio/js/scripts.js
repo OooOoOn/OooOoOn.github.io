@@ -72,7 +72,39 @@ const common = {
 
     
     //Portfolio*
-    
+
+    /* Slider media management.
+       Every project slide is stacked in the DOM at once. Left alone, all of
+       their GIFs decode and animate continuously (100+ MB of frames), even on
+       slides nobody can see. Hidden slides park their source in data-src so the
+       browser stops the animation; the slider turns only the visible ones back
+       on. */
+    function itemMediaImages(root) {
+        return root.querySelectorAll ? root.querySelectorAll(".imgs img") : [];
+    }
+
+    function isGifSource(src) {
+        return /\.gif(\?.*)?$/i.test(src || "");
+    }
+
+    function setItemMedia(root, active) {
+        Array.prototype.forEach.call(itemMediaImages(root), function (img) {
+            var src = img.getAttribute("src");
+            var stored = img.getAttribute("data-src");
+            if (active) {
+                if (!src && stored) img.setAttribute("src", stored);
+            } else if (isGifSource(src)) {
+                img.setAttribute("data-src", src);
+                img.removeAttribute("src");
+            }
+        });
+    }
+
+    // Park everything up front; the sliders below re-enable what is visible.
+    Array.prototype.forEach.call(document.querySelectorAll(".slider .item"), function (item) {
+        setItemMedia(item, false);
+    });
+
     function init() {
         const slider = document.querySelector(".slider");
         const nextBtn = slider.querySelector(".slider .nav .next");
@@ -82,15 +114,37 @@ const common = {
         const chromeCurrent = chromeRoot.querySelector(".slider-chrome__current");
         const chromeTotal = chromeRoot.querySelector(".slider-chrome__total");
         const chromeFill = chromeRoot.querySelector(".slider-chrome__fill");
+        const stepPrev = chromeRoot.querySelector(".project-stepnav__btn--prev");
+        const stepNext = chromeRoot.querySelector(".project-stepnav__btn--next");
 
         function padCount(value) {
             return String(value).padStart(2, "0");
+        }
+
+        function projectTitleAt(index) {
+            const item = items[index];
+            const title = item ? item.querySelector(".project-title") : null;
+            return title ? title.textContent.trim() : "";
+        }
+
+        function updateStepNav(index) {
+            const prevIndex = index === 0 ? items.length - 1 : index - 1;
+            const nextIndex = index === items.length - 1 ? 0 : index + 1;
+            if (stepPrev) {
+                stepPrev.querySelector(".project-stepnav__label").textContent = projectTitleAt(prevIndex);
+                stepPrev.setAttribute("aria-label", "Previous project: " + projectTitleAt(prevIndex));
+            }
+            if (stepNext) {
+                stepNext.querySelector(".project-stepnav__label").textContent = projectTitleAt(nextIndex);
+                stepNext.setAttribute("aria-label", "Next project: " + projectTitleAt(nextIndex));
+            }
         }
 
         function updateChrome(index) {
             if (chromeTotal) chromeTotal.textContent = padCount(items.length);
             if (chromeCurrent) chromeCurrent.textContent = padCount(index + 1);
             if (chromeFill) chromeFill.style.width = ((index + 1) / items.length) * 100 + "%";
+            updateStepNav(index);
         }
 
         updateChrome(0);
@@ -140,7 +194,7 @@ const common = {
                 opacity: [1, 0],
                 easing: "easeInCubic"
             },
-            offset
+            0
             )
             .add(
             {
@@ -248,44 +302,113 @@ const common = {
             },
             offset
             );
+
+        return tl;
         }
     
-        let isPlaying = false;
+        let activeTimeline = null;
+        let activeCommit = null;
+
+        function resetSliderVisuals() {
+            Array.prototype.forEach.call(items, function (item) {
+                item.style.opacity = "";
+                item.style.visibility = "";
+                Array.prototype.forEach.call(item.querySelectorAll(".img, .letter"), function (el) {
+                    el.style.opacity = "";
+                    el.style.transform = "";
+                });
+            });
+        }
+
+        // A click during the transition used to be ignored. Instead, snap the
+        // running transition to its end state and let the new one start from
+        // there, so the controls always respond.
+        function commitActiveTransition() {
+            if (!activeTimeline) return;
+            activeTimeline.pause();
+            activeTimeline = null;
+            var commit = activeCommit;
+            activeCommit = null;
+            if (commit) commit();
+            resetSliderVisuals();
+        }
     
         function updateSlider(newIndex) {
         const currentItem = items[current];
         const newItem = items[newIndex];
+
+        // The 01 / 09 counter should react the moment the arrow is pressed;
+        // it used to wait for the whole transition to finish.
+        updateChrome(newIndex);
+
+        // Start loading the incoming GIFs now so they are ready by the time
+        // the transition finishes.
+        setItemMedia(newItem, true);
     
         function callback() {
+            activeTimeline = null;
+            activeCommit = null;
             currentItem.classList.remove("is-active");
             newItem.classList.add("is-active");
+            setItemMedia(currentItem, false);
             current = newIndex;
-            updateChrome(newIndex);
-            isPlaying = false;
         }
-    
-        anim(currentItem, newItem, callback);
+
+        activeCommit = callback;
+        activeTimeline = anim(currentItem, newItem, callback);
         }
     
         function next() {
-        if (isPlaying) return;
-        isPlaying = true;
+        commitActiveTransition();
         const newIndex = current === items.length - 1 ? 0 : current + 1;
         updateSlider(newIndex);
         }
     
         function prev() {
-        if (isPlaying) return;
-        isPlaying = true;
+        commitActiveTransition();
         const newIndex = current === 0 ? items.length - 1 : current - 1;
         updateSlider(newIndex);
         }
     
         nextBtn.onclick = next;
         prevBtn.onclick = prev;
+
+        if (stepPrev) stepPrev.onclick = prev;
+        if (stepNext) stepNext.onclick = next;
+
+        // The desktop slider is display:none below 992px. Keep its (huge)
+        // media parked unless it is actually on screen.
+        const desktopQuery = window.matchMedia("(min-width: 992px)");
+        function syncDesktopMedia() {
+            if (desktopQuery.matches) {
+                setItemMedia(items[current], true);
+            } else {
+                items.forEach(item => setItemMedia(item, false));
+            }
+        }
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", syncDesktopMedia);
+        else if (desktopQuery.addListener) desktopQuery.addListener(syncDesktopMedia);
+        syncDesktopMedia();
     }
     
     document.addEventListener("DOMContentLoaded", init);
+
+    // Mobile project list: nine tall cards stacked vertically. Only the ones
+    // near the viewport keep their GIFs running.
+    (function initMobileMedia() {
+        const sliders = document.querySelectorAll("#mobile .slider");
+        if (!sliders.length) return;
+        if (!("IntersectionObserver" in window)) {
+            sliders.forEach(slider => setItemMedia(slider, true));
+            return;
+        }
+        const mediaObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                setItemMedia(entry.target, entry.isIntersecting);
+            });
+        }, { rootMargin: "300px 0px" });
+        sliders.forEach(slider => mediaObserver.observe(slider));
+    })();
   
     
     
@@ -521,7 +644,7 @@ const common = {
     var projectData = {
         stellaris: {
             title: 'Stellaris',
-            description: 'UX for fast-paced interstellar strategy.',
+            description: 'Fast-paced interstellar strategy.',
             year: '2024\u20132025',
             meta: ['UX / UI', 'PC', 'Strategy game'],
             outcome: 'Reduced cognitive load and made the game easier to learn.',
@@ -541,7 +664,7 @@ const common = {
         },
         europauniversalisv: {
             title: 'Europa Universalis V',
-            description: 'UX for complex grand strategy.',
+            description: 'Complex grand strategy.',
             year: '2023\u20132025',
             meta: ['UX / UI', 'PC', 'Grand strategy'],
             outcome: 'Rebuilt hierarchy and navigation for one of grand strategy\u2019s densest interfaces.',
@@ -561,7 +684,7 @@ const common = {
         },
         victoria3: {
             title: 'Victoria 3',
-            description: 'UX for macro-economic simulation.',
+            description: 'Macro-economic simulation.',
             year: '2026\u2013',
             meta: ['UX / UI', 'PC', 'Simulation'],
             outcome: 'Exposed hidden systems so players could understand cause and effect.',
@@ -711,19 +834,85 @@ const common = {
 
     var galleryPreloads = {};
 
-    function projectKeyFromCard(card) {
-        var titleEl = card.querySelector('.project-title');
-        if (!titleEl) return '';
-        var norm = function (value) {
-            return value.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
-        };
-        var wanted = norm(titleEl.textContent || '');
+    function normalizeProjectTitle(value) {
+        return (value || '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+    }
+
+    function projectKeyFromTitle(text) {
+        var wanted = normalizeProjectTitle(text);
         var keys = Object.keys(projectData);
         for (var i = 0; i < keys.length; i++) {
-            if (norm(projectData[keys[i]].title) === wanted) return keys[i];
+            if (normalizeProjectTitle(projectData[keys[i]].title) === wanted) return keys[i];
         }
         return '';
     }
+
+    function projectKeyFromCard(card) {
+        var titleEl = card.querySelector('.project-title');
+        if (!titleEl) return '';
+        return projectKeyFromTitle(titleEl.textContent);
+    }
+
+    /* Experience pills get the same one-liner we show under the project
+       header in the slider, so the two can never drift apart. */
+    function annotateTagPills() {
+        Array.prototype.forEach.call(document.querySelectorAll('.tag-pill'), function (pill) {
+            var key = projectKeyFromTitle(pill.textContent);
+            var tip = key && projectData[key].description ? projectData[key].description : 'Unannounced project.';
+            pill.setAttribute('data-tip', tip);
+            pill.setAttribute('tabindex', '0');
+        });
+
+        // The About section clips overflow, so slide a tooltip sideways when
+        // its pill sits close to the viewport edge.
+        function shiftTagTip(pill) {
+            var rect = pill.getBoundingClientRect();
+            var center = rect.left + rect.width / 2;
+            var halfTip = Math.min(120, window.innerWidth * 0.35);
+            var margin = 10;
+            var shift = 0;
+            if (center - halfTip < margin) shift = margin - (center - halfTip);
+            else if (center + halfTip > window.innerWidth - margin) shift = (window.innerWidth - margin) - (center + halfTip);
+            pill.style.setProperty('--tip-shift', Math.round(shift) + 'px');
+        }
+
+        var onPill = function (event) {
+            var pill = event.target.closest ? event.target.closest('.tag-pill[data-tip]') : null;
+            if (pill) shiftTagTip(pill);
+        };
+        document.addEventListener('mouseover', onPill);
+        document.addEventListener('focusin', onPill);
+    }
+
+    annotateTagPills();
+
+    /* One-shot staggered reveal for the experience pills. They fade in when
+       the Experience list first scrolls into view and then stay put. */
+    (function initPillReveal() {
+        var expLists = document.querySelectorAll('.exp-list');
+        if (!expLists.length) return;
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        Array.prototype.forEach.call(expLists, function (list) {
+            list.classList.add('pill-reveal');
+            if (reducedMotion || !('IntersectionObserver' in window)) {
+                list.classList.add('is-revealed');
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    observer.unobserve(entry.target);
+                    // Wait until the list is well inside the viewport, then add
+                    // a beat, so the reveal is actually seen instead of
+                    // finishing while the section is still scrolling in.
+                    window.setTimeout(function () {
+                        entry.target.classList.add('is-revealed');
+                    }, 350);
+                });
+            }, { threshold: 0.25, rootMargin: "0px 0px -35% 0px" });
+            observer.observe(list);
+        });
+    })();
 
     function fillProjectMeta(metaEl, outcomeEl, data) {
         if (metaEl) {
@@ -1005,7 +1194,7 @@ const common = {
         var cycleItems = [];
         Array.prototype.forEach.call(items, function (item) {
             // GIF cards already animate; only rotate the still collages.
-            if (item.querySelector('.img img[src$=".gif"]')) return;
+            if (item.querySelector('.img img[src$=".gif"], .img img[data-src$=".gif"]')) return;
 
             var data = projectData[projectKeyFromCard(item)];
             if (!data) return;

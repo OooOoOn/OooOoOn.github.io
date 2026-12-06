@@ -12814,28 +12814,28 @@ i {
   }
 
 @-webkit-keyframes fadein {
-	0% { opacity: 0; margin-left: -250px; }
-	100% { opacity: 1; margin-left: 0; }
+	0% { opacity: 0; transform: translateY(14px); }
+	100% { opacity: 1; transform: translateY(0); }
   }
 
 @-moz-keyframes fadein {
-	0% { opacity: 0; margin-left: -250px; }
-	100% { opacity: 1; margin-left: 0; }
+	0% { opacity: 0; transform: translateY(14px); }
+	100% { opacity: 1; transform: translateY(0); }
   }
 
 @-ms-keyframes fadein {
-	0% { opacity: 0; margin-left: -250px; }
-	100% { opacity: 1; margin-left: 0; }
+	0% { opacity: 0; transform: translateY(14px); }
+	100% { opacity: 1; transform: translateY(0); }
   }
 
 @-o-keyframes fadein {
-	0% { opacity: 0; margin-left: -250px; }
-	100% { opacity: 1; margin-left: 0; }
+	0% { opacity: 0; transform: translateY(14px); }
+	100% { opacity: 1; transform: translateY(0); }
   }
 
 @keyframes fadein {
-	0% { opacity: 0; margin-left: -250px; }
-	100% { opacity: 1; margin-left: 0; }
+	0% { opacity: 0; transform: translateY(14px); }
+	100% { opacity: 1; transform: translateY(0); }
   }
 
 .headline {
@@ -12972,8 +12972,6 @@ mark {
 	height: 100%;
 	position: relative;
 	overflow: hidden;
-	will-change: transform;
-	will-change: opacity;
   }
 
 .slider .item .img img {
@@ -12985,6 +12983,13 @@ mark {
 	position: relative;
 	-webkit-filter: contrast(110%) brightness(110%) saturate(130%);
 	filter: contrast(110%) brightness(110%) saturate(130%);
+  }
+
+/* An animated GIF repaints every frame; a CSS filter would be re-applied to
+   each of those frames, which is a big part of why the GIF slides stuttered. */
+.slider .item .img img[src$=".gif"] {
+	-webkit-filter: none;
+	filter: none;
   }
 
 /* Static project collages feel alive by changing images rather than zooming,
@@ -13170,6 +13175,81 @@ mark {
 	background: var(--sand);
 	box-shadow: 0 0 12px rgba(230, 201, 154, 0.5);
 	transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+/* Labelled previous / next project row under the carousel */
+.project-stepnav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.5rem;
+	padding: 1.4rem 1rem 0;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	line-height: 1;
+	color: rgba(255, 255, 255, 0.55);
+  }
+
+.project-stepnav__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	flex: 1 1 0;
+	min-width: 0;
+	max-width: 14rem;
+	padding: 0.45rem 0.2rem;
+	background: none;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	cursor: pointer;
+	transition: color 0.2s ease;
+  }
+
+.project-stepnav__btn--prev {
+	justify-content: flex-end;
+  }
+
+.project-stepnav__btn--next {
+	justify-content: flex-start;
+  }
+
+.project-stepnav__btn:hover,
+.project-stepnav__btn:focus-visible {
+	color: var(--sand);
+	outline: none;
+  }
+
+.project-stepnav__arrow {
+	color: var(--primary);
+	font-size: 0.95rem;
+	line-height: 1;
+	transition: transform 0.2s ease;
+  }
+
+.project-stepnav__btn--prev:hover .project-stepnav__arrow {
+	transform: translateX(-3px);
+  }
+
+.project-stepnav__btn--next:hover .project-stepnav__arrow {
+	transform: translateX(3px);
+  }
+
+.project-stepnav__label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+  }
+
+.project-stepnav__divider {
+	width: 1px;
+	height: 1rem;
+	background: rgba(255, 255, 255, 0.18);
   }
 
 /* Mobile project index: the desktop slider chrome, compressed under each title */
@@ -13580,6 +13660,21 @@ mark {
 		background: linear-gradient(to bottom, rgba(100, 161, 157, 0.55) 0%, rgba(100, 161, 157, 0.08) 100%);
 	}
 
+	.exp-list::after {
+		content: "";
+		position: absolute;
+		left: 4px;
+		top: 0;
+		width: 3px;
+		height: 1.4rem;
+		border-radius: 3px;
+		background: linear-gradient(to bottom, rgba(255, 233, 184, 0) 0%, rgba(255, 244, 208, 0.4) 45%, rgba(255, 251, 238, 0.65) 50%, rgba(255, 244, 208, 0.4) 55%, rgba(255, 233, 184, 0) 100%);
+		opacity: 0;
+		pointer-events: none;
+		z-index: 0;
+		animation: exp-line-travel 6s linear infinite;
+	}
+
 	.exp-entry::before {
 		content: "";
 		position: absolute;
@@ -13588,15 +13683,49 @@ mark {
 		width: 11px;
 		height: 11px;
 		border-radius: 50%;
-		background: #142020;
-		border: 2px solid rgba(100, 161, 157, 0.7);
-		box-shadow: 0 0 0 4px rgba(100, 161, 157, 0.07);
+		z-index: 1;
+		background: radial-gradient(circle at 35% 30%, #a9cfcc 0%, #5b928e 45%, #274440 100%);
+		border: 2px solid rgba(100, 161, 157, 0.75);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 4px rgba(100, 161, 157, 0.3);
+	}
+
+	.exp-list .exp-entry:nth-child(2)::after {
+		content: "";
+		position: absolute;
+		left: -1.75rem;
+		top: 0.32rem;
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		z-index: 1;
+		background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #ffe9b8 45%, #dfa95c 100%);
+		border: 2px solid rgba(255, 226, 170, 0.85);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 8px rgba(255, 220, 160, 0.6);
+		opacity: 0;
+		pointer-events: none;
+		animation: exp-dot-power 6s linear infinite;
 	}
 
 	.exp-list .exp-entry:first-child::before {
-		background: var(--sand);
-		border-color: var(--sand);
-		box-shadow: 0 0 0 4px rgba(230, 201, 154, 0.14), 0 0 16px rgba(230, 201, 154, 0.5);
+		z-index: 1;
+		background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #ffe9b8 45%, #dfa95c 100%);
+		border-color: rgba(255, 226, 170, 0.85);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 6px rgba(255, 220, 160, 0.55);
+		animation: exp-dot-shimmer 6s ease-out infinite;
+	}
+
+	.exp-list .exp-entry:first-child::after {
+		content: "";
+		position: absolute;
+		left: -1.75rem;
+		top: 0.32rem;
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(255, 224, 160, 0.4) 0%, rgba(255, 214, 140, 0.14) 40%, rgba(255, 214, 140, 0) 70%);
+		transform: scale(2);
+		opacity: 0.55;
+		pointer-events: none;
 	}
 }
 
@@ -13607,6 +13736,20 @@ mark {
 	color: var(--primary);
 	text-transform: uppercase;
 	margin-bottom: 0.4rem;
+}
+
+.exp-now {
+	display: inline-block;
+	margin-left: 0.35rem;
+	padding: 0.1rem 0.5rem;
+	border: 1px solid rgba(230, 201, 154, 0.35);
+	border-radius: 999px;
+	background: rgba(230, 201, 154, 0.14);
+	color: var(--sand);
+	font-size: 0.6rem;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	vertical-align: 0.1em;
 }
 
 .exp-role {
@@ -13640,6 +13783,232 @@ mark {
 	border: 1px solid rgba(100, 161, 157, 0.4);
 	border-radius: 20px;
 	padding: 0.25rem 0.75rem;
+	position: relative;
+	transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tag-pill:not([data-tip]) {
+	overflow: hidden;
+}
+
+.tag-pill:not([data-tip])::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 70%;
+	background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.25) 60%, transparent 100%);
+	transform: translateX(-180%) skewX(-20deg);
+	pointer-events: none;
+	animation: tag-sheen 3s ease-in-out infinite;
+	animation-delay: calc(var(--pill-i, 0) * 0.5s);
+}
+
+.tag-pill:not([data-tip]):hover::after {
+	animation-play-state: paused;
+}
+
+@keyframes tag-sheen {
+	0% {
+		transform: translateX(-180%) skewX(-20deg);
+	}
+	55%, 100% {
+		transform: translateX(260%) skewX(-20deg);
+	}
+}
+
+@keyframes exp-line-travel {
+	0% {
+		top: 0;
+		opacity: 0;
+	}
+	12% {
+		opacity: 0.7;
+	}
+	50% {
+		opacity: 0.4;
+	}
+	75% {
+		top: 70%;
+		opacity: 0;
+	}
+	100% {
+		top: 70%;
+		opacity: 0;
+	}
+}
+
+@keyframes exp-dot-power {
+	0%, 50.5% {
+		opacity: 0;
+	}
+	51.1%, 52.5% {
+		opacity: 1;
+	}
+	53.3% {
+		opacity: 0;
+	}
+	54.1% {
+		opacity: 0.9;
+	}
+	54.7% {
+		opacity: 0;
+	}
+	55.5% {
+		opacity: 0.55;
+	}
+	56% {
+		opacity: 0;
+	}
+	56.7% {
+		opacity: 0.25;
+	}
+	57.2% {
+		opacity: 0;
+	}
+	58.1% {
+		opacity: 0.1;
+	}
+	58.6%, 100% {
+		opacity: 0;
+	}
+}
+
+@keyframes exp-dot-shimmer {
+	0% {
+		filter: brightness(1.4);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 12px rgba(255, 220, 160, 0.9);
+	}
+	10% {
+		filter: brightness(1);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 6px rgba(255, 220, 160, 0.55);
+	}
+	55% {
+		filter: brightness(1.1);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 8px rgba(255, 220, 160, 0.7);
+	}
+	100% {
+		filter: brightness(1);
+		box-shadow: 0 0 0 2px rgba(12, 10, 8, 0.5), 0 0 6px rgba(255, 220, 160, 0.55);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.exp-list::after,
+	.exp-list .exp-entry:first-child::before,
+	.exp-list .exp-entry:nth-child(2)::after,
+	.tag-pill::after {
+		animation: none;
+	}
+}
+
+.tag-pill[data-tip] {
+	cursor: help;
+}
+
+.tag-pill[data-tip]:hover,
+.tag-pill[data-tip]:focus {
+	z-index: 5;
+	color: #fff;
+	border-color: rgba(100, 161, 157, 0.9);
+	background-color: rgba(100, 161, 157, 0.18);
+	outline: none;
+}
+
+/* Small tooltip under the pill, carrying the project's one-line summary. */
+.tag-pill[data-tip]::before,
+.tag-pill[data-tip]::after {
+	position: absolute;
+	left: 50%;
+	z-index: 30;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.tag-pill[data-tip]::before {
+	content: "";
+	top: calc(100% + 4px);
+	left: calc(50% + var(--tip-shift, 0px));
+	transform: translate(-50%, 4px);
+	border: 5px solid transparent;
+	border-bottom-color: rgba(13, 18, 18, 0.92);
+}
+
+.tag-pill[data-tip]::after {
+	content: attr(data-tip);
+	top: calc(100% + 13px);
+	left: calc(50% + var(--tip-shift, 0px));
+	width: max-content;
+	max-width: min(15rem, 70vw);
+	padding: 0.45rem 0.65rem;
+	transform: translate(-50%, 4px);
+	font-size: 0.72rem;
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0;
+	text-align: center;
+	text-transform: none;
+	color: #fff;
+	background: rgba(13, 18, 18, 0.92);
+	border: 1px solid rgba(100, 161, 157, 0.45);
+	border-radius: 8px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tag-pill[data-tip]:hover::before,
+.tag-pill[data-tip]:hover::after,
+.tag-pill[data-tip]:focus::before,
+.tag-pill[data-tip]:focus::after {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+	transition-delay: 0s;
+}
+
+/* One-shot staggered reveal: the pills animate in when the Experience
+   section first scrolls into view, then stay put. A perpetual loop would
+   pull attention away from the CV content and never stop running. */
+.exp-list .tag-pill:nth-child(1) { --pill-i: 0; }
+.exp-list .tag-pill:nth-child(2) { --pill-i: 1; }
+.exp-list .tag-pill:nth-child(3) { --pill-i: 2; }
+.exp-list .tag-pill:nth-child(4) { --pill-i: 3; }
+.exp-list .tag-pill:nth-child(5) { --pill-i: 4; }
+.exp-list .tag-pill:nth-child(6) { --pill-i: 5; }
+
+.exp-list.pill-reveal:not(.is-revealed) .tag-pill {
+	opacity: 0;
+}
+
+.exp-list.is-revealed .tag-pill {
+	animation: tag-pill-in 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+	animation-delay: calc(var(--pill-i, 0) * 160ms);
+}
+
+@keyframes tag-pill-in {
+	0% {
+		opacity: 0;
+		transform: translateY(8px);
+		box-shadow: 0 0 0 rgba(100, 161, 157, 0);
+	}
+	55% {
+		opacity: 0.9;
+		transform: translateY(0);
+		box-shadow: 0 0 10px rgba(100, 161, 157, 0.22);
+	}
+	100% {
+		opacity: 1;
+		transform: none;
+		box-shadow: 0 0 0 rgba(100, 161, 157, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.exp-list.is-revealed .tag-pill {
+		animation: none;
+	}
 }
 
 #wrap-cta {
