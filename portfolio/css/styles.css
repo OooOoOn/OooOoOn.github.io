@@ -13934,7 +13934,7 @@ mark {
 	left: calc(50% + var(--tip-shift, 0px));
 	transform: translate(-50%, 4px);
 	border: 5px solid transparent;
-	border-bottom-color: rgba(13, 18, 18, 0.92);
+	border-bottom-color: rgba(18, 26, 25, 0.85);
 }
 
 .tag-pill[data-tip]::after {
@@ -13952,7 +13952,7 @@ mark {
 	text-align: center;
 	text-transform: none;
 	color: #fff;
-	background: rgba(13, 18, 18, 0.92);
+	background: rgba(18, 26, 25, 0.85);
 	border: 1px solid rgba(100, 161, 157, 0.45);
 	border-radius: 8px;
 	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
