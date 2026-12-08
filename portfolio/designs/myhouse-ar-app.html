@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>MyHouse - AR app concept</title>
+<style>
+	:root {
+		--ink: #13271f;
+		--forest: #16382b;
+		--green: #1e5c43;
+		--accent: #e8b23a;
+		--accent-soft: #f6e3b8;
+		--canvas: #f5f2ea;
+		--card: #fffdf8;
+		--muted: #7c857d;
+		--line: #e6e1d4;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		background: #0a0908; color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+		padding: 40px 20px;
+	}
+	.gallery { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+	.mock { width: 620px; }
+	.mock figcaption {
+		margin-top: 12px; text-align: center; font-size: 12px;
+		letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45);
+	}
+
+	/* phone */
+	.phone {
+		position: relative; width: 620px; height: 300px;
+		border-radius: 34px; border: 8px solid #141210;
+		background: var(--canvas); overflow: hidden;
+		box-shadow: 0 34px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07);
+	}
+	.screen { height: 100%; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); overflow: hidden; position: relative; }
+
+	/* type */
+	h1 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+	.h2 { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+	.eyebrow { font-size: 7.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+	.muted { color: var(--muted); font-size: 8.5px; line-height: 1.5; }
+
+	/* app bar */
+	.appbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 4px; }
+	.logo { display: flex; align-items: baseline; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+	.logo .my { color: var(--ink); }
+	.logo .house { color: var(--green); }
+	.logo .h { color: #d9a520; }
+	.avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--forest); color: #fff; display: grid; place-items: center; font-size: 7.5px; font-weight: 800; }
+
+	/* chips */
+	.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+	.chip {
+		font-size: 7.5px; font-weight: 700; letter-spacing: .05em;
+		padding: 4px 9px; border-radius: 999px;
+		background: #fff; border: 1px solid var(--line); color: var(--muted);
+	}
+	.chip.on { background: var(--forest); border-color: var(--forest); color: #fff; }
+	.chip.accent { background: var(--accent-soft); border-color: transparent; color: #7a5b0a; }
+
+	/* buttons */
+	.btn {
+		border: 0; border-radius: 12px; padding: 9px 16px;
+		background: var(--forest); color: #fff;
+		font: inherit; font-size: 9.5px; font-weight: 700; letter-spacing: .02em;
+		display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+	}
+	.btn.accent { background: var(--accent); color: var(--forest); }
+	.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.btn.small { padding: 6px 11px; font-size: 8.5px; border-radius: 10px; }
+	.btn.block { width: 100%; }
+
+	/* cards */
+	.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px rgba(19, 39, 31, .07); }
+
+	/* dock */
+	.dock {
+		position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 4px; z-index: 9;
+		background: rgba(255, 253, 248, .92);
+		-webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+		border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+		box-shadow: 0 12px 28px rgba(19, 39, 31, .16);
+	}
+	.dock span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--green); }
+	.dock .primary { background: var(--green); color: #fff; }
+	.dock .sep { width: 1px; height: 14px; border-radius: 0; background: var(--line); }
+	.dock.dark { background: rgba(19, 39, 31, .65); border-color: rgba(255,255,255,.18); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+	.dock.dark span { color: #fff; }
+	.dock.dark .primary { background: var(--accent); color: var(--forest); }
+	.dock.dark .sep { background: rgba(255,255,255,.25); }
+
+	/* home */
+	.home { display: flex; flex: 1; min-height: 0; padding: 6px 16px 46px; gap: 16px; }
+	.home .copy { flex: 1; display: flex; flex-direction: column; }
+	.home .copy h1 { margin: 6px 0 8px; max-width: 300px; }
+	.home .copy .muted { max-width: 250px; }
+	.home .copy .cta { margin-top: auto; display: flex; gap: 8px; }
+	.home .visual { width: 236px; flex: 0 0 auto; position: relative; }
+	.home .visual .card { position: absolute; inset: 8px 0 26px; overflow: hidden; display: flex; flex-direction: column; }
+	.home .visual .card .house { flex: 1; width: 100%; }
+	.home .visual .card .cap { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-size: 8px; font-weight: 700; color: var(--green); background: #fff; }
+	.home .visual .card .cap em { font-style: normal; color: var(--muted); font-weight: 600; }
+	.home .visual .badge {
+		position: absolute; right: -4px; top: 0;
+		background: var(--accent); color: var(--forest);
+		font-size: 8px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+		box-shadow: 0 6px 14px rgba(19,39,31,.18);
+	}
+
+	/* scene / ar */
+	.cam { flex: 1; min-height: 0; margin: 4px 10px 10px; perspective: 900px; position: relative; }
+	.facade {
+		position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+		transform: rotateX(3deg) rotateY(-5deg) scale(1.04); transform-origin: 50% 42%;
+		background: #b5654a;
+	}
+	.wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; mix-blend-mode: overlay; pointer-events: none; }
+	.mesh {
+		position: absolute; inset: 0; pointer-events: none;
+		background-image: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.4px);
+		background-size: 22px 22px; opacity: .12;
+	}
+	.shade {
+		position: absolute; inset: 0; pointer-events: none;
+		background:
+			linear-gradient(180deg, rgba(0,0,0,.3) 0%, transparent 16%, transparent 76%, rgba(0,0,0,.28) 100%),
+			radial-gradient(120% 120% at 50% 20%, transparent 52%, rgba(0,0,0,.32) 100%);
+	}
+	.door {
+		position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+		width: 86px; height: 132px; border-radius: 43px 43px 0 0;
+		background: linear-gradient(180deg, #a9603f, #7c442c);
+		border: 4px solid #efe5d6; border-bottom: 0;
+		box-shadow: 0 8px 20px rgba(0,0,0,.3);
+	}
+	.door::before { content: ""; position: absolute; left: 50%; top: 22px; width: 20px; height: 24px; transform: translateX(-50%); border-radius: 10px 10px 0 0; background: linear-gradient(145deg, #dff1f8, #a9ccdb); border: 3px solid #efe5d6; }
+	.door .knob { position: absolute; right: 10px; bottom: 26px; width: 5px; height: 5px; border-radius: 50%; background: #e0b52f; }
+	.window {
+		position: absolute; border-radius: 4px;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%, #cfe6ef 100%);
+		border: 4px solid #efe5d6;
+		box-shadow: 0 6px 14px rgba(0,0,0,.24), inset 0 0 0 1px rgba(255,255,255,.6);
+	}
+	.window::before, .window::after { content: ""; position: absolute; background: #efe5d6; }
+	.window::before { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+	.window::after { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+	.window.placed { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,178,58,.5), 0 10px 24px rgba(0,0,0,.3); }
+
+	.pin {
+		position: absolute; z-index: 4;
+		min-width: 16px; height: 16px; padding: 0 5px; border-radius: 999px;
+		background: rgba(19, 39, 31, 0.85); color: #fff;
+		font-size: 7px; font-weight: 700; letter-spacing: .04em;
+		display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+	}
+	.reticle { position: absolute; z-index: 4; }
+	.reticle span { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+	.reticle span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+	.reticle span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; }
+	.reticle span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 4px; }
+	.reticle span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+	.reticle .tag {
+		position: absolute; left: 0; top: -19px;
+		font-size: 7.5px; font-weight: 700; letter-spacing: .05em;
+		background: rgba(19, 39, 31, 0.85); color: #fff;
+		padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+	}
+	.measure { position: absolute; z-index: 4; display: flex; align-items: center; gap: 5px; }
+	.measure .line { height: 2px; background: var(--accent); position: relative; flex: 1; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+	.measure .line::before, .measure .line::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: var(--accent); }
+	.measure .line::before { left: 0; }
+	.measure .line::after { right: 0; }
+	.measure .val { font-size: 7.5px; font-weight: 800; color: var(--forest); background: var(--accent); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+	.status-pill {
+		position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 6px; z-index: 6;
+		background: rgba(19, 39, 31, 0.62); color: #fff;
+		font-size: 7.5px; font-weight: 600; letter-spacing: .06em;
+		padding: 4px 10px; border-radius: 999px;
+		-webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+	}
+	.status-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: #7ee2a8; box-shadow: 0 0 6px #7ee2a8; }
+	.level {
+		position: absolute; top: 10px; right: 10px; z-index: 6;
+		display: flex; align-items: center; gap: 5px;
+		background: rgba(19, 39, 31, 0.62); color: #fff;
+		font-size: 7px; letter-spacing: .08em;
+		padding: 3px 8px; border-radius: 999px;
+	}
+	.level .horizon { width: 22px; height: 1px; background: rgba(255,255,255,.7); position: relative; }
+	.level .horizon::after { content: ""; position: absolute; left: 50%; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
+	.ar-options {
+		position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 8px; z-index: 8;
+	}
+	.glass-pill {
+		display: flex; align-items: center; gap: 8px;
+		background: rgba(255,255,255,.92);
+		-webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+		border-radius: 999px; padding: 5px 6px 5px 11px;
+		box-shadow: 0 10px 24px rgba(19,39,31,.2);
+		font-size: 8px; font-weight: 700;
+	}
+	.glass-pill .btn { padding: 5px 10px; font-size: 7.5px; border-radius: 999px; }
+	.seg { display: flex; background: #f0ece1; border-radius: 8px; padding: 2px; }
+	.seg span { font-size: 7.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; color: var(--muted); }
+	.seg .on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+	/* catalogue */
+	.cat { display: flex; flex: 1; min-height: 0; padding: 0 14px 46px; gap: 10px; }
+	.cat .item {
+		flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+		overflow: hidden; display: flex; flex-direction: column;
+		box-shadow: 0 10px 22px rgba(19,39,31,.06);
+	}
+	.cat .item .thumb { flex: 1; position: relative; background: linear-gradient(180deg, #f1ede2, #e2dccd); }
+	.cat .item .thumb .mini-win {
+		position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+		width: 54%; height: 58%; border-radius: 3px;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%);
+		border: 4px solid #efe5d6; box-shadow: 0 4px 10px rgba(0,0,0,.18);
+	}
+	.cat .item .thumb .mini-win::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #efe5d6; transform: translateX(-50%); }
+	.cat .item .body { padding: 7px 9px 9px; background: #fff; }
+	.cat .item .name { font-size: 8.5px; font-weight: 800; }
+	.cat .item .size { font-size: 7px; color: var(--muted); margin-top: 1px; }
+	.cat .item .price { font-size: 8.5px; font-weight: 800; color: var(--green); margin-top: 4px; }
+
+	/* product detail */
+	.pd { display: flex; flex: 1; min-height: 0; padding: 0 14px 46px; gap: 14px; }
+	.pd .visual { width: 250px; flex: 0 0 auto; position: relative; }
+	.pd .visual .stage {
+		position: absolute; inset: 0;
+		border-radius: 16px; overflow: hidden;
+		background: linear-gradient(180deg, #efe9dc, #ded6c4);
+		display: grid; place-items: center;
+	}
+	.pd .visual .mini-win {
+		width: 96px; height: 120px; border-radius: 4px;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%);
+		border: 6px solid #efe5d6; box-shadow: 0 10px 22px rgba(0,0,0,.2);
+		position: relative;
+	}
+	.pd .visual .mini-win::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #efe5d6; transform: translateX(-50%); }
+	.pd .visual .mini-win::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: #efe5d6; transform: translateY(-50%); }
+	.pd .info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+	.pd .info h2 { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+	.pd .info .price { font-size: 12px; font-weight: 800; color: var(--green); margin-top: 2px; }
+	.pd .info .specs { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; font-size: 8px; color: var(--muted); }
+	.pd .info .specs b { color: var(--ink); font-weight: 700; }
+	.pd .info .swatches { display: flex; gap: 6px; margin-top: 7px; }
+	.pd .info .swatch { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+	.pd .info .swatch.on { box-shadow: 0 0 0 2px var(--green); }
+	.pd .info .cta { margin-top: auto; display: flex; gap: 8px; }
+
+	/* summary */
+	.sum { display: flex; flex: 1; min-height: 0; padding: 0 14px 46px; gap: 14px; }
+	.sum .list { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+	.sum .row {
+		display: flex; align-items: center; gap: 9px;
+		background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 9px;
+	}
+	.sum .row .sw { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(180deg, #efe9dc, #ded6c4); display: grid; place-items: center; flex: 0 0 auto; }
+	.sum .row .sw i { width: 12px; height: 16px; border: 2px solid #efe5d6; background: linear-gradient(145deg, #eaf6fb, #a9ccdb 60%); display: block; }
+	.sum .row .t { font-size: 8.5px; font-weight: 800; }
+	.sum .row .s { font-size: 7px; color: var(--muted); }
+	.sum .row .p { margin-left: auto; font-size: 8.5px; font-weight: 800; color: var(--green); }
+	.sum .total { display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; padding: 2px 3px 0; }
+	.sum .side { width: 216px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; }
+	.sum .side .card { padding: 10px 12px; }
+	.sum .side .muted { margin-bottom: 8px; }
+
+	/* showroom strip */
+	.showroom { display: flex; flex: 1; min-height: 0; padding: 0 16px 46px; gap: 18px; }
+	.showroom .info { width: 250px; display: flex; flex-direction: column; gap: 2px; }
+	.showroom .carousel { flex: 1; position: relative; }
+	.stack { position: relative; height: 100%; }
+	.stack .card {
+		position: absolute; left: 50%; top: 50%;
+		width: 168px; height: 116px; margin-left: -84px; margin-top: -58px;
+		overflow: hidden; display: flex; flex-direction: column;
+		border-radius: 14px;
+	}
+	.stack .card .house { flex: 1; width: 100%; }
+	.stack .card .cap { display: flex; justify-content: space-between; padding: 5px 8px; font-size: 7px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green); background: #fff; }
+	.stack .card.b1 { transform: translate(56px, 4px) scale(.9); opacity: .55; }
+	.stack .card.b2 { transform: translate(-56px, 4px) scale(.86); opacity: .4; }
+	.stack .card.front { z-index: 2; }
+	.dots { display: flex; gap: 5px; align-items: center; justify-content: center; margin-top: 6px; }
+	.dots i { width: 5px; height: 5px; border-radius: 50%; background: #d8d5ca; display: block; }
+	.dots i.on { background: var(--green); width: 16px; border-radius: 3px; }
+
+	/* ---------- dark "premium AR" theme ---------- */
+	body { background: #050604; }
+	.phone {
+		background: #0c0e0b; border-color: #1e201b;
+		box-shadow: 0 34px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
+	}
+	.screen { background: #0c0e0b; color: #edefe7; }
+	h1 { color: #fff; }
+	.h2 { color: #fff; }
+	.eyebrow { color: rgba(255,255,255,.42); font-family: Consolas, "SF Mono", monospace; letter-spacing: .16em; }
+	.muted { color: rgba(255,255,255,.55); }
+	.logo .my { color: #fff; }
+	.logo .house { color: #c9f45e; }
+	.logo .h { color: #c9f45e; }
+	.avatar { background: #c9f45e; color: #10120c; }
+	.chip { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.65); }
+	.chip.on { background: #c9f45e; border-color: #c9f45e; color: #10120c; }
+	.chip.accent { background: rgba(201,244,94,.12); border-color: transparent; color: #c9f45e; }
+	.btn { background: #c9f45e; color: #10120c; }
+	.btn.accent { background: #c9f45e; color: #10120c; }
+	.btn.ghost { border-color: rgba(255,255,255,.2); color: #fff; }
+	.card { background: #141712; border-color: rgba(255,255,255,.08); box-shadow: none; }
+	.dock {
+		background: rgba(20,23,18,.9); border-color: rgba(255,255,255,.1);
+		box-shadow: 0 12px 28px rgba(0,0,0,.45);
+	}
+	.dock span { color: rgba(255,255,255,.8); }
+	.dock .primary { background: #c9f45e; color: #10120c; }
+	.dock .sep { background: rgba(255,255,255,.15); }
+	.dock.dark { background: rgba(12,14,11,.72); border-color: rgba(255,255,255,.14); }
+	.dock.dark .primary { background: #c9f45e; color: #10120c; }
+	.home .visual .card .cap { background: #141712; color: #c9f45e; }
+	.home .visual .card .cap em { color: rgba(255,255,255,.45); }
+	.home .visual .badge { background: #c9f45e; color: #10120c; box-shadow: none; }
+	.seg { background: rgba(255,255,255,.07); }
+	.seg span { color: rgba(255,255,255,.5); }
+	.seg .on { background: #c9f45e; color: #10120c; box-shadow: none; }
+	.glass-pill { background: rgba(20,23,18,.85); color: #fff; border: 1px solid rgba(255,255,255,.12); }
+	.cat .item { background: #141712; border-color: rgba(255,255,255,.08); box-shadow: none; }
+	.cat .item .thumb { background: linear-gradient(180deg, #1c2018, #101208); }
+	.cat .item .body { background: #141712; }
+	.cat .item .name { color: #fff; }
+	.cat .item .size { color: rgba(255,255,255,.45); }
+	.cat .item .price { color: #c9f45e; }
+	.pd .visual .stage { background: linear-gradient(180deg, #1c2018, #0e100c); }
+	.pd .info h2 { color: #fff; }
+	.pd .info .price { color: #c9f45e; }
+	.pd .info .specs { color: rgba(255,255,255,.45); }
+	.pd .info .specs b { color: #fff; }
+	.pd .info .swatch { border-color: #0c0e0b; }
+	.sum .row { background: #141712; border-color: rgba(255,255,255,.08); }
+	.sum .row .sw { background: linear-gradient(180deg, #1c2018, #101208); }
+	.sum .row .t { color: #fff; }
+	.sum .row .p { color: #c9f45e; }
+	.sum .total { color: #fff; }
+	.sum .side .card { color: rgba(255,255,255,.7); }
+	.showroom .info .h2, .showroom .info .muted { color: rgba(255,255,255,.8); }
+	.stack .card { background: #141712; border-color: rgba(255,255,255,.08); }
+	.stack .card .cap { background: #141712; color: #c9f45e; }
+	.dots i { background: rgba(255,255,255,.18); }
+	.dots i.on { background: #c9f45e; }
+	.status-pill, .level { background: rgba(12,14,11,.7); border: 1px solid rgba(255,255,255,.1); }
+	.reticle span { border-color: #c9f45e; }
+	.reticle .tag { background: rgba(201,244,94,.92); color: #10120c; }
+	.measure .line, .measure .line::before, .measure .line::after { background: #c9f45e; }
+	.measure .val { background: #c9f45e; color: #10120c; }
+	.pin { background: rgba(201,244,94,.9); color: #10120c; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<defs>
+		<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#f8f1e2"/>
+			<stop offset="1" stop-color="#e6d6b8"/>
+		</linearGradient>
+		<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#eaf6fb"/>
+			<stop offset=".42" stop-color="#a9ccdb"/>
+			<stop offset=".5" stop-color="#f4fbff"/>
+			<stop offset="1" stop-color="#8fb6c8"/>
+		</linearGradient>
+		<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#585c59"/>
+			<stop offset="1" stop-color="#2a2e2c"/>
+		</linearGradient>
+		<linearGradient id="doorwood" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#8a5033"/>
+			<stop offset="1" stop-color="#5c3220"/>
+		</linearGradient>
+		<pattern id="brick" width="26" height="13" patternUnits="userSpaceOnUse">
+			<rect width="26" height="13" fill="#d9c2b2"/>
+			<rect x="1" y="1" width="24" height="5" rx="1" fill="#b96a4e"/>
+			<rect x="-12" y="7" width="24" height="5" rx="1" fill="#c07458"/>
+			<rect x="14" y="7" width="24" height="5" rx="1" fill="#b96a4e"/>
+		</pattern>
+		<filter id="grain">
+			<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+			<feColorMatrix type="saturate" values="0"/>
+			<feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+		</filter>
+		<symbol id="house-front" viewBox="0 0 220 150">
+			<ellipse cx="110" cy="143" rx="98" ry="6" fill="rgba(20,40,30,.16)"/>
+			<path d="M62 143h96l-7-6H69z" fill="#cbb99f"/>
+			<rect x="36" y="66" width="150" height="74" fill="url(#wall)"/>
+			<rect x="36" y="124" width="150" height="16" fill="url(#brick)"/>
+			<path d="M24 68 110 16l88 52z" fill="url(#roof)"/>
+			<path d="M52 52h116M66 42h88M82 32h56" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+			<path d="M24 68h174" stroke="#20231f" stroke-width="2"/>
+			<path d="M30 70h162l-6 6H36z" fill="rgba(0,0,0,.16)"/>
+			<rect x="146" y="28" width="11" height="26" fill="#6f4636"/>
+			<rect x="144" y="26" width="15" height="4" fill="#54331f"/>
+			<rect x="49" y="81" width="34" height="30" fill="rgba(0,0,0,.14)"/>
+			<rect x="50" y="80" width="32" height="28" fill="#fff"/>
+			<rect x="53" y="83" width="26" height="22" fill="url(#glass)"/>
+			<path d="M66 83v22M53 94h26" stroke="#fff" stroke-width="1.8"/>
+			<path d="M53 83l10 8" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+			<rect x="47" y="107" width="38" height="3" fill="#d9cbb4"/>
+			<rect x="139" y="81" width="34" height="30" fill="rgba(0,0,0,.14)"/>
+			<rect x="140" y="80" width="32" height="28" fill="#fff"/>
+			<rect x="143" y="83" width="26" height="22" fill="url(#glass)"/>
+			<path d="M156 83v22M143 94h26" stroke="#fff" stroke-width="1.8"/>
+			<path d="M143 83l10 8" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+			<rect x="137" y="107" width="38" height="3" fill="#d9cbb4"/>
+			<rect x="93" y="97" width="36" height="44" fill="#efe4d2"/>
+			<rect x="95" y="100" width="32" height="41" fill="url(#doorwood)"/>
+			<rect x="98" y="103" width="26" height="12" fill="url(#glass)"/>
+			<rect x="98" y="119" width="26" height="18" fill="none" stroke="#492817" stroke-width="1.4"/>
+			<circle cx="123" cy="121" r="1.8" fill="#e0b52f"/>
+			<ellipse cx="52" cy="140" rx="15" ry="8" fill="#3d6a4e"/>
+			<ellipse cx="168" cy="140" rx="16" ry="9" fill="#345a44"/>
+		</symbol>
+	</defs>
+</svg>
+
+<div class="gallery">
+
+	<!-- 1. Home -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="avatar">JO</span>
+			</header>
+			<div class="home">
+				<div class="copy">
+					<div class="eyebrow">AR · Vinduer &amp; døre</div>
+					<h1>Se det nye vindue, før du køber det.</h1>
+					<p class="muted">Ret kameraet mod din facade og prøv størrelser, glas og farver i dine egne omgivelser.</p>
+					<div class="cta">
+						<button class="btn accent">◉ Start AR-projekt</button>
+						<button class="btn ghost">Mine projekter</button>
+					</div>
+				</div>
+				<div class="visual">
+					<span class="badge">13 rum</span>
+					<div class="card">
+						<svg class="house" viewBox="0 0 220 150"><use href="#house-front"/></svg>
+						<div class="cap">Country estate <em>30's · 124 m²</em></div>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span class="primary">⌂</span><span>◫</span><span>◎</span><span class="sep"></span><span>?</span>
+			</nav>
+		</div></div>
+		<figcaption>01 · Home</figcaption>
+	</figure>
+
+	<!-- 2. AR scan -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="cam">
+				<div class="facade">
+					<svg class="wall" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#brick)"/></svg>
+					<div class="door" style="width:92px; height:152px;"><span class="knob"></span></div>
+					<div class="window" style="left:6%; top:26%; width:27%; height:33%;"></div>
+					<div class="window" style="right:6%; top:26%; width:27%; height:33%;"></div>
+					<svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+					<div class="mesh"></div>
+					<div class="shade"></div>
+					<div class="status-pill"><span class="dot"></span>Væg fundet · 12 m²</div>
+					<div class="level"><span class="horizon"></span>0°</div>
+					<div class="reticle" style="left:43%; top:24%; width:20%; height:40%;"><span></span><span></span><span></span><span></span><span class="tag">Ret mod en flade</span></div>
+					<div class="measure" style="left:34%; top:30%; width:20%;"><span class="val">240 cm</span><span class="line"></span></div>
+					<span class="pin" style="left:12%; bottom:16%;">a</span>
+					<span class="pin" style="right:14%; bottom:16%;">b</span>
+				</div>
+			</div>
+			<div class="ar-options">
+				<div class="seg"><span class="on">Vinduer</span><span>Døre</span><span>Mål</span></div>
+				<div class="glass-pill">Scan <button class="btn accent">◉</button></div>
+			</div>
+			<nav class="dock dark">
+				<span>←</span><span>⟳</span><span>⤢</span><span class="sep"></span><span class="primary">✓</span>
+			</nav>
+		</div></div>
+		<figcaption>02 · AR scan</figcaption>
+	</figure>
+
+	<!-- 3. Catalogue -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<div class="chips"><span class="chip on">Alle</span><span class="chip">1-fags</span><span class="chip accent">2-fags</span><span class="chip">3-fags</span></div>
+			</header>
+			<div class="cat">
+				<div class="item">
+					<div class="thumb"><span class="mini-win" style="width:42%;height:64%;"></span></div>
+					<div class="body"><div class="name">Villa · 1-fags</div><div class="size">800 × 1 200 mm</div><div class="price">fra 1 890 kr</div></div>
+				</div>
+				<div class="item">
+					<div class="thumb"><span class="mini-win"></span></div>
+					<div class="body"><div class="name">Villa · 2-fags</div><div class="size">1 200 × 1 400 mm</div><div class="price">fra 2 490 kr</div></div>
+				</div>
+				<div class="item">
+					<div class="thumb"><span class="mini-win" style="width:72%;height:52%;"></span></div>
+					<div class="body"><div class="name">Villa · 3-fags</div><div class="size">1 800 × 1 400 mm</div><div class="price">fra 3 290 kr</div></div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span>←</span><span>⌂</span><span class="sep"></span><span class="primary">?</span>
+			</nav>
+		</div></div>
+		<figcaption>03 · Window catalogue</figcaption>
+	</figure>
+
+	<!-- 4. AR placement -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="cam">
+				<div class="facade">
+					<svg class="wall" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#brick)"/></svg>
+					<div class="door" style="width:92px; height:152px;"><span class="knob"></span></div>
+					<div class="window placed" style="left:7%; top:27%; width:29%; height:34%;"></div>
+					<div class="window" style="right:7%; top:27%; width:29%; height:34%;"></div>
+					<svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+					<div class="mesh"></div>
+					<div class="shade"></div>
+					<div class="level"><span class="horizon"></span>0°</div>
+					<div class="measure" style="left:9%; top:21%; width:24%;"><span class="val">1 200 mm</span><span class="line"></span></div>
+					<div class="measure" style="left:2%; top:34%; width:14%;"><span class="val">1 400</span><span class="line"></span></div>
+					<span class="pin" style="left:12%; bottom:14%;">A</span>
+				</div>
+			</div>
+			<div class="ar-options">
+				<div class="glass-pill">Villa · 2-fags <button class="btn ghost small" style="border-radius:999px;">Skift</button></div>
+				<div class="seg"><span class="on">Vindue</span><span>Dør</span></div>
+			</div>
+			<nav class="dock dark">
+				<span>←</span><span>⟳</span><span class="sep"></span><span class="primary">✓ Gem</span>
+			</nav>
+		</div></div>
+		<figcaption>04 · AR placement</figcaption>
+	</figure>
+
+	<!-- 5. Product detail -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip accent">2-fags vindue</span>
+			</header>
+			<div class="pd">
+				<div class="visual">
+					<div class="stage"><span class="mini-win"></span></div>
+				</div>
+				<div class="info">
+					<div class="eyebrow">Villa-serien</div>
+					<h2>Villa 2-fags · Fast ramme</h2>
+					<div class="price">fra 2 490 kr</div>
+					<div class="specs">
+						<span>Størrelse <b>1 200 × 1 400 mm</b></span>
+						<span>Materiale <b>Fyrretræ</b></span>
+						<span>Glas <b>3-lags energiglas</b></span>
+						<span>U-værdi <b>0,78</b></span>
+					</div>
+					<div class="swatches">
+						<span class="swatch on" style="background:#e0b52f;"></span>
+						<span class="swatch" style="background:#8a5b40;"></span>
+						<span class="swatch" style="background:#f3e7cf;"></span>
+						<span class="swatch" style="background:#16382b;"></span>
+					</div>
+					<div class="cta">
+						<button class="btn accent">◉ Prøv i AR</button>
+						<button class="btn ghost">Sammenlign</button>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span>←</span><span>♡</span><span class="sep"></span><span class="primary">＋</span>
+			</nav>
+		</div></div>
+		<figcaption>05 · Product detail</figcaption>
+	</figure>
+
+	<!-- 6. Summary -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip">3 varer</span>
+			</header>
+			<div class="sum">
+				<div class="list">
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Villa · 2-fags</div><div class="s">1 200 × 1 400 · Stue</div></span><span class="p">2 490 kr</span></div>
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Villa · 1-fags</div><div class="s">800 × 1 200 · Køkken</div></span><span class="p">1 890 kr</span></div>
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Terrasse-dør</div><div class="s">900 × 2 100 · Stue</div></span><span class="p">4 120 kr</span></div>
+					<div class="total"><span>I alt · ekskl. montering</span><span>8 500 kr</span></div>
+				</div>
+				<div class="side">
+					<div class="card">
+						<div class="h2">Klar til tilbud?</div>
+						<div class="muted">Vi vender tilbage inden 2 hverdage med pris og montering.</div>
+						<button class="btn accent block">Send forespørgsel</button>
+					</div>
+					<div class="card" style="display:flex; align-items:center; gap:8px;">
+						<span style="width:22px;height:22px;border-radius:50%;background:#e7f1ea;color:var(--green);display:grid;place-items:center;font-size:10px;">✓</span>
+						<div><div class="t" style="font-size:8px;font-weight:800;">Gratis opmåling</div><div class="s" style="font-size:6.5px;color:var(--muted);">i hele Danmark</div></div>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span>←</span><span class="sep"></span><span class="primary">✓</span>
+			</nav>
+		</div></div>
+		<figcaption>06 · Summary</figcaption>
+	</figure>
+
+	<!-- 7. Showrooms -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip">Showrooms</span>
+			</header>
+			<div class="showroom">
+				<div class="info">
+					<div class="h2" style="font-size:15px;">Se produkterne i virkeligheden</div>
+					<div class="eyebrow" style="margin-top:8px;">Åbningstider</div>
+					<div class="muted" style="color:var(--ink);font-size:8.5px;">Man-fre 8-16 · Lør 10-14</div>
+					<div class="eyebrow" style="margin-top:6px;">Adresse</div>
+					<div class="muted" style="font-size:8.5px;">Skytten 8, 5500 Langeskov</div>
+					<div class="eyebrow" style="margin-top:6px;">Web</div>
+					<a class="muted" href="#" style="color:var(--green);text-decoration:underline;font-size:8.5px;">myhouse.dk ↗</a>
+				</div>
+				<div class="carousel">
+					<div class="stack">
+						<div class="card b2"><svg class="house" viewBox="0 0 220 150"><use href="#house-front"/></svg><span class="cap">Hørning <em>›</em></span></div>
+						<div class="card b1"><svg class="house" viewBox="0 0 220 150"><use href="#house-front"/></svg><span class="cap">Aarhus <em>›</em></span></div>
+						<div class="card front"><svg class="house" viewBox="0 0 220 150"><use href="#house-front"/></svg><span class="cap">Langeskov <em>›</em></span></div>
+					</div>
+					<div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span>←</span><span>⌂</span><span class="sep"></span><span class="primary">◎</span>
+			</nav>
+		</div></div>
+		<figcaption>07 · Showrooms</figcaption>
+	</figure>
+
+</div>
+</body>
+</html>

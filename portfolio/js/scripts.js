@@ -490,6 +490,7 @@ const common = {
               panel.classList.add('run');
           };
 
+          let releaseHeight = null;
           const setActiveGame = function(game) {
               const startHeight = demoBody ? demoBody.offsetHeight : null;
               if (demoBody && startHeight) demoBody.style.height = startHeight + 'px';
@@ -503,14 +504,28 @@ const common = {
               if (filenameEl && filenames[game]) filenameEl.textContent = filenames[game];
 
               if (demoBody && startHeight) {
-                  void demoBody.offsetHeight; // commit the pinned starting height before measuring the new one
-                  const endHeight = demoBody.scrollHeight;
-                  demoBody.style.height = endHeight + 'px';
-                  const releaseHeight = function() {
-                      demoBody.style.height = 'auto';
+                  // Measure the new content at its natural height: scrollHeight never
+                  // reports less than the pinned height, so it can't show a shrink.
+                  demoBody.style.height = 'auto';
+                  const endHeight = demoBody.offsetHeight;
+                  demoBody.style.height = startHeight + 'px';
+                  void demoBody.offsetHeight; // commit the pinned starting height before animating
+                  if (releaseHeight) {
                       demoBody.removeEventListener('transitionend', releaseHeight);
-                  };
-                  demoBody.addEventListener('transitionend', releaseHeight);
+                      releaseHeight = null;
+                  }
+                  if (endHeight === startHeight) {
+                      demoBody.style.height = 'auto'; // no transition will run to release it
+                  } else {
+                      demoBody.style.height = endHeight + 'px';
+                      releaseHeight = function(e) {
+                          if (e.target !== demoBody || e.propertyName !== 'height') return;
+                          demoBody.style.height = 'auto';
+                          demoBody.removeEventListener('transitionend', releaseHeight);
+                          releaseHeight = null;
+                      };
+                      demoBody.addEventListener('transitionend', releaseHeight);
+                  }
               }
           };
 
@@ -771,16 +786,16 @@ const common = {
             outcome: 'Turned a limited-budget AR idea into a usable shopping flow.',
             problem: 'The client struggled to grow market share and lacked a strong digital presence, while needing an immersive AR experience on a limited budget.',
             solution: 'Created an easy-to-use AR application focused on user-requested features. Integrated lead generation and brand awareness while connecting to the existing website.',
-            details: 'assets/docs/MyHouse.pdf',
+            details: '',
             images: [
-                { src: 'assets/img/MyHouse_Mockup_sketch-1.png' },
-                { src: 'assets/img/myhouse_2.jpg' },
-                { src: 'assets/img/myhouse_3.jpg' },
-                { src: 'assets/img/myhouse_4.jpg' },
-                { src: 'assets/img/myhouse_5.jpg' },
-                { src: 'assets/img/myhouse_6.jpg' },
-                { src: 'assets/img/myhouse_7.jpg' },
-                { src: 'assets/img/myhouse_8.jpg' }
+                { src: 'assets/img/myhouse_1.png' },
+                { src: 'assets/img/myhouse_2.png' },
+                { src: 'assets/img/myhouse_3.png' },
+                { src: 'assets/img/myhouse_4.png' },
+                { src: 'assets/img/myhouse_5.png' },
+                { src: 'assets/img/myhouse_6.png' },
+                { src: 'assets/img/myhouse_7.png' },
+                { src: 'assets/img/myhouse_8.png' }
             ]
         },
         rentestate: {

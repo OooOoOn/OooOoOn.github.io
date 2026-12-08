@@ -1,0 +1,646 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyHouse - fresh AR concept</title>
+<style>
+	:root {
+		--bg: #f4f7f2;
+		--card: #ffffff;
+		--ink: #1b2620;
+		--muted: #7d8a81;
+		--blue: #3f8ef7;
+		--blue-soft: #e8f1fd;
+		--line: #e8ece5;
+		--mint: #e4f2ea;
+		--green: #1f6b4f;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		background: #0a0908; color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+		padding: 40px 20px;
+	}
+	.gallery { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+	.mock { width: 620px; }
+	.mock figcaption {
+		margin-top: 12px; text-align: center; font-size: 12px;
+		letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45);
+	}
+
+	.phone {
+		position: relative; width: 620px; height: 300px;
+		border-radius: 34px; border: 8px solid #141210;
+		background: var(--bg); overflow: hidden;
+		box-shadow: 0 34px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07);
+	}
+	.screen { height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); overflow: hidden; position: relative; }
+
+	h1 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.12; }
+	.h2 { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+	.eyebrow { font-size: 7.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+	.muted { color: var(--muted); font-size: 8.5px; line-height: 1.5; }
+
+	.appbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 34px 4px; position: relative; z-index: 10; }
+	.logo { display: flex; align-items: baseline; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+	.logo .my { color: var(--ink); }
+	.logo .house { color: var(--green); }
+	.logo .h { color: var(--blue); }
+	.avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 7.5px; font-weight: 800; }
+
+	.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+	.chip { font-size: 7.5px; font-weight: 700; letter-spacing: .05em; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+	.chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+	.chip.soft { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+
+	.btn {
+		border: 0; border-radius: 11px; padding: 9px 15px;
+		background: var(--blue); color: #fff;
+		font: inherit; font-size: 9.5px; font-weight: 700; letter-spacing: .02em;
+		display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+	}
+	.btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+	.btn.small { padding: 6px 11px; font-size: 8.5px; border-radius: 9px; }
+	.btn.block { width: 100%; }
+
+	.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 24px rgba(27, 38, 32, .06); }
+
+	.dock {
+		position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 4px; z-index: 9;
+		background: rgba(255, 255, 255, .94);
+		-webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+		border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+		box-shadow: 0 12px 28px rgba(27, 38, 32, .14);
+	}
+	.dock span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--muted); }
+	.dock .primary { background: var(--ink); color: #fff; }
+	.dock .sep { width: 1px; height: 14px; border-radius: 0; background: var(--line); }
+	svg.i { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+	.btn svg.i { width: 9px; height: 9px; }
+	.proj.new .plus svg.i { width: 12px; height: 12px; }
+	.ba .handle svg.i { width: 10px; height: 10px; }
+
+	/* home */
+	.home { position: relative; flex: 1; min-height: 0; margin-top: -34px; padding: 0 0 0 34px; overflow: hidden; }
+	.home .hero-img {
+		position: absolute; top: 0; right: 0; bottom: 0; left: 42%;
+		background: url("../assets/img/house_ref_3.jpg") center 64% / cover no-repeat;
+		-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.04) 5%, rgba(0,0,0,.15) 14%, rgba(0,0,0,.4) 28%, rgba(0,0,0,.72) 44%, rgba(0,0,0,.93) 62%);
+		mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.04) 5%, rgba(0,0,0,.15) 14%, rgba(0,0,0,.4) 28%, rgba(0,0,0,.72) 44%, rgba(0,0,0,.93) 62%);
+	}
+	.home .copy { position: relative; z-index: 3; width: 40%; height: 100%; display: flex; flex-direction: column; padding: 40px 0 52px; }
+	.home .copy .eyebrow { display: flex; align-items: center; gap: 6px; }
+	.home .copy .eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(63,142,247,.16); }
+	.home .copy h1 { margin: 8px 0 9px; max-width: 222px; font-size: 23px; line-height: 1.05; }
+	.home .copy h1 em { font-style: normal; color: var(--blue); }
+	.home .copy p { max-width: 212px; }
+	.home .copy .cta { margin-top: 13px; display: flex; gap: 8px; }
+	.home .copy .btn { padding: 10px 15px; border-radius: 12px; }
+	.home .copy .meta { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 7px; font-weight: 600; color: var(--muted); }
+	.home .copy .meta span { display: flex; align-items: center; gap: 5px; }
+	.home .copy .meta b {
+		width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto;
+		background: var(--blue); position: relative; display: inline-block;
+	}
+	.home .copy .meta b::after {
+		content: ""; position: absolute; left: 2.6px; top: 2.2px;
+		width: 3.6px; height: 1.8px;
+		border-left: 1.1px solid #fff; border-bottom: 1.1px solid #fff;
+		transform: rotate(-45deg);
+	}
+	.home .ar-card {
+		position: absolute; z-index: 4; right: 34px; bottom: 50px;
+		width: 172px; display: flex; align-items: center; gap: 9px;
+		background: rgba(255,255,255,.95);
+		-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+		border-radius: 14px; padding: 8px;
+		box-shadow: 0 16px 32px rgba(27,38,32,.24);
+	}
+	.home .ar-card .win-thumb {
+		display: block; width: 38px; height: 46px; flex: 0 0 auto; position: relative;
+		border-radius: 4px; border: 3px solid #fff;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%, #cfe6ef 100%);
+		box-shadow: 0 4px 10px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.06);
+	}
+	.home .ar-card .win-thumb::before, .home .ar-card .win-thumb::after { content: ""; position: absolute; background: #fff; }
+	.home .ar-card .win-thumb::before { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
+	.home .ar-card .win-thumb::after { top: 50%; left: 0; right: 0; height: 1.5px; transform: translateY(-50%); }
+	.home .ar-card .t { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: -.01em; }
+	.home .ar-card .s { display: block; font-size: 6.5px; color: var(--muted); margin-top: 1px; }
+	.home .ar-card .p { display: block; font-size: 8.5px; font-weight: 800; color: var(--blue); margin-top: 3px; }
+
+	/* projects */
+	.projects { flex: 1; min-height: 0; padding: 0 34px 46px; display: flex; gap: 10px; }
+	.proj {
+		flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 14px;
+		overflow: hidden; display: flex; flex-direction: column;
+		box-shadow: 0 10px 22px rgba(27,38,32,.06);
+	}
+	.proj .thumb { flex: 1; min-height: 0; background-size: cover; background-position: center; }
+	.proj .meta { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 1px; }
+	.proj .t { font-size: 8.5px; font-weight: 800; }
+	.proj .s { font-size: 7px; color: var(--muted); }
+	.proj .p { font-size: 8px; font-weight: 800; color: var(--blue); margin-top: 3px; }
+	.proj.new {
+		border: 1.5px dashed var(--blue); background: var(--blue-soft);
+		align-items: center; justify-content: center; text-align: center;
+		gap: 4px; padding: 10px; box-shadow: none;
+	}
+	.proj.new .plus {
+		width: 28px; height: 28px; border-radius: 50%;
+		background: var(--blue); color: #fff;
+		display: grid; place-items: center; font-size: 16px; font-weight: 600;
+		box-shadow: 0 4px 10px rgba(63,142,247,.4);
+		margin-bottom: 2px;
+	}
+	.proj.new .t { color: var(--blue); }
+	.proj.new .s { color: #6f93bd; }
+
+	/* AR scene over a real photo */
+	.cam { flex: 1; min-height: 0; margin: 4px 10px 10px; position: relative; }
+	.cam.full { margin: 0; }
+	.cam.full .feed { border-radius: 0; }
+	.cam .feed {
+		position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+		background: url("../assets/img/house_ref_1.jpg") center 42% / cover no-repeat;
+	}
+	.cam .feed .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.1) 0%, transparent 30%, transparent 70%, rgba(10,20,15,.25) 100%); }
+	.win-ar {
+		position: absolute; border-radius: 2px;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%, #cfe6ef 100%);
+		border: 4px solid #f0e6d8;
+		box-shadow: 0 10px 24px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.6);
+	}
+	.win-ar::before, .win-ar::after { content: ""; position: absolute; background: #f0e6d8; }
+	.win-ar::before { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+	.win-ar::after { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+	.reticle { position: absolute; z-index: 4; }
+	.reticle span { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+	.reticle span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+	.reticle span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; }
+	.reticle span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 4px; }
+	.reticle span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+	.reticle .tag {
+		position: absolute; left: 0; top: -19px;
+		font-size: 7.5px; font-weight: 700; letter-spacing: .05em;
+		background: rgba(255,255,255,.94); color: var(--ink);
+		padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+		box-shadow: 0 3px 8px rgba(0,0,0,.18);
+	}
+	.measure { position: absolute; z-index: 4; display: flex; align-items: center; gap: 5px; }
+	.measure .line { height: 2px; background: var(--blue); position: relative; flex: 1; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+	.measure .line::before, .measure .line::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: var(--blue); }
+	.measure .line::before { left: 0; }
+	.measure .line::after { right: 0; }
+	.measure .val { font-size: 7.5px; font-weight: 800; color: #fff; background: var(--blue); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+	.status-pill {
+		position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 6px; z-index: 6;
+		background: rgba(255,255,255,.94); color: var(--ink);
+		font-size: 7.5px; font-weight: 700; letter-spacing: .06em;
+		padding: 4px 10px; border-radius: 999px;
+		box-shadow: 0 6px 14px rgba(0,0,0,.16);
+	}
+	.status-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: #3ec07a; box-shadow: 0 0 6px #3ec07a; }
+	.ar-options {
+		position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%);
+		display: flex; align-items: center; gap: 8px; z-index: 8;
+	}
+	.glass-pill {
+		display: flex; align-items: center; gap: 8px;
+		background: rgba(255,255,255,.94);
+		-webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+		border-radius: 999px; padding: 5px 6px 5px 11px;
+		box-shadow: 0 10px 24px rgba(0,0,0,.18);
+		font-size: 8px; font-weight: 700;
+	}
+	.seg { display: flex; background: rgba(255,255,255,.94); border-radius: 9px; padding: 2px; box-shadow: 0 6px 14px rgba(0,0,0,.14); }
+	.seg span { font-size: 7.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; color: var(--muted); }
+	.seg .on { background: var(--ink); color: #fff; }
+
+	/* before / after slider */
+	.ba {
+		flex: 1; min-height: 0; margin: 4px 10px 10px; border-radius: 18px; overflow: hidden; position: relative;
+		background: url("../assets/img/house_ref_1.jpg") center 42% / cover no-repeat;
+	}
+	.ba .after-half { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; overflow: hidden; border-left: 2px solid #fff; box-shadow: -2px 0 12px rgba(0,0,0,.25); }
+	.ba .after-half .img {
+		position: absolute; top: 0; right: 0; bottom: 0; width: 200%;
+		background: url("../assets/img/house_ref_1.jpg") center 42% / cover no-repeat;
+		filter: brightness(1.07) saturate(1.06);
+	}
+	.ba .after-half .img .tint { position: absolute; inset: 0; background: rgba(63, 142, 247, .08); }
+	.ba .after-half .win-ar { left: 58%; top: 30%; width: 22%; height: 28%; }
+	.ba .handle {
+		position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+		width: 36px; height: 36px; border-radius: 50%;
+		background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06);
+		display: flex; align-items: center; justify-content: center; gap: 2px;
+		font-size: 12px; color: var(--blue);
+		z-index: 5;
+	}
+	.ba .tag {
+		position: absolute; top: 10px; z-index: 4;
+		font-size: 7.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+		padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.94);
+	}
+	.ba .tag.before { left: 34px; color: var(--muted); }
+	.ba .tag.after { right: 34px; color: var(--blue); }
+	.ba .hint {
+		position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 4;
+		font-size: 7px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+		background: rgba(255,255,255,.9); color: var(--muted);
+		padding: 3px 9px; border-radius: 999px;
+	}
+
+	/* configurator */
+	.config { display: flex; flex: 1; min-height: 0; padding: 0 34px 46px; gap: 14px; }
+	.config .stage {
+		width: 250px; flex: 0 0 auto; border-radius: 16px; overflow: hidden;
+		background: linear-gradient(180deg, #eef3f8, #dfe8ef);
+		display: grid; place-items: center;
+		border: 1px solid var(--line);
+	}
+	.win-big {
+		width: 110px; height: 140px; border-radius: 4px;
+		background: linear-gradient(145deg, #eaf6fb 0%, #a9ccdb 38%, #f4fbff 46%, #8fb6c8 72%);
+		border: 7px solid #fff; box-shadow: 0 14px 30px rgba(27,38,32,.2);
+		position: relative;
+	}
+	.win-big::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #fff; transform: translateX(-50%); }
+	.win-big::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: #fff; transform: translateY(-50%); }
+	.config .opts { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+	.config .opts h2 { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+	.config .opts .price { font-size: 12px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+	.slider { margin-top: 8px; }
+	.slider .row { display: flex; justify-content: space-between; font-size: 8px; color: var(--muted); margin-bottom: 3px; }
+	.slider .row b { color: var(--ink); }
+	.slider .track { height: 4px; border-radius: 2px; background: var(--line); position: relative; }
+	.slider .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: var(--blue); border-radius: 2px; }
+	.slider .track::after { content: ""; position: absolute; left: 62%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--blue); transform: translate(-50%, -50%); }
+	.config .opts .glass-opts { display: flex; gap: 5px; margin-top: 7px; }
+	.config .opts .cta { margin-top: auto; display: flex; gap: 8px; }
+
+	/* floor plan */
+	.plan { display: flex; flex: 1; min-height: 0; padding: 0 34px 46px; gap: 14px; }
+	.plan .drawing {
+		width: 300px; flex: 0 0 auto; border-radius: 16px;
+		background: #fff; border: 1px solid var(--line);
+		display: grid; place-items: center;
+	}
+	.plan .rooms { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+	.room {
+		display: flex; align-items: center; gap: 9px;
+		background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px;
+	}
+	.room .sw { width: 24px; height: 24px; border-radius: 7px; background: var(--blue-soft); display: grid; place-items: center; flex: 0 0 auto; }
+	.room .sw i { width: 10px; height: 13px; border: 2px solid #fff; background: linear-gradient(145deg, #eaf6fb, #a9ccdb 60%); display: block; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+	.room .t { font-size: 8.5px; font-weight: 800; }
+	.room .s { font-size: 7px; color: var(--muted); }
+	.room .p { margin-left: auto; font-size: 8px; font-weight: 800; color: var(--blue); }
+
+	/* order */
+	.order { display: flex; flex: 1; min-height: 0; padding: 0 34px 46px; gap: 14px; }
+	.order .list { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+	.order .row {
+		display: flex; align-items: center; gap: 9px;
+		background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 9px;
+	}
+	.order .row .sw { width: 26px; height: 26px; border-radius: 7px; background: var(--blue-soft); display: grid; place-items: center; flex: 0 0 auto; }
+	.order .row .sw i { width: 12px; height: 16px; border: 2px solid #fff; background: linear-gradient(145deg, #eaf6fb, #a9ccdb 60%); display: block; }
+	.order .row .t { font-size: 8.5px; font-weight: 800; }
+	.order .row .s { font-size: 7px; color: var(--muted); }
+	.order .row .p { margin-left: auto; font-size: 8.5px; font-weight: 800; color: var(--blue); }
+	.order .total { display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; padding: 2px 3px 0; }
+	.order .side { width: 218px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; }
+	.order .side .card { padding: 10px 12px; }
+	.timeline { margin-top: 7px; display: flex; flex-direction: column; gap: 6px; }
+	.tl { display: flex; gap: 8px; align-items: flex-start; font-size: 7.5px; color: var(--muted); }
+	.tl .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); margin-top: 2px; flex: 0 0 auto; }
+	.tl.done .dot { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+	.tl.done { color: var(--ink); font-weight: 700; }
+
+	/* contact */
+	.contact { display: flex; flex: 1; min-height: 0; padding: 2px 34px 46px; gap: 16px; }
+	.contact .info { width: 40%; display: flex; flex-direction: column; padding-top: 4px; }
+	.contact .info h1 { font-size: 19px; margin: 6px 0 8px; max-width: 224px; }
+	.contact .info h1 em { font-style: normal; color: var(--blue); }
+	.contact .info p { max-width: 208px; }
+	.contact .ways { margin-top: auto; display: flex; flex-direction: column; gap: 7px; }
+	.contact .way { display: flex; align-items: center; gap: 8px; }
+	.contact .way .ic {
+		width: 24px; height: 24px; border-radius: 8px; flex: 0 0 auto;
+		background: var(--blue-soft); color: var(--blue);
+		display: grid; place-items: center; font-size: 10px;
+	}
+	.contact .way .t { font-size: 8.5px; font-weight: 800; }
+	.contact .way .s { font-size: 6.5px; color: var(--muted); }
+	.contact .way .online { display: inline-flex; align-items: center; gap: 3px; }
+	.contact .way .online::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #3ec07a; }
+	.contact .form-card {
+		flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+		overflow: hidden; display: flex; flex-direction: column;
+		box-shadow: 0 14px 30px rgba(27,38,32,.08);
+		margin-bottom: -8px;
+	}
+	.contact .form-card .fc-photo {
+		flex: 0 0 46px; height: 46px; position: relative;
+		background: url("../assets/img/house_ref_1.jpg") center 42% / cover no-repeat;
+	}
+	.contact .form-card .fc-photo::after {
+		content: ""; position: absolute; inset: 0;
+		background: linear-gradient(0deg, rgba(27,38,32,.22), transparent 60%);
+	}
+	.contact .form-card .fc-body { padding: 11px 12px 6px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+	.contact .form-card .fc-head { display: flex; justify-content: space-between; align-items: center; }
+	.contact .form-card .fc-head .h2 { font-size: 11px; }
+	.contact .form-card .fc-head .free { font-size: 6.5px; font-weight: 800; color: var(--green); background: var(--mint); padding: 3px 7px; border-radius: 999px; }
+	.contact .field { display: flex; flex-direction: column; gap: 3px; }
+	.contact .field span { font-size: 6px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+	.contact .field div {
+		height: 21px; border: 1px solid var(--line); border-radius: 8px;
+		background: #fbfcfa; display: flex; align-items: center; padding: 0 8px;
+		font-size: 7.5px; color: #a9b3ac;
+	}
+	.contact .form-card .btn { margin-top: auto; width: 100%; }
+	.contact .form-card .note { font-size: 6px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="gallery">
+
+	<!-- 1. Home -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="avatar">JO</span>
+			</header>
+			<div class="home">
+				<div class="hero-img"></div>
+				<div class="copy">
+					<div class="eyebrow"><span class="dot"></span> AR · Windows &amp; doors</div>
+					<h1>Try the new window on <em>your own house.</em></h1>
+					<p class="muted">Point the camera at your facade and see sizes, glass and colors in your own surroundings.</p>
+					<div class="cta">
+						<button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg> Start AR project</button>
+						<button class="btn ghost">My projects</button>
+					</div>
+					<div class="meta">
+						<span><b></b> Free measuring across Denmark</span>
+						<span><b></b> Delivery in 3 weeks</span>
+					</div>
+				</div>
+				<div class="ar-card">
+					<span class="win-thumb"></span>
+					<span>
+						<span class="t">Villa 2-pane</span>
+						<span class="s">1,200 × 1,400</span>
+						<span class="p">from 2,490 kr</span>
+					</span>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>01 · Home</figcaption>
+	</figure>
+
+	<!-- 2. Inspiration -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<div class="chips"><span class="chip on">All</span><span class="chip">Windows</span><span class="chip">Doors</span></div>
+			</header>
+			<div style="padding: 2px 34px 8px; display: flex; align-items: baseline; gap: 8px;">
+				<div class="h2" style="font-size: 15px;">My projects</div>
+				<div class="muted" style="font-size: 7.5px;">3 active · 1 draft</div>
+			</div>
+			<div class="projects">
+				<div class="proj">
+					<div class="thumb" style="background-image:url('../assets/img/house_ref_1.jpg');"></div>
+					<div class="meta"><div class="t">Country estate</div><div class="s">13 rooms · 8 windows</div><div class="p">8,500 kr</div></div>
+				</div>
+				<div class="proj">
+					<div class="thumb" style="background-image:url('../assets/img/house_ref_2.jpg');"></div>
+					<div class="meta"><div class="t">Summer house</div><div class="s">5 rooms · 4 windows</div><div class="p">3,210 kr</div></div>
+				</div>
+				<div class="proj">
+					<div class="thumb" style="background-image:url('../assets/img/house_ref_3.jpg');"></div>
+					<div class="meta"><div class="t">Brick villa</div><div class="s">9 rooms · 6 windows</div><div class="p">5,980 kr</div></div>
+				</div>
+				<div class="proj new">
+					<span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+					<div class="t">New project</div>
+					<div class="s">Start with a room<br>or a facade</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>02 · Inspiration</figcaption>
+	</figure>
+
+	<!-- 3. AR live -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<div class="cam full">
+				<div class="feed"><div class="tint"></div></div>
+				<div class="status-pill"><span class="dot"></span>Facade found · 12 m²</div>
+				<div class="win-ar" style="left:22%; top:32%; width:30%; height:32%;"></div>
+				<div class="reticle" style="left:19%; top:28%; width:36%; height:40%;"><span></span><span></span><span></span><span></span><span class="tag">Villa · 2-pane · 1200 × 1400</span></div>
+				<div class="measure" style="left:23%; top:26%; width:28%;"><span class="val">1,200 mm</span><span class="line"></span></div>
+				<div class="measure" style="left:16%; top:36%; width:12%;"><span class="val">1,400</span><span class="line"></span></div>
+			</div>
+			<div class="ar-options">
+				<div class="seg"><span class="on">Window</span><span>Door</span><span>Measure</span></div>
+				<div class="glass-pill">Save <button class="btn small"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>03 · AR live</figcaption>
+	</figure>
+
+	<!-- 4. Before / after slider -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip soft">Before / After</span>
+			</header>
+			<div class="ba">
+				<div class="after-half"><div class="img"><div class="tint"></div></div></div>
+				<span class="handle"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></span>
+				<span class="tag before">Before</span>
+				<span class="tag after">After · Villa 2-pane</span>
+				<span class="hint">Drag to compare</span>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 20.5S4.5 16 2.9 11.6A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9.1 4.6C19.5 16 12 20.5 12 20.5z"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>04 · Before / After</figcaption>
+	</figure>
+
+	<!-- 5. Configurator -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip soft">Villa series</span>
+			</header>
+			<div class="config">
+				<div class="stage"><div class="win-big"></div></div>
+				<div class="opts">
+					<h2>Villa 2-pane</h2>
+					<div class="price">from 2,490 kr</div>
+					<div class="slider">
+						<div class="row"><span>Width</span><b>1,200 mm</b></div>
+						<div class="track"><i></i></div>
+					</div>
+					<div class="slider">
+						<div class="row"><span>Height</span><b>1,400 mm</b></div>
+						<div class="track"><i style="width:48%;"></i></div>
+					</div>
+					<div class="glass-opts">
+						<span class="chip on">Double glazed</span><span class="chip">Triple energy</span><span class="chip">Laminated</span>
+					</div>
+					<div class="cta">
+						<button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg> Try in AR</button>
+						<button class="btn ghost">Add to project</button>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>05 · Configurator</figcaption>
+	</figure>
+
+	<!-- 6. Floor plan -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<div class="chips"><span class="chip on">Living room</span><span class="chip">1st floor</span></div>
+			</header>
+			<div class="plan">
+				<div class="drawing">
+					<svg width="250" height="170" viewBox="0 0 250 170">
+						<rect x="14" y="12" width="222" height="146" fill="#f7f9f6" stroke="#1b2620" stroke-width="2.5"/>
+						<path d="M118 12v58M118 112v46M14 96h58M104 96h132" fill="none" stroke="#1b2620" stroke-width="2"/>
+						<path d="M96 12v58M118 70h136M72 96v62" fill="none" stroke="#1b2620" stroke-width="1.2" stroke-dasharray="4 3"/>
+						<g fill="#3f8ef7">
+							<rect x="110" y="20" width="16" height="5" rx="1"/>
+							<rect x="110" y="60" width="16" height="5" rx="1"/>
+							<rect x="190" y="90" width="16" height="5" rx="1"/>
+							<rect x="30" y="90" width="5" height="16" rx="1"/>
+						</g>
+						<g font-size="7" fill="#7d8a81" font-family="sans-serif">
+							<text x="30" y="30">Living room</text>
+							<text x="140" y="30">Kitchen</text>
+							<text x="30" y="120">Bedroom</text>
+							<text x="140" y="120">Bath</text>
+						</g>
+					</svg>
+				</div>
+				<div class="rooms">
+					<div class="room"><span class="sw"><i></i></span><span><div class="t">Living room</div><div class="s">2 windows · 1 door</div></span><span class="p">4,320 kr</span></div>
+					<div class="room"><span class="sw"><i></i></span><span><div class="t">Kitchen</div><div class="s">1 window</div></span><span class="p">1,890 kr</span></div>
+					<div class="room"><span class="sw"><i></i></span><span><div class="t">Bedroom</div><div class="s">1 window</div></span><span class="p">2,040 kr</span></div>
+					<div class="room"><span class="sw"><i></i></span><span><div class="t">Bath</div><div class="s">1 window · Frosted</div></span><span class="p">1,720 kr</span></div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>06 · Floor plan</figcaption>
+	</figure>
+
+	<!-- 7. Order -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip">Order #2481</span>
+			</header>
+			<div class="order">
+				<div class="list">
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Villa · 2-pane</div><div class="s">1,200 × 1,400 · Living room</div></span><span class="p">2,490 kr</span></div>
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Villa · 1-pane</div><div class="s">800 × 1,200 · Kitchen</div></span><span class="p">1,890 kr</span></div>
+					<div class="row"><span class="sw"><i></i></span><span><div class="t">Terrace door</div><div class="s">900 × 2,100 · Living room</div></span><span class="p">4,120 kr</span></div>
+					<div class="total"><span>Total · incl. installation</span><span>8,500 kr</span></div>
+				</div>
+				<div class="side">
+					<div class="card">
+						<div class="h2">Status</div>
+						<div class="timeline">
+							<div class="tl done"><span class="dot"></span>Inquiry sent · Dec 6</div>
+							<div class="tl done"><span class="dot"></span>Measuring booked · Dec 9</div>
+							<div class="tl"><span class="dot"></span>Production · 3 weeks</div>
+							<div class="tl"><span class="dot"></span>Installation</div>
+						</div>
+					</div>
+					<div class="card" style="display:flex; align-items:center; gap:8px;">
+						<span style="width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:10px;"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+						<div><div style="font-size:8px;font-weight:800;">Free measuring</div><div style="font-size:6.5px;color:var(--muted);">across Denmark</div></div>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>07 · Order</figcaption>
+	</figure>
+
+	<!-- 8. Contact -->
+	<figure class="mock">
+		<div class="phone"><div class="screen">
+			<header class="appbar">
+				<div class="logo"><span class="my">My</span><span class="house"><span class="h">H</span>ouse</span></div>
+				<span class="chip soft">Contact</span>
+			</header>
+			<div class="contact">
+				<div class="info">
+					<div class="eyebrow">We are here for you</div>
+					<h1>Let's talk about your <em>next project.</em></h1>
+					<p class="muted">Book a free call and get advice on dimensions, glass and installation.</p>
+					<div class="ways">
+						<div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><div class="t">+45 33 12 44 80</div><div class="s">Mon–Fri 8–17</div></span></div>
+						<div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><div class="t">hello@myhouse.dk</div><div class="s">Replies within 24 hours</div></span></div>
+					</div>
+				</div>
+				<div class="form-card">
+					<div class="fc-photo"></div>
+					<div class="fc-body">
+						<div class="fc-head">
+							<div class="h2">Book a slot</div>
+							<span class="free">0 kr</span>
+						</div>
+						<label class="field"><span>Name</span><div>Your name</div></label>
+						<label class="field"><span>Email</span><div>you@email.com</div></label>
+						<button class="btn">Send request</button>
+					</div>
+				</div>
+			</div>
+			<nav class="dock">
+				<span><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 8.5V21h14V8.5"/></svg></span><span class="sep"></span><span class="primary"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+			</nav>
+		</div></div>
+		<figcaption>08 · Contact</figcaption>
+	</figure>
+
+</div>
+<script>window.addEventListener('load', function () { var m = document.querySelectorAll('.mock'); if (m[7]) m[7].scrollIntoView({ block: 'center' }); });</script>
+</body>
+</html>
