@@ -230,6 +230,48 @@ html {
 	box-shadow: none;
 }
 
+/* A soft highlight drifts across the role plates every few seconds, like
+   light moving over glass. It sits under the text (::before), so the label
+   itself stays untouched. */
+.masthead h4 {
+	position: relative;
+	overflow: hidden;
+}
+
+.masthead h4::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 45%;
+	background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+	transform: translateX(-160%) skewX(-16deg);
+	animation: roleSheen 9s ease-in-out infinite;
+	pointer-events: none;
+}
+
+/* The empty typewriter spacer has no plate, so it gets no sheen. */
+.masthead h4.typewriter:empty::before {
+	display: none;
+}
+
+@keyframes roleSheen {
+	0%, 62% {
+		transform: translateX(-160%) skewX(-16deg);
+	}
+	80%, 100% {
+		transform: translateX(320%) skewX(-16deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.masthead h4::before {
+		animation: none;
+		opacity: 0;
+	}
+}
+
 /* The empty typewriter placeholder is a spacer; it should not show a glow. */
 .masthead h4.typewriter:empty {
 	background: none;
