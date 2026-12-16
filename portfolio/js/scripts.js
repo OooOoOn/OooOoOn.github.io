@@ -1588,18 +1588,18 @@ const common = {
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
         }).then(function (res) {
-            if (res.ok) {
-                form.reset();
-                setStatus('Thanks! Your message is on its way. I\u2019ll get back to you soon.', 'ok');
-                return;
-            }
-            // Read as text first: error pages are not always JSON.
+            // Read as text first: error pages are not always JSON, and
+            // some services answer 200 with a success flag in the body.
             return res.text().then(function (body) {
-                var msg = '';
-                try {
-                    var data = JSON.parse(body);
-                    msg = data && data.errors && data.errors[0] && data.errors[0].message;
-                } catch (e) { /* not JSON */ }
+                var data = null;
+                try { data = JSON.parse(body); } catch (e) { /* not JSON */ }
+                var okFlag = !data || data.success === undefined || data.success === true || data.success === 'true';
+                if (res.ok && okFlag) {
+                    form.reset();
+                    setStatus('Thanks! Your message is on its way. I\u2019ll get back to you soon.', 'ok');
+                    return;
+                }
+                var msg = data && (data.message || (data.errors && data.errors[0] && data.errors[0].message));
                 throw { formspree: true, message: (msg || 'The form service rejected that') + ' (' + res.status + ')' };
             });
         }).catch(function (err) {

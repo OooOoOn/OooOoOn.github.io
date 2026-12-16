@@ -276,11 +276,13 @@
 		updateToggle();
 	}
 
+	var contentObserver = null;
+
 	function watchForNewContent() {
 		if (!window.MutationObserver) {
 			return;
 		}
-		new MutationObserver(function (mutations) {
+		contentObserver = new MutationObserver(function (mutations) {
 			if (current !== 'sv') {
 				return;
 			}
@@ -295,9 +297,15 @@
 			}
 			clearTimeout(reapplyTimer);
 			reapplyTimer = setTimeout(function () {
+				/* Re-applying rewrites the DOM, so pause the observer while
+				   doing it - otherwise it re-triggers itself forever and
+				   the reveal spans never settle. */
+				contentObserver.disconnect();
 				applyLang(current);
+				contentObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 			}, 120);
-		}).observe(document.body, { childList: true, subtree: true, characterData: true });
+		});
+		contentObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 	}
 
 	function init() {
