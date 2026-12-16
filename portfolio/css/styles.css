@@ -19180,3 +19180,32 @@ html.scene-mode .masthead .hero-copy > .btn-one {
 		top: 1rem;
 	}
 }
+
+/* The contact form's Send button was invisible: its background was reset
+   to transparent while the label stayed near-black on the dark modal.
+   Give it the site's outlined CTA look instead. */
+.contact-modal .contact-modal__send {
+	background: transparent;
+	border: 1px solid rgba(244, 238, 227, 0.5);
+	border-radius: 2px;
+	padding: 0.8rem 1.6rem;
+	line-height: 1.2;
+}
+
+.contact-modal .contact-modal__send span {
+	color: #f5f0e6;
+}
+
+.contact-modal .contact-modal__send i {
+	color: inherit;
+}
+
+.contact-modal .contact-modal__send:hover {
+	background: #e7dcc8;
+	border-color: #e7dcc8;
+}
+
+.contact-modal .contact-modal__send:hover span,
+.contact-modal .contact-modal__send:hover i {
+	color: #1b150b;
+}

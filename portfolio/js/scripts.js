@@ -1593,11 +1593,14 @@ const common = {
                 setStatus('Thanks! Your message is on its way. I\u2019ll get back to you soon.', 'ok');
                 return;
             }
-            return res.json().then(function (data) {
-                var msg = data && data.errors && data.errors[0] && data.errors[0].message;
-                throw { formspree: true, message: msg || 'The form service rejected that.' };
-            }, function () {
-                throw { formspree: true, message: 'The form service rejected that.' };
+            // Read as text first: error pages are not always JSON.
+            return res.text().then(function (body) {
+                var msg = '';
+                try {
+                    var data = JSON.parse(body);
+                    msg = data && data.errors && data.errors[0] && data.errors[0].message;
+                } catch (e) { /* not JSON */ }
+                throw { formspree: true, message: (msg || 'The form service rejected that') + ' (' + res.status + ')' };
             });
         }).catch(function (err) {
             var msg = err && err.formspree ? err.message : 'Sorry, that didn\u2019t go through.';
