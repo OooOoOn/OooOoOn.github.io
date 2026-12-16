@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Female Invest - app screens</title>
+<style>
+	:root {
+		--cream: #f7f2e8;
+		--paper: #fffdf9;
+		--ink: #171310;
+		--muted: #7c7467;
+		--line: rgba(23, 19, 16, .09);
+		--mint: #d9e8d3;
+		--peach: #f1d6c2;
+		--butter: #f0e2b8;
+		--rose: #ebcfc9;
+		--green: #2c4a38;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+
+	body {
+		background: #14110d;
+		font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, sans-serif;
+		color: var(--ink);
+	}
+
+	/* ---------- stage: 1440 x 1080 export canvas ---------- */
+	.shot {
+		position: relative;
+		width: 1440px; height: 1080px;
+		display: none;
+		align-items: center; justify-content: center;
+		overflow: hidden;
+		background:
+			radial-gradient(900px 620px at 22% 12%, rgba(241, 214, 194, .55), transparent 62%),
+			radial-gradient(760px 560px at 82% 88%, rgba(217, 232, 211, .42), transparent 60%),
+			linear-gradient(155deg, #f9f4e9 0%, #f3ecdd 52%, #efe6d3 100%);
+	}
+	.shot::after {
+		content: "";
+		position: absolute; width: 1120px; height: 700px;
+		background: radial-gradient(closest-side, rgba(255, 253, 249, .65), transparent 72%);
+		pointer-events: none;
+	}
+	.shot.show { display: flex; }
+
+	/* Angled product shots - a few screens tilt like the other projects. */
+	.shot.tilt-l .phone {
+		transform: perspective(2600px) rotateY(14deg) rotateZ(-1.2deg);
+	}
+	.shot.tilt-r .phone {
+		transform: perspective(2600px) rotateY(-14deg) rotateZ(1.2deg);
+	}
+
+	/* ---------- phone ---------- */
+	.phone {
+		position: relative; z-index: 3;
+		width: 430px; height: 932px; padding: 12px;
+		border-radius: 62px;
+		background: linear-gradient(160deg, #241f19, #0f0d0a 58%);
+		box-shadow:
+			0 70px 130px rgba(23, 19, 16, .35),
+			0 24px 48px rgba(23, 19, 16, .25),
+			inset 0 0 0 1.5px rgba(255, 255, 255, .10);
+	}
+	.screen {
+		position: relative; width: 406px; height: 908px;
+		border-radius: 50px; overflow: hidden;
+		background: var(--cream);
+		display: flex; flex-direction: column;
+	}
+	.island {
+		position: absolute; z-index: 40; top: 20px; left: 50%; transform: translateX(-50%);
+		width: 112px; height: 31px; border-radius: 99px; background: #0b0a09;
+	}
+	.statusbar {
+		position: relative; z-index: 30;
+		height: 52px; padding: 17px 26px 0;
+		display: flex; align-items: flex-start; justify-content: space-between;
+		font-size: 12.5px; font-weight: 700; letter-spacing: .01em;
+	}
+	.statusbar .icons { display: flex; gap: 5px; align-items: center; }
+	.statusbar svg { width: 14px; height: 14px; }
+	.homebar {
+		position: absolute; z-index: 40; bottom: 9px; left: 50%; transform: translateX(-50%);
+		width: 128px; height: 4.5px; border-radius: 99px; background: rgba(23, 19, 16, .82);
+	}
+
+	/* ---------- primitives ---------- */
+	.serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.02em; }
+	.body { flex: 1; min-height: 0; overflow: hidden; padding: 6px 22px 0; display: flex; flex-direction: column; }
+	.eyebrow { font-size: 8.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+	.muted { color: var(--muted); }
+	.tiny { font-size: 9px; line-height: 1.45; }
+	.small { font-size: 10.5px; line-height: 1.5; }
+	.p { font-size: 11.5px; line-height: 1.6; color: #4b443a; }
+
+	.row { display: flex; align-items: center; }
+	.between { justify-content: space-between; }
+	.gap6 { gap: 6px; } .gap8 { gap: 8px; } .gap10 { gap: 10px; } .gap12 { gap: 12px; }
+
+	h1.serif { font-size: 27px; line-height: 1.08; }
+	h2.serif { font-size: 21px; line-height: 1.12; }
+	.amount { font-family: Georgia, "Times New Roman", serif; font-size: 36px; letter-spacing: -.03em; line-height: 1; }
+
+	.avatar {
+		width: 32px; height: 32px; border-radius: 50%; flex: 0 0 auto;
+		background: linear-gradient(140deg, #e8c9b6, #c98f74);
+		color: #3a2418; font-weight: 700; font-size: 10px;
+		display: grid; place-items: center;
+		border: 1.5px solid rgba(255, 253, 249, .85);
+	}
+	.avatar.sm { width: 26px; height: 26px; font-size: 8.5px; }
+	.avatar.dark { background: #1d1914; color: #f7f2e8; border-color: transparent; }
+	.avatar.mint { background: var(--mint); color: #2c4a38; }
+	.avatar.peach { background: var(--peach); color: #6b3d26; }
+
+	.icon-btn {
+		width: 32px; height: 32px; border-radius: 50%;
+		border: 1px solid var(--line); background: rgba(255, 253, 249, .7);
+		display: grid; place-items: center; color: var(--ink);
+	}
+	.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+	.pill {
+		display: inline-flex; align-items: center; gap: 5px;
+		padding: 6px 11px; border-radius: 99px;
+		background: var(--paper); border: 1px solid var(--line);
+		font-size: 9.5px; font-weight: 700; color: var(--ink); white-space: nowrap;
+	}
+	.pill.on { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+	.pill.mint { background: var(--mint); border-color: transparent; color: #2c4a38; }
+	.pill.soft { background: rgba(23, 19, 16, .05); border-color: transparent; color: #4b443a; }
+
+	.btn {
+		display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+		padding: 12px 16px; border-radius: 14px;
+		background: var(--ink); color: var(--cream);
+		font-size: 11px; font-weight: 700; letter-spacing: .02em;
+	}
+	.btn.block { width: 100%; }
+	.btn.cream { background: var(--cream); color: var(--ink); }
+	.btn.mint { background: var(--mint); color: #243d2e; }
+	.btn.sm { padding: 9px 12px; font-size: 10px; border-radius: 11px; }
+
+	svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+	svg.i.sm { width: 13px; height: 13px; }
+	svg.i.lg { width: 20px; height: 20px; }
+	svg.fill { fill: currentColor; stroke: none; }
+
+	.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+	.progress { height: 5px; border-radius: 99px; background: rgba(23, 19, 16, .10); overflow: hidden; }
+	.progress > span { display: block; height: 100%; border-radius: inherit; background: var(--ink); }
+	.progress.mint > span { background: var(--green); }
+
+	.divider { height: 1px; background: var(--line); }
+
+	/* ---------- nav ---------- */
+	.nav {
+		position: absolute; z-index: 25; left: 20px; right: 20px; bottom: 22px;
+		height: 62px; padding: 0 8px;
+		display: flex; align-items: center; justify-content: space-between;
+		background: rgba(255, 253, 249, .94);
+		-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+		border: 1px solid var(--line); border-radius: 99px;
+		box-shadow: 0 16px 34px rgba(23, 19, 16, .14);
+	}
+	.nav a {
+		flex: 1; height: 46px; display: flex; flex-direction: column;
+		align-items: center; justify-content: center; gap: 3px;
+		font-size: 7.5px; font-weight: 700; letter-spacing: .04em;
+		color: #a49b8d; text-transform: uppercase;
+	}
+	.nav a svg { width: 17px; height: 17px; }
+	.nav a.on { color: var(--ink); }
+	.nav a.on svg { stroke-width: 2; }
+
+	/* ---------- screen specifics ---------- */
+	.appbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 22px 0; }
+	.back { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; }
+
+	/* 1 - home */
+	.hero-balance {
+		margin-top: 14px; border-radius: 24px; padding: 18px 18px 16px;
+		background: radial-gradient(420px 220px at 100% 0%, #33302a 0%, #1d1914 55%, #15110d 100%);
+		color: var(--cream);
+		position: relative; overflow: hidden;
+	}
+	.hero-balance .eyebrow { color: rgba(247, 242, 232, .55); }
+	.hero-balance .amount { color: #fbf7ee; margin-top: 7px; }
+	.hero-balance .delta {
+		display: inline-flex; align-items: center; gap: 4px;
+		font-size: 9px; font-weight: 700; color: #cfe6c8;
+		background: rgba(217, 232, 211, .14); border-radius: 99px; padding: 4px 8px;
+	}
+	.spark { margin-top: 10px; display: block; width: 100%; height: 52px; }
+	.hero-balance .foot {
+		margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(247, 242, 232, .14);
+		display: flex; justify-content: space-between;
+	}
+	.hero-balance .foot .k { font-size: 8px; letter-spacing: .06em; text-transform: uppercase; color: rgba(247, 242, 232, .5); }
+	.hero-balance .foot .v { font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+	.actions { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+	.actions .a {
+		height: 42px; border-radius: 13px; background: var(--paper);
+		border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 6px;
+		font-size: 9.5px; font-weight: 700;
+	}
+
+	.sect { margin-top: 16px; display: flex; align-items: baseline; justify-content: space-between; }
+	.sect .more { font-size: 9px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+	.invest-grid { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	.invest-card { border-radius: 18px; padding: 13px 13px 12px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; }
+	.invest-card .ic { width: 26px; height: 26px; border-radius: 9px; background: rgba(23, 19, 16, .82); color: var(--cream); display: grid; place-items: center; }
+	.invest-card .n { font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+	.invest-card .v { font-family: Georgia, serif; font-size: 17px; letter-spacing: -.02em; }
+	.invest-card .d { font-size: 8px; font-weight: 700; color: #2c4a38; }
+	.invest-card.mint { background: var(--mint); }
+	.invest-card.peach { background: var(--peach); }
+	.invest-card.butter { background: var(--butter); }
+
+	.learn-card { margin-top: 9px; padding: 12px; display: flex; gap: 11px; align-items: center; }
+	.learn-card .cover {
+		width: 46px; height: 46px; border-radius: 14px; flex: 0 0 auto;
+		background: linear-gradient(150deg, #f3dcc8, #e4b99d);
+		display: grid; place-items: center; color: #5c3a25;
+	}
+	.learn-card .t { font-size: 10.5px; font-weight: 700; }
+	.learn-card .s { font-size: 8.5px; color: var(--muted); margin-top: 1px; }
+	.learn-card .progress { margin-top: 7px; height: 4px; }
+	.learn-card .play { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; flex: 0 0 auto; }
+
+	.screen.with-nav .body { padding-bottom: 96px; }
+	.screen.with-cta .body { padding-bottom: 84px; }
+
+	/* 2 - courses */
+	.page-title { padding: 10px 22px 0; }
+	.search {
+		margin: 14px 22px 0; height: 42px; border-radius: 13px;
+		background: var(--paper); border: 1px solid var(--line);
+		display: flex; align-items: center; gap: 8px; padding: 0 13px;
+		font-size: 10.5px; color: var(--muted);
+	}
+	.featured {
+		margin: 14px 22px 0; border-radius: 22px; padding: 16px;
+		background: linear-gradient(135deg, #f2ddc9 0%, #ebc7ad 58%, #e0b394 100%);
+		position: relative; overflow: hidden;
+	}
+	.featured::after {
+		content: ""; position: absolute; right: -34px; top: -34px;
+		width: 150px; height: 150px; border-radius: 50%;
+		border: 1px solid rgba(23, 19, 16, .18);
+		box-shadow: 0 0 0 24px rgba(23, 19, 16, .05);
+	}
+	.featured .t { font-size: 20px; max-width: 200px; }
+	.featured .meta { margin-top: 5px; font-size: 9px; font-weight: 600; color: #5d4636; }
+	.featured .row2 { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; }
+	.ring { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+		background: conic-gradient(var(--ink) 0 62%, rgba(23, 19, 16, .14) 62% 100%); }
+	.ring b { width: 34px; height: 34px; border-radius: 50%; background: #f2ddc9; display: grid; place-items: center; font-size: 8.5px; font-weight: 800; }
+
+	.chips { display: flex; gap: 6px; padding: 14px 22px 0; }
+	.course-list { padding: 4px 22px 0; display: flex; flex-direction: column; gap: 8px; }
+	.course { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; }
+	.course .thumb { width: 42px; height: 42px; border-radius: 12px; flex: 0 0 auto; display: grid; place-items: center; }
+	.course .t { font-size: 10.5px; font-weight: 700; }
+	.course .s { font-size: 8.5px; color: var(--muted); margin-top: 1px; }
+	.course .progress { margin-top: 6px; height: 3.5px; }
+	.course .pct { font-size: 8px; font-weight: 800; color: var(--muted); }
+
+	/* 3 - course detail */
+	.detail-hero { margin-top: 14px; border-radius: 24px; padding: 18px; background: linear-gradient(140deg, #27352c, #17241c 62%, #101a14); color: var(--cream); }
+	.detail-hero .eyebrow { color: rgba(247, 242, 232, .55); }
+	.detail-hero .t { font-size: 26px; margin-top: 6px; }
+	.detail-hero .meta { margin-top: 6px; font-size: 9px; color: rgba(247, 242, 232, .65); }
+	.detail-hero .bar { margin-top: 14px; height: 5px; border-radius: 99px; background: rgba(247, 242, 232, .18); overflow: hidden; }
+	.detail-hero .bar span { display: block; height: 100%; width: 25%; background: var(--mint); border-radius: inherit; }
+	.detail-hero .row2 { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 9px; color: rgba(247, 242, 232, .7); }
+	.lesson-list { margin-top: 14px; display: flex; flex-direction: column; }
+	.lesson { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+	.lesson:last-child { border-bottom: 0; }
+	.lesson .num { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 8.5px; font-weight: 800; color: var(--muted); flex: 0 0 auto; }
+	.lesson.done .num { background: var(--mint); border-color: transparent; color: #24402f; }
+	.lesson.now .num { background: var(--ink); border-color: transparent; color: var(--cream); }
+	.lesson .t { font-size: 10.5px; font-weight: 700; }
+	.lesson .s { font-size: 8.5px; color: var(--muted); margin-top: 1px; }
+	.lesson .right { margin-left: auto; color: var(--muted); }
+	.bottom-cta { position: absolute; z-index: 24; left: 20px; right: 20px; bottom: 22px; display: flex; gap: 8px; }
+	.bottom-cta .btn { flex: 1; }
+	.bottom-cta .save { width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; }
+
+	/* 4 - community */
+	.seg { margin: 14px 22px 0; display: flex; gap: 6px; }
+	.live { margin: 14px 22px 0; padding: 13px; border-radius: 18px; background: var(--mint); display: flex; align-items: center; gap: 10px; }
+	.live .stack { display: flex; }
+	.live .stack .avatar { margin-left: -8px; width: 26px; height: 26px; font-size: 8px; border: 2px solid var(--mint); }
+	.live .stack .avatar:first-child { margin-left: 0; }
+	.live .t { font-size: 10.5px; font-weight: 800; }
+	.live .s { font-size: 8.5px; color: #45604d; margin-top: 1px; }
+	.live .go { margin-left: auto; background: var(--ink); color: var(--cream); border-radius: 99px; padding: 7px 11px; font-size: 8.5px; font-weight: 800; }
+
+	.feed { padding: 12px 22px 0; display: flex; flex-direction: column; gap: 10px; }
+	.post { padding: 13px; }
+	.post .who { display: flex; align-items: center; gap: 8px; }
+	.post .who .n { font-size: 10px; font-weight: 800; }
+	.post .who .s { font-size: 8px; color: var(--muted); }
+	.post .txt { margin-top: 9px; font-size: 10.5px; line-height: 1.55; color: #3d372f; }
+	.post .media {
+		margin-top: 9px; height: 74px; border-radius: 13px; overflow: hidden;
+		background: linear-gradient(140deg, #f4e2cf, #ecd0b6);
+		display: flex; align-items: flex-end; padding: 9px 11px;
+		position: relative;
+	}
+	.post .media .bars { display: flex; align-items: flex-end; gap: 5px; height: 100%; width: 100%; }
+	.post .media .bars i { flex: 1; border-radius: 3px 3px 0 0; background: rgba(23, 19, 16, .22); }
+	.post .media .tag { position: absolute; right: 9px; top: 9px; font-size: 7.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6a4a33; }
+	.post .foot { margin-top: 10px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 8.5px; font-weight: 700; }
+	.post .foot .it { display: flex; align-items: center; gap: 4px; }
+	.post .foot .bkm { margin-left: auto; }
+
+	/* 5 - post */
+	.post-full { padding: 14px 22px 0; }
+	.post-full .txt { margin-top: 12px; font-size: 11.5px; line-height: 1.65; color: #3d372f; }
+	.post-full .media {
+		margin-top: 12px; height: 148px; border-radius: 18px; overflow: hidden; position: relative;
+		background: linear-gradient(140deg, #f4e2cf, #eccbb0 70%, #e7bd9d);
+		display: flex; align-items: flex-end; padding: 12px;
+	}
+	.post-full .media .bars { display: flex; align-items: flex-end; gap: 7px; height: 100%; width: 100%; }
+	.post-full .media .bars i { flex: 1; border-radius: 4px 4px 0 0; background: rgba(23, 19, 16, .20); }
+	.post-full .media .tag { position: absolute; right: 12px; top: 12px; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6a4a33; }
+	.actions-row { margin-top: 12px; display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 9px; font-weight: 700; }
+	.comments { margin-top: 14px; padding: 0 22px; display: flex; flex-direction: column; gap: 12px; }
+	.comment { display: flex; gap: 9px; }
+	.comment .bubble { background: var(--paper); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 9px 11px; flex: 1; }
+	.comment .n { font-size: 9px; font-weight: 800; }
+	.comment .c { font-size: 9.5px; line-height: 1.5; color: #4b443a; margin-top: 2px; }
+	.comment .m { font-size: 7.5px; color: var(--muted); margin-top: 4px; display: flex; gap: 10px; font-weight: 700; }
+	.replybar {
+		position: absolute; z-index: 24; left: 20px; right: 20px; bottom: 22px;
+		height: 46px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line);
+		display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px;
+		box-shadow: 0 12px 26px rgba(23, 19, 16, .10);
+	}
+	.replybar .ph { font-size: 10px; color: var(--muted); flex: 1; }
+	.replybar .send { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; }
+
+	/* 6 - calendar */
+	.cal { margin: 14px 22px 0; padding: 14px; border-radius: 20px; }
+	.cal .head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 800; }
+	.cal .arrows { display: flex; gap: 6px; }
+	.cal .arrows span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+	.cal .grid { margin-top: 10px; display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; text-align: center; }
+	.cal .dow { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+	.cal .day { height: 26px; display: grid; place-items: center; font-size: 9px; font-weight: 600; position: relative; }
+	.cal .day.out { color: #c8c0b3; }
+	.cal .day.today { color: var(--cream); }
+	.cal .day.today::before { content: ""; position: absolute; width: 23px; height: 23px; border-radius: 50%; background: var(--ink); z-index: -0; }
+	.cal .day.today span { position: relative; z-index: 2; }
+	.cal .day.ev::after { content: ""; position: absolute; bottom: 1px; width: 3.5px; height: 3.5px; border-radius: 50%; background: #b5794f; }
+	.cal .day.today.ev::after { background: var(--mint); }
+	.upcoming { padding: 14px 22px 0; display: flex; flex-direction: column; gap: 8px; }
+	.event { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; }
+	.event .date { width: 38px; height: 38px; border-radius: 12px; background: var(--butter); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; }
+	.event .date b { font-size: 12px; line-height: 1; }
+	.event .date span { font-size: 7px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+	.event .t { font-size: 10px; font-weight: 800; }
+	.event .s { font-size: 8.5px; color: var(--muted); margin-top: 1px; }
+	.event .join { margin-left: auto; }
+
+	/* 7 - profile */
+	.profile-head { padding: 12px 22px 0; display: flex; align-items: center; gap: 12px; }
+	.profile-head .avatar { width: 56px; height: 56px; font-size: 15px; }
+	.profile-head .n { font-size: 22px; }
+	.profile-head .s { font-size: 9px; color: var(--muted); margin-top: 2px; }
+	.stats { margin: 16px 22px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+	.stat { border-radius: 16px; padding: 12px; text-align: center; }
+	.stat b { display: block; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+	.stat span { display: block; font-size: 7.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+	.badges { margin: 14px 22px 0; padding: 13px; border-radius: 18px; }
+	.badges .row { gap: 8px; margin-top: 9px; }
+	.badge { flex: 1; text-align: center; }
+	.badge .b { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; }
+	.badge .l { font-size: 7px; font-weight: 700; color: var(--muted); margin-top: 5px; line-height: 1.25; }
+	.menu { margin: 14px 22px 0; overflow: hidden; }
+	.menu .mi { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border-bottom: 1px solid var(--line); font-size: 10.5px; font-weight: 600; }
+	.menu .mi:last-child { border-bottom: 0; }
+	.menu .mi .ic { width: 28px; height: 28px; border-radius: 9px; background: rgba(23, 19, 16, .06); display: grid; place-items: center; }
+	.menu .mi .chev { margin-left: auto; color: var(--muted); }
+	.menu .mi .chip { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--butter); border-radius: 99px; padding: 3px 7px; }
+
+	/* 8 - insight */
+	.article-hero { margin: 14px 22px 0; border-radius: 22px; height: 172px; position: relative; overflow: hidden;
+		background: linear-gradient(140deg, #efe0c2 0%, #f2d9c2 46%, #e8c9b2 100%); }
+	.article-hero .blob { position: absolute; border-radius: 50%; border: 1px solid rgba(23, 19, 16, .16); }
+	.article-hero .b1 { width: 150px; height: 150px; right: -26px; top: -30px; box-shadow: 0 0 0 22px rgba(23, 19, 16, .05); }
+	.article-hero .b2 { width: 90px; height: 90px; left: 24px; bottom: -28px; box-shadow: 0 0 0 16px rgba(23, 19, 16, .04); }
+	.article-hero .word { position: absolute; left: 18px; top: 16px; font-family: Georgia, serif; font-size: 40px; letter-spacing: -.03em; color: rgba(23, 19, 16, .78); }
+	.article-hero .tag { position: absolute; left: 18px; bottom: 16px; font-size: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5c4634; }
+	.article { padding: 14px 22px 0; }
+	.article .meta { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+	.article h2 { font-size: 25px; margin-top: 6px; }
+	.article .p { margin-top: 9px; }
+	.pullquote { margin-top: 12px; padding: 12px 14px; border-left: 2px solid var(--ink); background: rgba(255, 253, 249, .6); font-family: Georgia, serif; font-size: 14.5px; line-height: 1.35; letter-spacing: -.01em; }
+	.article .foot { margin-top: 12px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 8.5px; font-weight: 700; }
+	.article-cta { position: absolute; z-index: 24; left: 20px; right: 20px; bottom: 22px; display: flex; gap: 8px; }
+	.article-cta .save { width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></symbol>
+	<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 8h7"/></symbol>
+	<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17.5 15.2c2 .5 3.2 2 3.6 4.3"/></symbol>
+	<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+	<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c.7-4 3.4-6 7-6s6.3 2 7 6"/></symbol>
+	<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+	<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+	<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+	<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+	<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+	<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+	<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+	<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+	<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+	<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+	<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10"/></symbol>
+	<symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12"/></symbol>
+	<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7z"/></symbol>
+	<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4"/><path d="M5 13v6.5h14V13"/></symbol>
+	<symbol id="i-send" viewBox="0 0 24 24"><path d="m4 11 16-7-7 16-2.4-6.6z"/><path d="M10.6 13.4 20 4"/></symbol>
+	<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7.5 15 3.5-4 3 2.5 4.5-6"/></symbol>
+	<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><path d="M3.5 10.5h17M16 15.5h1.5"/></symbol>
+	<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 5 8.5 5 15a5 5 0 0 0 5 5c6.5 0 10-6 10-16"/><path d="M4 21c2-5.5 5-9 10-12"/></symbol>
+	<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></symbol>
+	<symbol id="i-bell2" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+	<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+	<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.6-2.5 2-2.5 3.5M12 17h.01"/></symbol>
+	<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 8.5a13.5 13.5 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 15.3a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor"/></symbol>
+	<symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-6M14 20v-10M19 20V5"/></symbol>
+	<symbol id="i-batt" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2.2"/><path d="M21.5 11v2"/><rect x="5" y="10" width="11" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+	<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+	<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></symbol>
+</svg>
+
+<!-- ============ 1 · HOME ============ -->
+<section class="shot" id="s1" data-word="Invest">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="row between" style="margin-top:4px">
+				<div>
+					<div class="eyebrow">Female Invest</div>
+					<h1 class="serif" style="margin-top:5px">Welcome back,<br>Alexandra</h1>
+				</div>
+				<div class="row gap8">
+					<span class="icon-btn"><svg class="i sm"><use href="#i-bell"/></svg></span>
+					<span class="avatar">AN</span>
+				</div>
+			</div>
+
+			<div class="hero-balance">
+				<div class="row between">
+					<span class="eyebrow">Total balance</span>
+					<span class="delta"><svg class="i" style="width:9px;height:9px"><use href="#i-arrow-up"/></svg>2.4% this month</span>
+				</div>
+				<div class="amount">€24,860.50</div>
+				<svg class="spark" viewBox="0 0 336 52" preserveAspectRatio="none">
+					<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#d9e8d3" stop-opacity=".34"/><stop offset="1" stop-color="#d9e8d3" stop-opacity="0"/>
+					</linearGradient></defs>
+					<path d="M0 40 C22 38 30 30 48 32 S78 40 96 34 S124 18 148 22 S176 30 196 24 S228 8 252 12 S296 22 336 6 V52 H0 Z" fill="url(#sg)"/>
+					<path d="M0 40 C22 38 30 30 48 32 S78 40 96 34 S124 18 148 22 S176 30 196 24 S228 8 252 12 S296 22 336 6" fill="none" stroke="#d9e8d3" stroke-width="1.6"/>
+				</svg>
+				<div class="foot">
+					<div><div class="k">Invested</div><div class="v">€18,240.00</div></div>
+					<div><div class="k">Savings</div><div class="v">€6,620.50</div></div>
+					<div><div class="k">Goal</div><div class="v">68%</div></div>
+				</div>
+			</div>
+
+			<div class="actions">
+				<div class="a"><svg class="i sm"><use href="#i-plus"/></svg>Deposit</div>
+				<div class="a"><svg class="i sm"><use href="#i-arrow-up"/></svg>Invest</div>
+				<div class="a"><svg class="i sm"><use href="#i-arrow-down"/></svg>Withdraw</div>
+			</div>
+
+			<div class="sect"><h2 class="serif">Your portfolio</h2><span class="more">See all</span></div>
+			<div class="invest-grid">
+				<div class="invest-card peach">
+					<div class="row between"><span class="ic"><svg class="i sm"><use href="#i-chart"/></svg></span><span class="d">+2.4%</span></div>
+					<div><div class="n">Stocks &amp; funds</div><div class="v">€18,240</div></div>
+				</div>
+				<div class="invest-card mint">
+					<div class="row between"><span class="ic"><svg class="i sm"><use href="#i-wallet"/></svg></span><span class="d">+0.8%</span></div>
+					<div><div class="n">Savings</div><div class="v">€6,620</div></div>
+				</div>
+			</div>
+
+			<div class="sect"><h2 class="serif">Continue learning</h2><span class="more">All courses</span></div>
+			<div class="learn-card card">
+				<div class="cover"><svg class="i"><use href="#i-book"/></svg></div>
+				<div style="flex:1;min-width:0">
+					<div class="t">Investing basics</div>
+					<div class="s">Lesson 4 · Index funds 101</div>
+					<div class="progress"><span style="width:62%"></span></div>
+				</div>
+				<span class="play"><svg class="i sm fill"><use href="#i-play"/></svg></span>
+			</div>
+		</div>
+		<nav class="nav">
+			<a class="on" href="#"><svg class="i"><use href="#i-home"/></svg>Home</a>
+			<a href="#"><svg class="i"><use href="#i-book"/></svg>Courses</a>
+			<a href="#"><svg class="i"><use href="#i-users"/></svg>Community</a>
+			<a href="#"><svg class="i"><use href="#i-cal"/></svg>Calendar</a>
+			<a href="#"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+		</nav>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 2 · COURSES ============ -->
+<section class="shot tilt-r" id="s2" data-word="Learn">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="page-title row between">
+				<div>
+					<div class="eyebrow">Academy</div>
+					<h1 class="serif" style="margin-top:5px">Learn at your pace</h1>
+				</div>
+				<span class="icon-btn"><svg class="i sm"><use href="#i-search"/></svg></span>
+			</div>
+
+			<div class="featured">
+				<div class="eyebrow" style="color:#6a4f3c">In progress</div>
+				<div class="t serif" style="margin-top:5px">Investing basics</div>
+				<div class="meta">12 lessons · 2h 20m · Beginner</div>
+				<div class="row2">
+					<div class="row gap8">
+						<span class="pill on" style="background:#171310;border-color:#171310;color:#f7f2e8;font-size:8.5px">Continue<svg class="i" style="width:10px;height:10px"><use href="#i-chev"/></svg></span>
+						<span style="font-size:8.5px;font-weight:700;color:#5d4636">Lesson 4 of 12</span>
+					</div>
+					<div class="ring"><b>62%</b></div>
+				</div>
+			</div>
+
+			<div class="chips">
+				<span class="pill on">All</span>
+				<span class="pill">Investing</span>
+				<span class="pill">Saving</span>
+				<span class="pill">Mindset</span>
+				<span class="pill">Money basics</span>
+			</div>
+
+			<div class="course-list">
+				<div class="course card">
+					<div class="thumb" style="background:var(--mint);color:#2c4a38"><svg class="i"><use href="#i-chart"/></svg></div>
+					<div style="flex:1;min-width:0">
+						<div class="row between"><span class="t">Index funds 101</span><span class="pct">62%</span></div>
+						<div class="s">Investing basics · 4 of 12</div>
+						<div class="progress"><span style="width:62%"></span></div>
+					</div>
+				</div>
+				<div class="course card">
+					<div class="thumb" style="background:var(--peach);color:#6b3d26"><svg class="i"><use href="#i-leaf"/></svg></div>
+					<div style="flex:1;min-width:0">
+						<div class="row between"><span class="t">Build a savings habit</span><span class="pct">20%</span></div>
+						<div class="s">Saving · 2 of 10</div>
+						<div class="progress"><span style="width:20%"></span></div>
+					</div>
+				</div>
+				<div class="course card">
+					<div class="thumb" style="background:var(--butter);color:#6a5620"><svg class="i"><use href="#i-sun"/></svg></div>
+					<div style="flex:1;min-width:0">
+						<div class="row between"><span class="t">Money mindset reset</span><span class="pct">0%</span></div>
+						<div class="s">Mindset · 8 lessons · New</div>
+						<div class="progress"><span style="width:0%"></span></div>
+					</div>
+				</div>
+				<div class="course card">
+					<div class="thumb" style="background:#e7e0ef;color:#4b3a63"><svg class="i"><use href="#i-shield"/></svg></div>
+					<div style="flex:1;min-width:0">
+						<div class="row between"><span class="t">Risk without the fear</span><span class="pct">0%</span></div>
+						<div class="s">Investing · 6 lessons · New</div>
+						<div class="progress"><span style="width:0%"></span></div>
+					</div>
+				</div>
+				<div class="course card">
+					<div class="thumb" style="background:var(--rose);color:#6d3a33"><svg class="i"><use href="#i-wallet"/></svg></div>
+					<div style="flex:1;min-width:0">
+						<div class="row between"><span class="t">Negotiate your salary</span><span class="pct">0%</span></div>
+						<div class="s">Money basics · 5 lessons · New</div>
+						<div class="progress"><span style="width:0%"></span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<nav class="nav">
+			<a href="#"><svg class="i"><use href="#i-home"/></svg>Home</a>
+			<a class="on" href="#"><svg class="i"><use href="#i-book"/></svg>Courses</a>
+			<a href="#"><svg class="i"><use href="#i-users"/></svg>Community</a>
+			<a href="#"><svg class="i"><use href="#i-cal"/></svg>Calendar</a>
+			<a href="#"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+		</nav>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 3 · COURSE DETAIL ============ -->
+<section class="shot" id="s3" data-word="Basics">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="row between" style="margin-top:4px">
+				<span class="back"><svg class="i sm"><use href="#i-arrow-left"/></svg></span>
+				<span class="eyebrow">Course</span>
+				<span class="back"><svg class="i sm"><use href="#i-share"/></svg></span>
+			</div>
+
+			<div class="detail-hero">
+				<div class="eyebrow">Beginner · 12 lessons</div>
+				<div class="t serif">Investing basics</div>
+				<div class="meta">Stocks, funds and your first €100 · 2h 20m</div>
+				<div class="bar"><span></span></div>
+				<div class="row2"><span>3 of 12 complete</span><span>25%</span></div>
+				<div class="row gap8" style="margin-top:12px">
+					<span class="btn cream sm" style="flex:1">Continue lesson<svg class="i" style="width:11px;height:11px"><use href="#i-play"/></svg></span>
+				</div>
+			</div>
+
+			<div class="sect"><h2 class="serif">Lessons</h2><span class="more">Download</span></div>
+			<div class="lesson-list">
+				<div class="lesson done">
+					<span class="num"><svg class="i sm"><use href="#i-check"/></svg></span>
+					<div><div class="t">Why invest at all?</div><div class="s">4 min · Video</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-chev"/></svg></span>
+				</div>
+				<div class="lesson done">
+					<span class="num"><svg class="i sm"><use href="#i-check"/></svg></span>
+					<div><div class="t">Stocks, simply explained</div><div class="s">6 min · Video</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-chev"/></svg></span>
+				</div>
+				<div class="lesson done">
+					<span class="num"><svg class="i sm"><use href="#i-check"/></svg></span>
+					<div><div class="t">What is a fund?</div><div class="s">5 min · Article</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-chev"/></svg></span>
+				</div>
+				<div class="lesson now">
+					<span class="num"><svg class="i sm fill"><use href="#i-play"/></svg></span>
+					<div><div class="t">Index funds 101</div><div class="s">7 min · Video · Up next</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-chev"/></svg></span>
+				</div>
+				<div class="lesson">
+					<span class="num">5</span>
+					<div><div class="t">Fees that quietly add up</div><div class="s">5 min · Article</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-lock"/></svg></span>
+				</div>
+				<div class="lesson">
+					<span class="num">6</span>
+					<div><div class="t">Your first €100</div><div class="s">8 min · Video</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-lock"/></svg></span>
+				</div>
+				<div class="lesson">
+					<span class="num">7</span>
+					<div><div class="t">Diversify without overthinking</div><div class="s">6 min · Video</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-lock"/></svg></span>
+				</div>
+				<div class="lesson">
+					<span class="num">8</span>
+					<div><div class="t">When to sell (and when not to)</div><div class="s">5 min · Article</div></div>
+					<span class="right"><svg class="i sm"><use href="#i-lock"/></svg></span>
+				</div>
+			</div>
+		</div>
+		<div class="bottom-cta">
+			<span class="save"><svg class="i"><use href="#i-bookmark"/></svg></span>
+			<span class="btn">Start lesson 4<svg class="i" style="width:12px;height:12px"><use href="#i-play"/></svg></span>
+		</div>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 4 · COMMUNITY ============ -->
+<section class="shot" id="s4" data-word="Together">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="page-title row between">
+				<div>
+					<div class="eyebrow">Female Invest</div>
+					<h1 class="serif" style="margin-top:5px">Community</h1>
+				</div>
+				<span class="icon-btn"><svg class="i sm"><use href="#i-plus"/></svg></span>
+			</div>
+
+			<div class="seg">
+				<span class="pill on">For you</span>
+				<span class="pill">Groups</span>
+				<span class="pill">Following</span>
+			</div>
+
+			<div class="live">
+				<div class="stack">
+					<span class="avatar peach">LM</span><span class="avatar mint">SK</span><span class="avatar dark">AN</span>
+				</div>
+				<div>
+					<div class="t">Weekly market chat</div>
+					<div class="s">Live now · 128 women listening</div>
+				</div>
+				<span class="go">Join</span>
+			</div>
+
+			<div class="feed">
+				<div class="post card">
+					<div class="who">
+						<span class="avatar peach sm">LM</span>
+						<div><div class="n">Linnea M.</div><div class="s">2h · Investing group</div></div>
+						<span style="margin-left:auto;color:var(--muted)"><svg class="i sm"><use href="#i-chev"/></svg></span>
+					</div>
+					<div class="txt">My first index fund purchase is in. €150, one fund, zero drama. Thank you for making this feel less scary.</div>
+					<div class="media">
+						<span class="tag">First investment</span>
+						<div class="bars"><i style="height:30%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:76%"></i><i style="height:70%"></i><i style="height:90%"></i></div>
+					</div>
+					<div class="foot">
+						<span class="it"><svg class="i sm"><use href="#i-heart"/></svg>24</span>
+						<span class="it"><svg class="i sm"><use href="#i-comment"/></svg>6</span>
+						<span class="it bkm"><svg class="i sm"><use href="#i-bookmark"/></svg></span>
+					</div>
+				</div>
+
+				<div class="post card">
+					<div class="who">
+						<span class="avatar mint sm">SK</span>
+						<div><div class="n">Sara K.</div><div class="s">4h · Saving group</div></div>
+					</div>
+					<div class="txt">Question: do you keep your emergency fund in a normal savings account or somewhere smarter?</div>
+					<div class="foot">
+						<span class="it"><svg class="i sm"><use href="#i-heart"/></svg>11</span>
+						<span class="it"><svg class="i sm"><use href="#i-comment"/></svg>18</span>
+						<span class="it bkm"><svg class="i sm"><use href="#i-bookmark"/></svg></span>
+					</div>
+				</div>
+
+				<div class="post card">
+					<div class="who">
+						<span class="avatar dark sm">AN</span>
+						<div><div class="n">Alexandra N.</div><div class="s">6h · Mindset group</div></div>
+					</div>
+					<div class="txt">Unpopular opinion: checking my portfolio once a month makes me a better investor than checking it daily.</div>
+					<div class="foot">
+						<span class="it"><svg class="i sm"><use href="#i-heart"/></svg>32</span>
+						<span class="it"><svg class="i sm"><use href="#i-comment"/></svg>9</span>
+						<span class="it bkm"><svg class="i sm"><use href="#i-bookmark"/></svg></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<nav class="nav">
+			<a href="#"><svg class="i"><use href="#i-home"/></svg>Home</a>
+			<a href="#"><svg class="i"><use href="#i-book"/></svg>Courses</a>
+			<a class="on" href="#"><svg class="i"><use href="#i-users"/></svg>Community</a>
+			<a href="#"><svg class="i"><use href="#i-cal"/></svg>Calendar</a>
+			<a href="#"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+		</nav>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 5 · POST ============ -->
+<section class="shot tilt-l" id="s5" data-word="Talk">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="row between" style="margin-top:4px">
+				<span class="back"><svg class="i sm"><use href="#i-arrow-left"/></svg></span>
+				<span class="eyebrow">Post</span>
+				<span class="back"><svg class="i sm"><use href="#i-share"/></svg></span>
+			</div>
+
+			<div class="post-full">
+				<div class="row gap8" style="margin-top:14px">
+					<span class="avatar peach">LM</span>
+					<div>
+						<div style="font-size:11px;font-weight:800">Linnea Mellin</div>
+						<div class="tiny muted">2h · Investing group · Stockholm</div>
+					</div>
+					<span class="pill mint" style="margin-left:auto;font-size:8px">Top contributor</span>
+				</div>
+				<div class="txt">My first index fund purchase is in. €150, one fund, zero drama. Thank you for making this feel less scary.</div>
+				<div class="media">
+					<span class="tag">First investment</span>
+					<div class="bars"><i style="height:26%"></i><i style="height:40%"></i><i style="height:34%"></i><i style="height:56%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:84%"></i><i style="height:78%"></i><i style="height:96%"></i></div>
+				</div>
+				<div class="actions-row">
+					<span class="row gap6" style="color:#8a4a3c"><svg class="i sm"><use href="#i-heart"/></svg>24</span>
+					<span class="row gap6"><svg class="i sm"><use href="#i-comment"/></svg>6 comments</span>
+					<span style="margin-left:auto"><svg class="i sm"><use href="#i-bookmark"/></svg></span>
+				</div>
+			</div>
+
+			<div class="divider" style="margin:14px 22px 0"></div>
+			<div class="row between" style="padding:10px 22px 0">
+				<span style="font-size:10px;font-weight:800">Comments</span>
+				<span class="tiny muted">Newest first</span>
+			</div>
+
+			<div class="comments">
+				<div class="comment">
+					<span class="avatar mint sm">SK</span>
+					<div class="bubble">
+						<div class="n">Sara K.</div>
+						<div class="c">So proud of you! Which fund did you pick?</div>
+						<div class="m"><span>Reply</span><span>❤ 5</span><span>1h</span></div>
+					</div>
+				</div>
+				<div class="comment">
+					<span class="avatar dark sm">AN</span>
+					<div class="bubble">
+						<div class="n">Alexandra N.</div>
+						<div class="c">Congratulations, that first step is the hardest one. Welcome in.</div>
+						<div class="m"><span>Reply</span><span>❤ 8</span><span>48m</span></div>
+					</div>
+				</div>
+				<div class="comment">
+					<span class="avatar sm" style="background:var(--butter);color:#6a5620">JH</span>
+					<div class="bubble">
+						<div class="n">Josefin H.</div>
+						<div class="c">Which app did you use to buy it? Asking for a friend who is exactly me.</div>
+						<div class="m"><span>Reply</span><span>❤ 3</span><span>20m</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="replybar">
+			<span class="avatar peach sm">LM</span>
+			<span class="ph">Add a comment…</span>
+			<span class="send"><svg class="i sm fill"><use href="#i-send"/></svg></span>
+		</div>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 6 · CALENDAR ============ -->
+<section class="shot" id="s6" data-word="Events">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="page-title row between">
+				<div>
+					<div class="eyebrow">Live sessions</div>
+					<h1 class="serif" style="margin-top:5px">Calendar</h1>
+				</div>
+				<span class="icon-btn"><svg class="i sm"><use href="#i-plus"/></svg></span>
+			</div>
+
+			<div class="cal card">
+				<div class="head">
+					<span>June 2025</span>
+					<span class="arrows">
+						<span><svg class="i" style="width:10px;height:10px;transform:rotate(180deg)"><use href="#i-chev"/></svg></span>
+						<span><svg class="i" style="width:10px;height:10px"><use href="#i-chev"/></svg></span>
+					</span>
+				</div>
+				<div class="grid">
+					<span class="dow">Mo</span><span class="dow">Tu</span><span class="dow">We</span><span class="dow">Th</span><span class="dow">Fr</span><span class="dow">Sa</span><span class="dow">Su</span>
+					<span class="day out">26</span><span class="day out">27</span><span class="day out">28</span><span class="day out">29</span><span class="day out">30</span><span class="day out">31</span><span class="day">1</span>
+					<span class="day">2</span><span class="day">3</span><span class="day ev">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span>
+					<span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day ev">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span>
+					<span class="day today ev"><span>16</span></span><span class="day">17</span><span class="day">18</span><span class="day ev">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span>
+					<span class="day">23</span><span class="day">24</span><span class="day ev">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span>
+					<span class="day">30</span><span class="day out">1</span><span class="day out">2</span><span class="day out">3</span><span class="day out">4</span><span class="day out">5</span><span class="day out">6</span>
+				</div>
+			</div>
+
+			<div class="sect"><h2 class="serif">Upcoming</h2><span class="more">This week</span></div>
+			<div class="upcoming">
+				<div class="event card">
+					<div class="date" style="background:var(--mint)"><b>16</b><span>Jun</span></div>
+					<div><div class="t">Weekly market chat</div><div class="s">Today · 18:00 · Live online</div></div>
+					<span class="pill on join" style="font-size:8.5px">Join</span>
+				</div>
+				<div class="event card">
+					<div class="date"><b>19</b><span>Jun</span></div>
+					<div><div class="t">Investing meetup</div><div class="s">Thu · 19:00 · Stockholm</div></div>
+					<span class="pill join" style="font-size:8.5px">Join</span>
+				</div>
+				<div class="event card">
+					<div class="date" style="background:var(--peach)"><b>25</b><span>Jun</span></div>
+					<div><div class="t">Live Q&amp;A with the team</div><div class="s">Wed · 12:00 · Members</div></div>
+					<span class="pill join" style="font-size:8.5px">Join</span>
+				</div>
+				<div class="event card">
+					<div class="date" style="background:#e7e0ef"><b>02</b><span>Jul</span></div>
+					<div><div class="t">Summer social</div><div class="s">Wed · 18:00 · Copenhagen</div></div>
+					<span class="pill join" style="font-size:8.5px">Join</span>
+				</div>
+			</div>
+		</div>
+		<nav class="nav">
+			<a href="#"><svg class="i"><use href="#i-home"/></svg>Home</a>
+			<a href="#"><svg class="i"><use href="#i-book"/></svg>Courses</a>
+			<a href="#"><svg class="i"><use href="#i-users"/></svg>Community</a>
+			<a class="on" href="#"><svg class="i"><use href="#i-cal"/></svg>Calendar</a>
+			<a href="#"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+		</nav>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 7 · PROFILE ============ -->
+<section class="shot" id="s7" data-word="You">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="row between" style="margin-top:4px">
+				<span class="eyebrow">Account</span>
+				<span class="icon-btn"><svg class="i sm"><use href="#i-settings"/></svg></span>
+			</div>
+
+			<div class="profile-head" style="padding-left:0;padding-right:0">
+				<span class="avatar">AN</span>
+				<div>
+					<div class="n serif">Alexandra</div>
+					<div class="s">Alexandra Nyström · Member since 2023</div>
+				</div>
+			</div>
+
+			<div class="stats">
+				<div class="stat" style="background:var(--mint)"><b>12</b><span>Lessons</span></div>
+				<div class="stat" style="background:var(--peach)"><b>8</b><span>Posts</span></div>
+				<div class="stat" style="background:var(--butter)"><b>14</b><span>Day streak</span></div>
+			</div>
+
+			<div class="badges card">
+				<div class="row between"><span style="font-size:10px;font-weight:800">Your badges</span><span class="tiny muted">4 of 16</span></div>
+				<div class="row">
+					<div class="badge"><div class="b" style="background:var(--mint);color:#2c4a38"><svg class="i"><use href="#i-leaf"/></svg></div><div class="l">First<br>investment</div></div>
+					<div class="badge"><div class="b" style="background:var(--peach);color:#6b3d26"><svg class="i"><use href="#i-book"/></svg></div><div class="l">Course<br>graduate</div></div>
+					<div class="badge"><div class="b" style="background:var(--butter);color:#6a5620"><svg class="i"><use href="#i-sun"/></svg></div><div class="l">14 day<br>streak</div></div>
+					<div class="badge"><div class="b" style="background:#e7e0ef;color:#4b3a63"><svg class="i"><use href="#i-users"/></svg></div><div class="l">Community<br>voice</div></div>
+				</div>
+			</div>
+
+			<div class="card" style="margin-top:14px;padding:13px">
+				<div class="row between"><span style="font-size:10px;font-weight:800">Emergency fund</span><span class="tiny muted">68% of €10,000</span></div>
+				<div class="progress mint" style="margin-top:9px;height:6px"><span style="width:68%"></span></div>
+				<div class="row between" style="margin-top:7px"><span class="tiny muted">€6,820 saved</span><span class="tiny" style="font-weight:800">€3,180 to go</span></div>
+			</div>
+
+			<div class="menu card">
+				<div class="mi"><span class="ic"><svg class="i sm"><use href="#i-bell2"/></svg></span>Notifications<span class="chev"><svg class="i sm"><use href="#i-chev"/></svg></span></div>
+				<div class="mi"><span class="ic"><svg class="i sm"><use href="#i-shield"/></svg></span>Privacy &amp; security<span class="chev"><svg class="i sm"><use href="#i-chev"/></svg></span></div>
+				<div class="mi"><span class="ic"><svg class="i sm"><use href="#i-wallet"/></svg></span>Subscription<span class="chip">Plus</span><span class="chev"><svg class="i sm"><use href="#i-chev"/></svg></span></div>
+				<div class="mi"><span class="ic"><svg class="i sm"><use href="#i-help"/></svg></span>Help &amp; support<span class="chev"><svg class="i sm"><use href="#i-chev"/></svg></span></div>
+			</div>
+		</div>
+		<nav class="nav">
+			<a href="#"><svg class="i"><use href="#i-home"/></svg>Home</a>
+			<a href="#"><svg class="i"><use href="#i-book"/></svg>Courses</a>
+			<a href="#"><svg class="i"><use href="#i-users"/></svg>Community</a>
+			<a href="#"><svg class="i"><use href="#i-cal"/></svg>Calendar</a>
+			<a class="on" href="#"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+		</nav>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<!-- ============ 8 · INSIGHT ============ -->
+<section class="shot tilt-r" id="s8" data-word="Grow">
+	<div class="phone"><div class="screen with-nav">
+		<div class="island"></div>
+		<div class="statusbar"><span>9:41</span><span class="icons">
+			<svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-batt"/></svg>
+		</span></div>
+		<div class="body">
+			<div class="row between" style="margin-top:4px">
+				<span class="back"><svg class="i sm"><use href="#i-arrow-left"/></svg></span>
+				<span class="eyebrow">Insight</span>
+				<span class="back"><svg class="i sm"><use href="#i-bookmark"/></svg></span>
+			</div>
+
+			<div class="article-hero">
+				<span class="blob b1"></span><span class="blob b2"></span>
+				<span class="word">8%</span>
+				<span class="tag">Money basics · 5 min read</span>
+			</div>
+
+			<div class="article">
+				<div class="meta">Investing · June 2025</div>
+				<h2 class="serif">The quiet power of compounding</h2>
+				<div class="p">Compounding is not a trick. It is simply what happens when returns start earning returns of their own. The earlier money starts working, the longer that chain gets.</div>
+				<div class="pullquote">€100 a month at 7% becomes more than €120,000 in 30 years. Most of it arrives in the last ten.</div>
+				<div class="p">You do not need a perfect market call. You need time, a boring fund, and the patience to leave it alone.</div>
+				<div class="p">Start with what you can keep contributing. A monthly habit of €50 beats a single €2,000 deposit you cannot repeat.</div>
+				<div class="foot"><span class="avatar mint sm" style="width:20px;height:20px;font-size:7px">FI</span>Female Invest editorial</div>
+				<div class="card" style="margin-top:13px;padding:10px;display:flex;align-items:center;gap:9px">
+					<span style="width:34px;height:34px;border-radius:10px;background:var(--mint);color:#2c4a38;display:grid;place-items:center;flex:0 0 auto"><svg class="i sm"><use href="#i-book"/></svg></span>
+					<div><div style="font-size:9.5px;font-weight:800">Next up · Diversification</div><div class="tiny muted">4 min read</div></div>
+					<span style="margin-left:auto;color:var(--muted)"><svg class="i sm"><use href="#i-chev"/></svg></span>
+				</div>
+			</div>
+		</div>
+		<div class="article-cta">
+			<span class="save"><svg class="i"><use href="#i-bookmark"/></svg></span>
+			<span class="btn" style="flex:1">Explore the course<svg class="i" style="width:12px;height:12px"><use href="#i-chev"/></svg></span>
+		</div>
+		<div class="homebar"></div>
+	</div></div>
+</section>
+
+<script>
+	(function () {
+		var params = new URLSearchParams(location.search);
+		var s = params.get('s');
+		var n = s === 'all' ? null : String(s || 1).split(',').map(Number);
+		document.querySelectorAll('.shot').forEach(function (el) {
+			var i = Number(el.id.slice(1));
+			if (n === null) {
+				el.classList.add('show');
+				el.style.display = 'none';
+			} else if (n.indexOf(i) > -1) {
+				el.classList.add('show');
+			}
+		});
+		if (params.get('measure')) {
+			var report = [];
+			document.querySelectorAll('.shot').forEach(function (el) {
+				el.classList.add('show');
+				el.style.display = 'flex';
+				var body = el.querySelector('.body');
+				var over = body.scrollHeight - body.clientHeight;
+				report.push(el.id + ': overflow=' + over + ' (scroll ' + body.scrollHeight + ', client ' + body.clientHeight + ')');
+			});
+			var pre = document.createElement('pre');
+			pre.id = 'measure-out';
+			pre.textContent = report.join('\n');
+			document.body.innerHTML = '';
+			document.body.appendChild(pre);
+		}
+	})();
+</script>
+</body>
+</html>
