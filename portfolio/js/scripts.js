@@ -619,8 +619,8 @@ const common = {
         // Collapse the navbar when page is scrolled
         $(window).scroll(navbarCollapse);
 
-        // Flash the hero CTA label twice, first 2s after load, then every 6s
-        var heroCtas = document.querySelectorAll('.masthead .btn-one');
+        // Flash the hero and contact CTA labels twice, first 2s after load, then every 6s
+        var heroCtas = document.querySelectorAll('.masthead .btn-one, .contact-card__cta');
         if (heroCtas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             var promoteCta = function (btn) {
                 // Two quick blinks: short flash, tiny gap, second flash.
@@ -1450,6 +1450,10 @@ const common = {
 
         var panel = document.querySelector('#galleryModal .left');
         if (panel) panel.scrollTop = 0;
+        // On tablet/phone the body is the scroll container: opening a
+        // project must start at the top, not where the last one was left.
+        var body = document.querySelector('#galleryModal .modal-body');
+        if (body) body.scrollTop = 0;
     }
 
     (function bindGalleryControls() {
@@ -1494,6 +1498,21 @@ const common = {
 
         if (window.jQuery) {
             jQuery('#galleryModal')
+                .on('shown.bs.modal', function () {
+                    // Reset the scroll once the popup is actually open, and
+                    // again briefly after: scroll anchoring and the image
+                    // loads can move the body once it is shown, which hid
+                    // the top of the project images.
+                    var reset = function () {
+                        var body = document.querySelector('#galleryModal .modal-body');
+                        if (body) body.scrollTop = 0;
+                        var left = document.querySelector('#galleryModal .left');
+                        if (left) left.scrollTop = 0;
+                    };
+                    reset();
+                    window.setTimeout(reset, 150);
+                    window.setTimeout(reset, 450);
+                })
                 .on('hidden.bs.modal', function () {
                     clearTimeout(galleryState.timer);
                     this.classList.remove('is-revealed');

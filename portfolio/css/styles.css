@@ -11393,7 +11393,7 @@ body {
 }
 
 .contact-section {
-	padding: 7rem 0 6rem;
+	padding: 14rem 0 6rem;
 	background: rgba(0, 0, 0, 0.12);
 	-webkit-backdrop-filter: blur(8px) saturate(0.85);
 	backdrop-filter: blur(8px) saturate(0.85);
@@ -11982,7 +11982,7 @@ body {
 		text-shadow: none;
 	}
 	7.17%, 8.89% {
-		color: #e9cfa4;
+		color: #f2d8a9;
 		text-shadow: 0 0 9px rgba(233, 207, 164, 0.6), 0 0 18px rgba(233, 207, 164, 0.2);
 	}
 }
@@ -12890,7 +12890,7 @@ i {
    the arrow nudges, so the pulse reads as a wink rather than a blinking box. */
 .masthead .btn-one.is-promoting span,
 .masthead .btn-one.is-promoting a {
-	color: var(--sand);
+	color: #e7dcc8;
 	transition-duration: 0.12s;
   }
 
@@ -12919,7 +12919,7 @@ i {
   }
 
 .logo {
-	font-size: 2em;
+	font-size: 2.5em;
 	padding: 0 0.3em;
 	display: block;
 	float: left;
@@ -13481,7 +13481,9 @@ mark {
 	}
 
 	#mobile .slider .item .imgs {
-		position: initial;
+		/* Relative, not static: the collage inside is absolutely
+		   positioned, and only a positioned .imgs can clip it */
+		position: relative;
 		width: 100%;
 		padding-top: 0;
 		height: 75vh;
@@ -13552,10 +13554,10 @@ mark {
 
 #mobile .project-heading .explore-btn:hover {
 	color: #1b150b;
-	background: var(--sand);
-	border-color: var(--sand);
+	background: #e7dcc8;
+	border-color: #e7dcc8;
 	transform: translateY(-2px);
-	box-shadow: 0 14px 30px rgba(230, 201, 154, 0.22);
+	box-shadow: 0 14px 30px rgba(231, 220, 200, 0.22);
   }
 
 /* Narrow screens: give the Figma demo room, and move its chat below the
@@ -13717,10 +13719,10 @@ mark {
 
 .slider .nav .explore-btn:hover {
 	color: #1b150b;
-	background: var(--sand);
-	border-color: var(--sand);
+	background: #e7dcc8;
+	border-color: #e7dcc8;
 	transform: translateY(-2px);
-	box-shadow: 0 14px 30px rgba(230, 201, 154, 0.22);
+	box-shadow: 0 14px 30px rgba(231, 220, 200, 0.22);
   }
 
 @media (min-width: 992px) {
@@ -13891,7 +13893,7 @@ mark {
 
 .exp-role {
 	color: rgba(255, 255, 255, 0.75);
-	font-size: 1.05rem;
+	font-size: 1.15rem;
 	margin-bottom: 0.6rem;
 }
 
@@ -14736,11 +14738,11 @@ input:-webkit-autofill {
 
 #wrap-cta2 #cta2:hover {
 	  color: #1b150b;
-	  background: var(--sand);
-	  border-color: var(--sand);
+	  background: #e7dcc8;
+	  border-color: #e7dcc8;
 	  font-weight: 700;
 	  transform: translateY(-2px);
-	  box-shadow: 0 14px 34px rgba(230, 201, 154, 0.26);
+	  box-shadow: 0 14px 34px rgba(231, 220, 200, 0.26);
   }
 
 #wrap-cta2 #cta2:hover i {
@@ -17817,5 +17819,1364 @@ li.prev2 {
 		font-size: 1rem;
 		line-height: 1.45;
 		text-shadow: 0 1px 12px rgba(10, 9, 8, 0.75);
+	}
+}
+
+/* =========================================================
+   One shared backdrop + bit-by-bit scroll reveals
+   js/scene.js adds .scene-mode to <html>: the whole site sits
+   on one fixed animated gradient (with the floating circles),
+   the sections let it through, and content animates in piece
+   by piece as it scrolls into view. Without JS nothing changes.
+   ========================================================= */
+
+/* ---------- The one shared backdrop ---------- */
+
+.scene-backdrop {
+	display: none;
+}
+
+html.scene-mode .scene-backdrop {
+	display: block;
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: -3;
+	overflow: hidden;
+	pointer-events: none;
+	/* Colours are scroll-tinted by js/scene.js: sand at the top,
+	   green through the experience scene, dark towards the portfolio. */
+	background: linear-gradient(-45deg, var(--scene-a, #120b0e), var(--scene-b, #223c3a), var(--scene-a, #120b0e), var(--scene-b, #223c3a));
+	background-size: 600% 600%;
+	box-shadow: inset 0 0 34vmax rgba(0, 0, 0, 0.5);
+}
+
+/* Rotating only: a transform animation runs on the GPU, while the old
+   border-radius morph repainted this full-screen layer every frame. */
+html.scene-mode .scene-backdrop::before,
+html.scene-mode .scene-backdrop::after {
+	content: "";
+	position: absolute;
+	width: 55vmax;
+	height: 55vmax;
+	left: -14vmin;
+	top: -14vmin;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
+	animation: spin 25s linear infinite;
+	transform-origin: 55% 55%;
+}
+
+html.scene-mode .scene-backdrop::after {
+	width: 48vmin;
+	height: 48vmin;
+	left: auto;
+	right: -10vmin;
+	top: auto;
+	bottom: -6vmin;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 60% 40% 40% 60% / 30% 70% 30% 70%;
+	animation: spin 34s linear infinite reverse;
+	transform-origin: 20% 20%;
+}
+
+/* ---------- Let the shared backdrop through ---------- */
+
+html.scene-mode .masthead #background-video,
+html.scene-mode .masthead .video-overlay {
+	display: none;
+}
+
+html.scene-mode .about-section {
+	/* !important: the section also carries Bootstrap's .bg-light,
+	   which is an !important near-white background. */
+	background: none !important;
+	animation: none;
+	/* .skills-section clips its overflow, which would break the
+	   sticky experience scene inside it. Horizontal only, so the hidden
+	   tag tooltips cannot widen the page. */
+	overflow-x: clip;
+	overflow-y: visible;
+}
+
+html.scene-mode .projects-section.bg-black {
+	background-color: transparent !important;
+}
+
+html.scene-mode .contact-section {
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+html.scene-mode .footer,
+html.scene-mode section.bg-black.pt-5 {
+	background-color: transparent !important;
+}
+
+/* About keeps its look from the shared pieces now */
+html.scene-mode .skills-section::before,
+html.scene-mode .skills-section::after {
+	display: none;
+}
+
+/* ---------- Bit-by-bit reveal on scroll ---------- */
+
+html.scene-mode .step-item {
+	opacity: 0;
+	transform: translateY(34px);
+	transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.2, 0.65, 0.3, 1);
+	transition-delay: calc(var(--step-i, 0) * 90ms);
+}
+
+html.scene-mode .step-item.is-shown {
+	opacity: 1;
+	transform: none;
+}
+
+/* Word-by-word text: muted until the scroll lights each word up.
+   Kept readable while muted - 0.25 was too faint to read. */
+html.scene-mode [data-words] .word,
+html.scene-mode [data-scene-words] .word {
+	color: rgba(255, 255, 255, 0.45);
+	transition: color 0.45s ease;
+}
+
+html.scene-mode [data-words] .word.is-on,
+html.scene-mode [data-scene-words] .word.is-on {
+	color: inherit;
+}
+
+/* ---------- Effect variants ---------- */
+
+/* Headers fold out from above, letter by letter from left to right
+   (js/scene.js turns them on in order). Perspective gives the fold real
+   depth; a gentle ease keeps it soft. */
+html.scene-mode .headline .logo {
+	perspective: 420px;
+}
+
+html.scene-mode .headline .word {
+	display: inline-block;
+	color: inherit;
+	opacity: 0;
+	transform: rotateX(90deg);
+	transform-origin: 50% 0%;
+	transition: opacity 0.5s ease, transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html.scene-mode .headline .word.is-on {
+	opacity: 1;
+	transform: none;
+}
+
+/* The first header word loses its plate and keeps light text */
+html.scene-mode .headline .firstName {
+	background: none;
+	color: #f5f5f5;
+}
+
+/* The two header words sit side by side as flex items, so their paddings
+   would add up to double a word space ("AI  in"). The first word's right
+   padding already provides the space: drop the second one's left padding. */
+html.scene-mode .headline .lastName {
+	padding-left: 0;
+}
+
+/* The experience lines use the same muted-to-inherit color reveal as
+   the other sub-section descriptions ([data-words] / [data-scene-words]). */
+
+@media (prefers-reduced-motion: reduce) {
+	html.scene-mode .step-item {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+/* ---------- Layout refinements ---------- */
+
+/* The portfolio shows only its tiles on the shared backdrop */
+html.scene-mode #projects .slider {
+	background-color: transparent;
+}
+
+/* One centred About column with room to breathe */
+html.scene-mode .about-section {
+	padding-top: 15rem;
+	padding-bottom: 16rem;
+}
+
+/* A lot of room BETWEEN the three sub-sections (experience, resume,
+   AI): enough to watch one reveal finish before the next arrives. */
+/* Only the About section's own first row - not every .about-section
+   (the AI block is one too, and its demo column would inherit this). */
+html.scene-mode #about > .container > .row:first-of-type > [class^="col"] + [class^="col"] {
+	margin-top: 30rem;
+}
+
+html.scene-mode .about-section .headline {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Floated word boxes centre exactly as flex items */
+html.scene-mode .headline {
+	display: flex;
+	justify-content: center;
+	align-items: baseline;
+}
+
+/* The experience list keeps its original width and entry spacing:
+   its height drives the timeline animation, so it is not restyled.
+   On desktop it is held to the width of the original half column. */
+@media (min-width: 992px) {
+	html.scene-mode .about-section .exp-list {
+		max-width: calc(50% - 30px);
+		margin: 0 auto;
+	}
+}
+
+html.scene-mode .about-section .exp-entry .tag-row {
+	justify-content: center;
+}
+
+html.scene-mode .about-section #wrap-cta2 {
+	margin-top: 3.5rem;
+}
+
+html.scene-mode .about-section p.text-white-50,
+html.scene-mode .about-section #wrap-cta2 {
+	text-align: center;
+}
+
+/* The long-form descriptions read a touch larger */
+html.scene-mode .about-section p.text-white-50 {
+	font-size: 1.1rem;
+}
+
+html.scene-mode .about-section .claude-hero {
+	/* !important: the row also carries Bootstrap's .mt-4 */
+	margin-top: 30rem !important;
+}
+
+html.scene-mode .about-section .claude-hero__demo {
+	margin-top: 4rem;
+}
+
+/* ---------- Header words join the scroll-linked reveal ---------- */
+
+html.scene-mode .headline .logo.inview {
+	animation: none;
+	opacity: 1;
+}
+
+/* ---------- Portfolio chrome ---------- */
+
+html.scene-mode #projects .slider-chrome {
+	justify-content: center;
+	margin-bottom: 2rem;
+}
+
+/* ---------- Pinned experience scene ----------
+   The experience list sticks in place while its words fly in one at
+   a time; the page only moves on once every word has appeared.
+   js/scene.js reserves the scroll track (min-height on the column). */
+
+/* Only sticky while the pinned scene is actually enabled (.pin-col is
+   added by js/scene.js) - otherwise the list would stick and overlap
+   the CV button below it. */
+html.scene-mode .pin-col .pin-sticky {
+	position: sticky;
+	top: 28vh;
+}
+
+html.scene-mode .about-section .claude-hero__intro {
+	margin: 1.5rem auto 0;
+	text-align: center;
+}
+
+html.scene-mode .about-section .claude-hero__demo {
+	margin-top: 3rem;
+}
+
+/* ---------- Hero depth ---------- */
+
+/* Warm light pooling behind the title, and a fine grain so the flat sand
+   reads as a surface. Both sit under the hero copy. */
+html.scene-mode .masthead {
+	isolation: isolate;
+	/* The light overlay bleeds past the edges by design; without this
+	   the page gains horizontal scroll (a whole screen-width bug on
+	   tablets, and iOS misplaces fixed overlays on such pages). */
+	overflow: hidden;
+}
+
+html.scene-mode .masthead::before,
+html.scene-mode .masthead::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	/* Fade out before the section ends: a hard edge here reads as the
+	   background being cut in two once the page scrolls. */
+	-webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+html.scene-mode .masthead::before {
+	inset: -12% -20% 0;
+	/* A warm-light centre would vanish against sand: light the top in
+	   cream and shade the bottom with a cool teal, so the two tones give
+	   the hero depth instead of blending into the beige. */
+	background:
+		radial-gradient(55% 48% at 50% 30%, rgba(255, 244, 222, 0.30), rgba(255, 244, 222, 0.08) 48%, rgba(255, 244, 222, 0) 72%),
+		linear-gradient(to bottom, rgba(10, 7, 4, 0) 45%, rgba(14, 32, 29, 0.38) 100%),
+		linear-gradient(to bottom, rgba(22, 19, 12, 0.12), rgba(22, 19, 12, 0.05) 55%, rgba(22, 19, 12, 0) 100%);
+}
+
+html.scene-mode .masthead::after {
+	opacity: 0.08;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The counter-magnet buttons (js/scene.js): returning to rest is slower
+   and softer than following the cursor. */
+html.scene-mode .masthead .btn-one.is-unmagnetising {
+	transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s, color 0.3s;
+}
+
+/* ---------- Editorial frame ---------- */
+
+/* A hairline inset from the viewport edge - a quiet frame around the page. */
+html.scene-mode body::after {
+	content: "";
+	position: fixed;
+	inset: 10px;
+	/* Warm and faint: pure white over the nav's dark veil read as a
+	   second, clashing line. The sand tone just glints. */
+	border: 1px solid rgba(231, 220, 200, 0.09);
+	pointer-events: none;
+	/* Below the fixed nav (1030): the nav stays flush at the top and
+	   covers the frame line where they overlap, so nothing peeks
+	   above it and the two do not fight. */
+	z-index: 1020;
+}
+
+/* ---------- Hero, modernised ---------- */
+
+/* Roles: no plates, one quiet tracked line */
+html.scene-mode .masthead .hero-copy h4 {
+	display: inline-block;
+	width: auto;
+	background: none;
+	box-shadow: none;
+	padding: 0;
+	margin: 0.35rem 0.5rem 0 !important;
+	font-size: 0.82rem;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	color: rgba(250, 246, 238, 0.95);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+	/* !important: .masthead h4 clips for the plate sheen, and an
+	   inline-block with hidden overflow uses its bottom edge as the
+	   baseline - which pushed the "/" below the text */
+	overflow: visible !important;
+}
+
+/* The sheen needs a plate to run across; without one it is just a streak */
+html.scene-mode .masthead .hero-copy h4::before {
+	display: none;
+}
+
+html.scene-mode .masthead .hero-copy h4:empty {
+	display: none;
+}
+
+/* A slash between the two roles - its own element, so it is not part of
+   the glass behind each title */
+html.scene-mode .masthead .hero-copy .role-sep {
+	margin: 0 0.2rem;
+	/* Exactly the titles' size, like the contact separator */
+	font-size: 0.82rem;
+	line-height: 1;
+	color: rgba(231, 220, 200, 0.8);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Name: tighter tracking, second word in sand, sitting a bit lower.
+   A tighter, stronger shadow keeps it crisp on the bright backdrop. */
+html.scene-mode .masthead h1 {
+	letter-spacing: 0.12em;
+	margin-top: 4rem;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+/* Frosted glass behind each role title (not the slash): feathered, so
+   the tint fades out radially instead of ending in a hard rectangle. */
+html.scene-mode .masthead .hero-copy h4:not(:empty) {
+	-webkit-backdrop-filter: blur(14px) saturate(1.1);
+	backdrop-filter: blur(14px) saturate(1.1);
+	background: radial-gradient(85% 130% at 50% 50%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 72%);
+	padding: 0.3rem 0.6rem;
+}
+
+/* Contact role titles share the hero's glass, with a bare slash between */
+html.scene-mode .contact-card__role .contact-role {
+	display: inline-block;
+	padding: 0.3rem 0.6rem;
+	-webkit-backdrop-filter: blur(14px) saturate(1.1);
+	backdrop-filter: blur(14px) saturate(1.1);
+	background: radial-gradient(85% 130% at 50% 50%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 72%);
+}
+
+html.scene-mode .contact-card__role .contact-sep {
+	margin: 0 0.15rem;
+	color: rgba(231, 220, 200, 0.55);
+}
+
+html.scene-mode .masthead .ml14 .letter:nth-child(n+4) {
+	color: #e7dcc8; /* pale sand, not gold */
+}
+
+html.scene-mode .ml14 .line {
+	height: 1px;
+	background: linear-gradient(90deg, rgba(231, 220, 200, 0), rgba(231, 220, 200, 0.9), rgba(231, 220, 200, 0));
+}
+
+/* CTA: a quiet outlined button instead of a solid block, square like
+   the other buttons on the page */
+html.scene-mode .masthead .btn-one {
+	background: transparent;
+	border: 1px solid rgba(244, 238, 227, 0.8);
+	height: auto;
+	line-height: 1;
+	padding: 1rem 2.4rem;
+	letter-spacing: 0.18em;
+	box-shadow: none;
+	text-decoration: none;
+}
+
+html.scene-mode .masthead .btn-one:hover {
+	background: #e7dcc8;
+	border-color: #e7dcc8;
+	box-shadow: 0 10px 30px rgba(231, 220, 200, 0.25);
+}
+
+html.scene-mode .masthead .btn-one:hover span,
+html.scene-mode .masthead .btn-one:hover a,
+html.scene-mode .masthead .btn-one:hover i {
+	color: #1b150b;
+}
+
+/* Less dead space between the pieces */
+html.scene-mode .masthead .hero-copy .row {
+	margin-top: 1rem !important;
+	margin-bottom: 1rem !important;
+}
+
+html.scene-mode .masthead .hero-copy .empty-spacing {
+	display: none;
+}
+
+html.scene-mode .masthead .hero-copy > .btn-one {
+	margin-top: 2rem !important;
+	margin-bottom: 1rem !important;
+}
+
+
+
+
+/* ---------- Contact, in the hero's language ---------- */
+
+/* No card plate: the section is open like the hero. */
+html.scene-mode .contact-card {
+	padding: 0 2rem;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+html.scene-mode .contact-card:hover {
+	border: 0;
+	box-shadow: none;
+}
+
+/* The photo becomes a quiet circle in the flow, not a badge on a card */
+html.scene-mode .contact-card__photo {
+	position: static;
+	display: block;
+	width: 92px;
+	height: 92px;
+	margin: 0 auto 1.6rem;
+	border: 1px solid rgba(244, 238, 227, 0.35);
+	box-shadow: 0 12px 30px rgba(20, 15, 8, 0.3);
+	background: transparent;
+}
+
+html.scene-mode .contact-card__eyebrow {
+	font-size: 0.82rem;
+	letter-spacing: 0.26em;
+	color: rgba(244, 238, 227, 0.8);
+}
+
+html.scene-mode .contact-card__name {
+	font-size: clamp(2.2rem, 5vw, 3.4rem);
+	letter-spacing: 0.04em;
+	margin: 0.6rem 0 0.5rem;
+	color: #f5f0e6;
+}
+
+/* The surname keeps the hero's pale sand */
+html.scene-mode .contact-surname {
+	color: #e7dcc8;
+}
+
+/* Role line: the hero's tracked caps */
+html.scene-mode .contact-card__role {
+	margin: 0 0 2rem;
+	font-size: 0.82rem;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	color: rgba(244, 238, 227, 0.8);
+}
+
+/* CTA: the hero's outlined button */
+html.scene-mode .contact-card__cta.btn-one {
+	background: transparent;
+	border: 1px solid rgba(244, 238, 227, 0.45);
+	border-radius: 2px;
+	height: auto;
+	line-height: 1;
+	padding: 1rem 2.4rem;
+	letter-spacing: 0.18em;
+	box-shadow: none;
+}
+
+html.scene-mode .contact-card__cta.btn-one a,
+html.scene-mode .contact-card__cta.btn-one span {
+	color: #fff;
+}
+
+html.scene-mode .contact-card__cta.btn-one:hover {
+	background: #e7dcc8;
+	border-color: #e7dcc8;
+	box-shadow: 0 10px 30px rgba(231, 220, 200, 0.25);
+}
+
+/* The Email Me button gets the same unprompted wink as the hero CTA */
+html.scene-mode .contact-card__cta.btn-one.is-promoting a,
+html.scene-mode .contact-card__cta.btn-one.is-promoting span {
+	color: #e7dcc8;
+	transition-duration: 0.12s;
+}
+
+html.scene-mode .contact-card__cta.btn-one.is-promoting i {
+	transform: translateX(3px);
+	transition-duration: 0.12s;
+}
+
+html.scene-mode .contact-card__cta.btn-one:hover a {
+	color: #1b150b;
+}
+
+html.scene-mode .contact-card__linkedin,
+html.scene-mode .contact-card__copy {
+	color: rgba(244, 238, 227, 0.6);
+	border-bottom-color: rgba(244, 238, 227, 0.25);
+}
+
+html.scene-mode .contact-card__sep {
+	color: rgba(244, 238, 227, 0.3);
+}
+
+/* ---------- AI block after the portfolio ---------- */
+
+/* It keeps the About look, but without the section's big vertical padding
+   and the old margin that separated it from the experience scene. */
+html.scene-mode .ai-section {
+	padding-top: 14rem;
+	padding-bottom: 8rem;
+}
+
+html.scene-mode .ai-section .claude-hero {
+	margin-top: 3rem !important;
+}
+
+/* ---------- Display face for headers ---------- */
+
+/* A geometric grotesque for the section headers; the names keep Varela
+   Round (it read nicer for them) and the body copy stays as it was. */
+.headline .logo {
+	font-family: "Space Grotesk", "Varela Round", sans-serif;
+}
+
+/* The contact surname keeps the hero's pale sand */
+html.scene-mode .contact-surname {
+	color: #e7dcc8;
+}
+
+/* ---------- Contact, same treatment as the hero ---------- */
+
+/* Slightly deepened backdrop behind the section */
+html.scene-mode .contact-section {
+	position: relative;
+}
+
+html.scene-mode .contact-section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	/* Fades in from nothing: a veil that starts at full strength at the
+	   section edge shows a hard line across the background. */
+	background: linear-gradient(to bottom, rgba(22, 19, 12, 0), rgba(22, 19, 12, 0.07) 35%, rgba(22, 19, 12, 0.02) 70%, rgba(22, 19, 12, 0));
+}
+
+/* Lifted text: brighter values and a soft shadow instead of a wash */
+html.scene-mode .contact-card__name {
+	color: #faf6ee;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+html.scene-mode .contact-card__eyebrow,
+html.scene-mode .contact-card__role {
+	color: rgba(250, 246, 238, 0.95);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+html.scene-mode .contact-card__role .contact-sep {
+	color: rgba(231, 220, 200, 0.8);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+html.scene-mode .contact-card__linkedin,
+html.scene-mode .contact-card__copy {
+	color: rgba(250, 246, 238, 0.85);
+	border-bottom-color: rgba(250, 246, 238, 0.4);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.scene-mode .contact-card__cta.btn-one {
+	border-color: rgba(244, 238, 227, 0.8);
+}
+
+/* ---------- Tablet fixes ---------- */
+
+@media (max-width: 991.98px) {
+	/* The hero fills the screen, so About is not already visible on load */
+	html.scene-mode .masthead {
+		min-height: 100vh;
+		min-height: 100svh;
+	}
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+	/* Readable type: these were dropping to 32px / 12px on tablet */
+	html.scene-mode .ml14 .text-wrapper {
+		font-size: 3.6rem !important;
+	}
+	html.scene-mode .headline {
+		font-size: 1.1rem;
+	}
+}
+
+/* Project cards stack in flow: the text sits directly above its images
+   instead of both overlapping inside a clipped fixed-height slider */
+@media (max-width: 991.98px) {
+	html.scene-mode #mobile .slider {
+		height: auto;
+		overflow: hidden;
+	}
+	html.scene-mode #mobile .slider .item {
+		position: static;
+		height: auto;
+		flex-direction: column;
+		align-items: stretch;
+	}
+	html.scene-mode #mobile .slider .item .imgs {
+		height: 55vh;
+	}
+}
+
+/* The project text is absolutely positioned over the images; on the
+   stacked cards it should sit above them in the flow instead. */
+@media (max-width: 991.98px) {
+	html.scene-mode #mobile .slider .item .content {
+		position: static;
+		height: auto;
+		padding: 1rem 0 1.5rem;
+	}
+	html.scene-mode #mobile .slider .item .content .wrap {
+		margin-bottom: 0;
+	}
+}
+
+/* Small desktop / tablet landscape: the square collage was taller than
+   the 70vh slider and got clipped, which detached it from the chrome
+   and arrows. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	html.scene-mode .slider .item .imgs {
+		width: 50%;
+		padding-top: 50%;
+	}
+}
+
+/* ---------- Tablet project carousel ---------- */
+
+@media (max-width: 991.98px) {
+	html.scene-mode .project-carousel-shell {
+		position: relative;
+	}
+
+	html.scene-mode .project-carousel {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	html.scene-mode .project-carousel::-webkit-scrollbar {
+		display: none;
+	}
+
+	html.scene-mode .project-carousel > .slider {
+		flex: 0 0 100%;
+		scroll-snap-align: center;
+	}
+
+	html.scene-mode .carousel-arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 3rem;
+		height: 3rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50%;
+		background: rgba(10, 9, 8, 0.3);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		color: #fff;
+		font-size: 1.4rem;
+		line-height: 1;
+		cursor: pointer;
+		z-index: 5;
+	}
+
+	html.scene-mode .carousel-arrow--prev {
+		left: 0.75rem;
+	}
+
+	html.scene-mode .carousel-arrow--next {
+		right: 0.75rem;
+	}
+
+	/* The project popup must never be wider than the screen */
+	#galleryModal .modal-dialog {
+		width: auto;
+		max-width: none;
+		margin: 1rem;
+		height: calc(100vh - 2rem);
+		height: calc(100svh - 2rem);
+	}
+}
+
+/* Keep the tilted collage inside its own slide: it was bleeding over the
+   text above and into the neighbouring project. */
+html.scene-mode .project-carousel > .slider,
+html.scene-mode #mobile .slider .item .imgs {
+	overflow: hidden;
+}
+
+/* Tablet/phone project popup: a shorter image area leaves more of the case
+   visible without inner scrolling, and the body handles vertical touch. */
+@media (max-width: 991.98px) {
+	#galleryModal .slider2 {
+		height: 34vh;
+		max-height: 300px;
+	}
+
+	#galleryModal .modal-body {
+		touch-action: pan-y;
+		overscroll-behavior: contain;
+	}
+}
+
+/* Stacked project cards: a smaller, clearer collage that stays inside its
+   own box instead of wrapping around the text */
+@media (max-width: 991.98px) {
+	html.scene-mode #mobile .slider .item .imgs {
+		height: 42vh;
+		overflow: hidden;
+	}
+
+	html.scene-mode #mobile .slider .item .imgs .grid {
+		transform: rotate(-20deg) scale(0.8);
+		opacity: 0.85;
+	}
+}
+
+/* Project popup on tablet/phone, final: use nearly the whole screen
+   vertically, keep the images prominent, and force the text to fit
+   horizontally no matter how long a word is. */
+@media (max-width: 991.98px) {
+	#galleryModal .modal-dialog {
+		width: auto;
+		max-width: none;
+		margin: 0.5rem;
+		height: calc(100vh - 1rem);
+		height: calc(100svh - 1rem);
+	}
+
+	#galleryModal .slider2 {
+		height: 44vh;
+		min-height: 220px;
+		max-height: 360px;
+	}
+
+	#galleryModal .modal-body {
+		overflow-x: hidden;
+		overflow-y: auto;
+		touch-action: pan-y;
+		overscroll-behavior: contain;
+	}
+
+	#galleryModal .intro,
+	#galleryModal .left,
+	#galleryModal .left > div {
+		max-width: 100%;
+	}
+
+	#galleryModal .left * {
+		overflow-wrap: anywhere;
+	}
+}
+
+/* Stacked project cards: the text sits centred over the collage, level with
+   the prev/next arrows - not stacked above a shrunken image. */
+@media (max-width: 991.98px) {
+	html.scene-mode #mobile .slider .item .imgs {
+		height: 65vh;
+	}
+
+	html.scene-mode #mobile .slider .item .imgs .grid {
+		transform: rotate(-20deg);
+		opacity: 0.85;
+	}
+
+	html.scene-mode #mobile .slider .item .content {
+		position: absolute;
+		height: 100%;
+		padding: 0;
+	}
+
+	html.scene-mode #mobile .slider .item .content .wrap {
+		margin-bottom: 0;
+	}
+}
+
+/* Project popup on small screens: a full-screen sheet. No margins, no
+   offsets - the body is the only scroll area. */
+@media (max-width: 991.98px) {
+	#galleryModal .modal-dialog {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		width: auto;
+		max-width: none;
+		height: auto;
+		margin: 0;
+	}
+
+	#galleryModal .modal-content {
+		border-radius: 0;
+		height: 100%;
+	}
+
+	#galleryModal .slider2 {
+		height: 38vh;
+		min-height: 200px;
+		max-height: 320px;
+	}
+
+	#galleryModal .left {
+		padding: 1.2rem 1.1rem 1.6rem;
+	}
+}
+
+/* x / y project index under the portfolio header on tablet/phone */
+@media (max-width: 991.98px) {
+	html.scene-mode #mobile .carousel-index {
+		display: flex;
+		width: fit-content;
+		margin: 0.75rem auto 1.75rem;
+	}
+}
+
+/* Small screens: scale the popup copy with the screen so nothing needs
+   a horizontal overflow, and keep the text inside the panel. */
+@media (max-width: 991.98px) {
+	#galleryModal .left {
+		padding-left: 1rem;
+		padding-right: 1rem;
+		overflow-x: hidden;
+	}
+
+	#galleryModal .modal-body h2 {
+		font-size: clamp(1.4rem, 5vw, 2rem);
+	}
+
+	#galleryModal .description {
+		font-size: clamp(0.85rem, 3.6vw, 1rem);
+	}
+
+	#galleryModal .project-outcome {
+		font-size: clamp(0.8rem, 3.4vw, 0.98rem);
+	}
+
+	/* The project index belongs right under the header */
+	html.scene-mode #mobile .carousel-index {
+		margin: 0.3rem auto 1rem;
+	}
+}
+
+/* The popup body must not re-scroll itself when its content settles */
+#galleryModal .modal-body {
+	overflow-anchor: none;
+}
+
+/* =========================================================
+   Project popup, tablet/phone version (desktop untouched)
+   Everything flows as a normal document inside the scrolling
+   overlay: no fixed heights, no vh units, no inner scroll
+   container. The image area scales with the screen width.
+   ========================================================= */
+@media (max-width: 991.98px) {
+	#galleryModal {
+		overflow-y: auto;
+		overflow-x: hidden;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior: contain;
+	}
+
+	#galleryModal .modal-dialog {
+		position: static;
+		display: block;
+		width: auto;
+		max-width: none;
+		height: auto;
+		margin: 0;
+	}
+
+	#galleryModal .modal-content {
+		height: auto;
+		border-radius: 0;
+		overflow: visible;
+	}
+
+	#galleryModal .modal-body {
+		height: auto;
+		overflow: visible;
+	}
+
+	#galleryModal .intro {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		min-height: 0;
+	}
+
+	#galleryModal .slider2 {
+		position: relative;
+		float: none;
+		order: -1;
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		aspect-ratio: 16 / 10;
+	}
+
+	#galleryModal .left {
+		float: none;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		padding: 1.2rem 1rem 2rem;
+	}
+
+	#galleryModal .left > div {
+		width: 100%;
+		margin: 0;
+	}
+}
+
+/* ---------- Small screens: popup polish and page rhythm ---------- */
+
+@media (max-width: 991.98px) {
+	#galleryModal .left {
+		padding: 1.2rem 1.25rem 2.5rem;
+	}
+
+	#galleryModal .modal-body h2 {
+		margin-top: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	#galleryModal .description {
+		margin-bottom: 0.75rem;
+	}
+
+	#galleryModal .project-process {
+		margin-top: 1rem;
+	}
+
+	/* Bullet lists: keep the markers inside the panel and wrap long words */
+	#galleryModal ul {
+		padding-left: 1.25rem;
+		margin-bottom: 1rem;
+		overflow: visible;
+	}
+
+	#galleryModal li {
+		overflow-wrap: anywhere;
+	}
+}
+
+/* Tablet popup: a readable column instead of full-width lines, and a
+   shorter image band. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+	#galleryModal .left > div {
+		max-width: 46rem;
+		margin: 0 auto;
+	}
+
+	#galleryModal .slider2 {
+		aspect-ratio: 16 / 8.5;
+	}
+}
+
+/* Phones: the hero should use the screen, and the sections sit closer. */
+@media (max-width: 575.98px) {
+	html.scene-mode .ml14 .text-wrapper {
+		font-size: 2.5rem !important;
+	}
+
+	html.scene-mode .masthead h1 {
+		margin-top: 2rem;
+	}
+
+	html.scene-mode .about-section {
+		padding-top: 7rem;
+		padding-bottom: 7rem;
+	}
+
+	html.scene-mode .ai-section {
+		padding-top: 7rem;
+		padding-bottom: 4rem;
+	}
+
+	html.scene-mode .contact-section {
+		padding-top: 8rem;
+	}
+}
+
+/* Popup, second pass: narrower text column, shorter image band, tighter
+   bottom content on phones. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+	#galleryModal .left > div {
+		max-width: 38rem;
+	}
+}
+
+@media (max-width: 575.98px) {
+	#galleryModal .left {
+		padding: 1.1rem 1.5rem 2.5rem;
+	}
+
+	#galleryModal .slider2 {
+		aspect-ratio: 16 / 9;
+	}
+
+	#galleryModal .project-process {
+		margin-top: 0.75rem;
+	}
+}
+
+/* ---------- Phone polish: trim the distances ---------- */
+
+@media (max-width: 575.98px) {
+	/* The titles wrap onto separate rows on a phone: no slash needed */
+	html.scene-mode .contact-card__role .contact-sep {
+		display: none;
+	}
+
+	/* Hero */
+	html.scene-mode .masthead h1 {
+		margin-top: 1rem;
+	}
+
+	html.scene-mode .masthead .hero-copy h4 {
+		margin-top: 0.2rem !important;
+	}
+
+	html.scene-mode .masthead .hero-copy .row {
+		margin-top: 0.5rem !important;
+		margin-bottom: 0.5rem !important;
+	}
+
+	html.scene-mode .masthead .hero-copy > .btn-one {
+		margin-top: 1.25rem !important;
+		margin-bottom: 0.5rem !important;
+	}
+
+	/* Sections */
+	html.scene-mode .about-section {
+		padding-top: 5rem;
+		padding-bottom: 5rem;
+	}
+
+	html.scene-mode .about-section #wrap-cta2 {
+		margin-top: 2rem;
+	}
+
+	html.scene-mode .ai-section {
+		padding-top: 5rem;
+		padding-bottom: 3rem;
+	}
+
+	html.scene-mode .ai-section .claude-hero {
+		margin-top: 1.5rem !important;
+	}
+
+	html.scene-mode .contact-section {
+		padding-top: 6rem;
+		padding-bottom: 4rem;
+	}
+
+	/* Contact card */
+	html.scene-mode .contact-card {
+		padding: 0 1rem;
+	}
+
+	html.scene-mode .contact-card__role {
+		margin-bottom: 1.5rem;
+	}
+}
+
+/* ---------- Phones, next pass ---------- */
+
+@media (max-width: 575.98px) {
+	/* Bigger statement name */
+	html.scene-mode .ml14 .text-wrapper {
+		font-size: clamp(2.5rem, 11vw, 3rem) !important;
+	}
+
+	/* No editorial frame on a phone */
+	html.scene-mode body::after {
+		display: none;
+	}
+
+	/* Project collage: a tidy 2x2 mosaic so all four images are fully
+	   visible instead of a tilted pile with two cut off. */
+	html.scene-mode #mobile .slider .item .imgs {
+		position: relative !important;
+		height: 48vh !important;
+	}
+
+	html.scene-mode #mobile .slider .item .imgs .grid {
+		transform: none;
+		grid-column-gap: 8px;
+		grid-row-gap: 8px;
+	}
+
+	html.scene-mode #mobile .slider .img-1 { grid-area: 1 / 1 / 7 / 7; }
+	html.scene-mode #mobile .slider .img-2 { grid-area: 1 / 7 / 7 / 13; }
+	html.scene-mode #mobile .slider .img-3 { grid-area: 7 / 1 / 13 / 7; }
+	html.scene-mode #mobile .slider .img-4 { grid-area: 7 / 7 / 13 / 13; }
+}
+
+/* ---------- Problems / Contributions: modern and readable ---------- */
+
+#galleryModal .modal-body h2 {
+	font-family: "Space Grotesk", "Varela Round", sans-serif;
+	font-size: 1.3rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	color: #14120e;
+	margin: 2.25rem 0 0.75rem;
+	padding-top: 1.4rem;
+	border-top: 1px solid rgba(20, 18, 14, 0.12);
+}
+
+#galleryModal .description {
+	max-width: 62ch;
+	font-size: 1rem;
+	line-height: 1.7;
+	color: rgba(20, 18, 14, 0.72);
+}
+
+/* Contributions list: sand dots, breathing room between items */
+#galleryModal #projectSolution ul {
+	margin-top: 0.25rem;
+}
+
+#galleryModal #projectSolution li {
+	padding-left: 1.35rem;
+	margin-bottom: 0.55rem;
+	line-height: 1.55;
+}
+
+#galleryModal #projectSolution li::before {
+	content: "";
+	top: 0.55em;
+	left: 0.1rem;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--sand);
+	box-shadow: 0 0 0 3px rgba(230, 201, 154, 0.18);
+}
+
+/* Phones: a bit of tilt back on the 2x2 mosaic, small enough that all
+   four images still fit. */
+@media (max-width: 575.98px) {
+	html.scene-mode #mobile .slider .item .imgs .grid {
+		transform: rotate(-6deg) scale(0.86);
+	}
+}
+
+/* Desktop: a touch more air above the hero CTA */
+@media (min-width: 992px) {
+	html.scene-mode .masthead .hero-copy > .btn-one {
+		margin-top: 3rem !important;
+	}
+}
+
+/* Phones: pull the portfolio header and the x/y index closer to the
+   project images */
+@media (max-width: 575.98px) {
+	html.scene-mode #mobile > .row > [class^="col"] {
+		margin-top: 1.5rem !important;
+		margin-bottom: 1.5rem !important;
+	}
+
+	html.scene-mode #mobile .carousel-index {
+		margin-top: 0.2rem;
+		margin-bottom: 0.5rem;
+	}
+}
+
+/* ---------- Deliverable callout, modernised ---------- */
+
+/* A quiet tinted panel with a hairline instead of the heavy bordered box. */
+#galleryModal .project-deliverable {
+	margin-top: 1rem;
+	padding: 1rem 1.15rem;
+	border: 1px solid rgba(20, 18, 14, 0.1);
+	border-left: 1px solid rgba(20, 18, 14, 0.1);
+	border-radius: 10px;
+	background: rgba(230, 201, 154, 0.12);
+	box-shadow: none;
+}
+
+#galleryModal .project-deliverable__head {
+	gap: 0.55rem;
+	margin-bottom: 0.55rem;
+}
+
+#galleryModal .project-deliverable__icon {
+	width: 1.1rem;
+	height: 1.1rem;
+	background: transparent;
+	border: 1px solid rgba(107, 84, 48, 0.55);
+	color: #6b5430;
+	font-size: 0.55rem;
+	box-shadow: none;
+}
+
+#galleryModal .project-deliverable__label {
+	font-family: "Space Grotesk", "Nunito", sans-serif;
+	font-size: 0.62rem;
+	font-weight: 500;
+	letter-spacing: 0.22em;
+	color: rgba(20, 18, 14, 0.55);
+}
+
+#galleryModal .project-deliverable .project-outcome {
+	font-size: 1.02rem;
+	font-weight: 500;
+	line-height: 1.55;
+	color: #201a10;
+}
+
+/* Phones: even closer header/index to the images, and the portfolio
+   section sits a little lower between experience and the AI block. */
+@media (max-width: 575.98px) {
+	html.scene-mode #mobile > .row > [class^="col"] {
+		margin-bottom: 0.75rem !important;
+	}
+
+	html.scene-mode #mobile .carousel-index {
+		margin-bottom: 0.25rem;
+	}
+
+	html.scene-mode .about-section {
+		padding-bottom: 7rem;
+	}
+
+	html.scene-mode .ai-section {
+		padding-top: 3rem;
+	}
+}
+
+/* Phones: the portfolio block sits a little lower - more air above it,
+   less below before the AI block. */
+@media (max-width: 575.98px) {
+	html.scene-mode .about-section {
+		padding-bottom: 9rem;
+	}
+
+	html.scene-mode .ai-section {
+		padding-top: 1.5rem;
+	}
+}
+
+/* The check glyph inherits a global icon background: strip it inside the
+   deliverable badge so only the circle shows. */
+#galleryModal .project-deliverable__icon i {
+	background: none;
+	border-radius: 0;
+	width: auto;
+	height: auto;
+	padding: 0;
+	margin: 0;
+	font-size: 0.62rem;
+	line-height: 1;
+	color: inherit;
+}
+
+/* The hero CTA sits lower. position/offset, not margin: the centered
+   flex hero absorbs margin changes, so the button would not move. */
+html.scene-mode .masthead .hero-copy > .btn-one {
+	position: relative;
+	top: 2rem;
+}
+
+/* Phone: the CTA offset was a touch too much */
+@media (max-width: 575.98px) {
+	html.scene-mode .masthead .hero-copy > .btn-one {
+		top: 1rem;
 	}
 }

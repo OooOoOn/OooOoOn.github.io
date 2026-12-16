@@ -42,10 +42,11 @@
 		/* Experience */
 		'Want the full breakdown of roles, skills and titles?': 'Vill du se hela listan med roller, kompetenser och titlar?',
 		'Download CV': 'Ladda ner CV',
-		'Over the past year I\'ve folded AI into my everyday workflow rather than treating it as a separate tool. Claude now sits alongside my usual design process. I still make the calls, I just get to a working screen a lot faster.': 'Det senaste året har jag vävt in AI i mitt vardagliga arbete i stället för att behandla det som ett separat verktyg. Claude finns nu med mig i min vanliga designprocess. Jag fattar fortfarande besluten, jag kommer bara fram till ett fungerande gränssnitt mycket snabbare.',
+		'AI is part of my everyday workflow now, not a separate tool. Claude sits alongside my design process. I still make the calls, I just get to a working screen faster.': 'AI är en del av mitt vardagliga arbete nu, inte ett separat verktyg. Claude finns med i min designprocess. Jag fattar fortfarande besluten, jag kommer bara fram till ett fungerande gränssnitt snabbare.',
 		'UX Designer / UI Programmer': 'UX-designer / UI-programmerare',
 		'(consultant)': '(konsult)',
 		'UX Designer': 'UX-designer',
+		'UI Programmer': 'UI-programmerare',
 
 		/* Projects */
 		'VIEW CASE': 'SE PROJEKT',
@@ -204,8 +205,46 @@
 		}
 	}
 
+	/* Word-by-word text. Elements marked [data-words] keep their English
+	   sentence in data-words-en and are re-split into word spans after
+	   translating, so the reveal effect never sees half a sentence.
+	   [data-letters] elements are split into single letters instead. */
+	function renderWords(el, text) {
+		el.textContent = '';
+		var byLetter = el.hasAttribute('data-letters');
+		var parts = byLetter ? text.split('') : text.split(/(\s+)/);
+		for (var i = 0; i < parts.length; i++) {
+			var part = parts[i];
+			if (!part) continue;
+			if (/^\s+$/.test(part)) {
+				el.appendChild(document.createTextNode(part));
+				continue;
+			}
+			var word = document.createElement('span');
+			word.className = 'word';
+			word.setAttribute('data-no-i18n', '');
+			word.textContent = part;
+			el.appendChild(word);
+		}
+	}
+
+	function applyWords(lang) {
+		var els = document.querySelectorAll('[data-words]');
+		for (var i = 0; i < els.length; i++) {
+			var el = els[i];
+			var en = el.getAttribute('data-words-en');
+			if (!en) {
+				en = el.textContent.trim();
+				el.setAttribute('data-words-en', en);
+			}
+			var translated = lang === 'sv' && SV[en] ? SV[en] : en;
+			renderWords(el, translated);
+		}
+	}
+
 	function applyLang(lang) {
 		current = lang;
+		applyWords(lang);
 		var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
 			acceptNode: function (node) {
 				return isExcluded(node.parentElement) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
@@ -277,6 +316,7 @@
 			});
 		}
 		watchForNewContent();
+		applyWords('en');
 		if (saved === 'sv') {
 			applyLang('sv');
 		}

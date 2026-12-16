@@ -12,8 +12,9 @@
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.0.1/lib/anime.min.js"></script>
 <!-- Google fonts-->
 <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet"><!-- Core theme CSS (includes Bootstrap)-->
-<link href="css/styles.css" rel="stylesheet">
+<link href="css/styles.css?v=61" rel="stylesheet">
 <link href='https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css' rel='stylesheet'>
 <link href="assets/css/fontawesome.css" rel="stylesheet">
 <link href="assets/css/brands.css" rel="stylesheet">
@@ -34,6 +35,7 @@
 
 </head>
 <body id="page-top">
+<div class="scene-backdrop" aria-hidden="true"></div>
 <!-- Navigation-->
 <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
 	<div class="container">
@@ -76,15 +78,15 @@
 							</span>
 						</h1>
 						<h4 class="mx-auto mt-2 mb-2 typewriter FadeInSegment">UX Designer.</h4>
+						<span class="role-sep" aria-hidden="true">/</span>
 						<h4 class="mx-auto mt-2 mb-2 typewriter FadeInSegment">UI Programmer.</h4>
 						<div class="row mt-5 mb-5">
 							<span class="empty-spacing">
 							</span>
 						</div>
-						<div class="btn-animated btn-one mb-5 mt-5" onclick="portfolioRedirect()">
+						<a class="btn-animated btn-one mb-5 mt-5" href="#projects">
 							<span>PORTFOLIO <i class="fa-solid fa-arrow-right"></i></span>
-						</div>
-						<p class="hero-positioning FadeInSegment">Designing <span class="glow-part">complex</span><span class="glow-part">, data-intensive products</span> and <span class="glow-part">experiences.</span></p>
+						</a>
 					</div>
 				</div>
 				<div class="row d-block d-sm-none">
@@ -96,12 +98,12 @@
 							</span>
 						</h1>
 						<h4 class="mx-auto mt-2 mb-2 typewriter">UX Designer.</h4>
+						<span class="role-sep" aria-hidden="true">/</span>
 						<h4 class="mx-auto mt-2 mb-2 typewriter">UI Programmer.	</h4>
 						<br>
 						<div class="btn-animated btn-one mb-5 mt-5">
 							<a href="#projects">PORTFOLIO <i class="fa-solid fa-arrow-right"></i> </a>
 						</div>
-						<p class="hero-positioning">Designing <span class="glow-part">complex</span><span class="glow-part">, data-intensive products</span> and <span class="glow-part">experiences.</span></p>
 						<!--<a class="btn btn-primary js-scroll-trigger button mb-5 mt-5" href="#projects" id="portfolioButton">Portfolio</a>-->
 					</div>
 				</div>
@@ -121,7 +123,8 @@
 <section class="about-section text-center skills-section bg-light" id="about">
 	<div class="container">
 		<div class="row">
-			<div class="col-12 col-lg-6 text-lg-left">
+			<div class="col-12 text-center">
+				<div class="pin-sticky">
 				<div class="headline">
 					<span class="logo firstName">Recent</span>
 					<span class="logo lastName">Experience</span>
@@ -150,28 +153,438 @@
 						</div>
 					</div>
 				</div>
-			</div>
-
-			<div class="col-12 col-lg-6 text-lg-left">
-				<div class="headline">
-					<span class="logo firstName">My</span>
-					<span class="logo lastName">Resume</span>
 				</div>
-				<p class="text-white-50 FadeInSegment mb-4">Want the full breakdown of roles, skills and titles?</p>
 				<div class="active" id="wrap-cta2">
 					<a href="assets/docs/Jon_Olsson_-_UX_Designer__UI_Programmer.pdf" id="cta2" download="Jon_Olsson_CV.pdf" rel="noreferrer" target="_blank">Download CV <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
 				</div>
 			</div>
 		</div>
+	</div>
+</section>
+
+<!-- Projects -->
+<section class="projects-section bg-black" id="projects">
+	<div class="container mb-5" id="desktop">
+		<div class="row align-items-center">
+			<div class="col-12 text-center">
+			<!--<div class="col-11 mt-5 featured-text text-center text-lg-left">-->
+				<div class="col-11 mt-5 text-center text-lg-left"></div>
+				<div class="headline pb-0 mb-3">
+					<span class="logo firstName">The</span>
+					<span class="logo lastName">Portfolio</span>
+				</div>
+				<div class="slider-chrome" aria-hidden="true">
+					<span class="slider-chrome__label">Project</span>
+					<span class="slider-chrome__count"><span class="slider-chrome__current">01</span> / <span class="slider-chrome__total">09</span></span>
+					<span class="slider-chrome__track"><span class="slider-chrome__fill"></span></span>
+				</div>
+				<!--<h4>Portfolio</h4>
+				<p class="text-black-50 mb-0">Showcasing some of my recent work.</p>-->
+			</div>
+		</div>
+		<div class="slider">
+			<div class="nav">
+			<button class="prev" type="button" aria-label="Previous project"></button>
+			<button class="next" type="button" aria-label="Next project"></button>
+			<div class="explore-btn mt-5" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery()'>VIEW CASE</div>
+			</div>
+			<div class="item is-active">
+				<div class="content">
+					<div class="wrap project-title">Stellaris</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">Fast-paced interstellar strategy.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/stellaris_1.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/stellaris_3.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/stellaris_2.gif"/></div>
+							<!-- <video autoplay loop muted playsinline>
+							  <source src="assets/video/intro2.mp4" type="video/mp4">
+							</video> -->
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/stellaris_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">MyHouse</div>
+				</div>
+				<div class="content">
+				<div class="test mb-5">AR shopping application for doors and windows.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+							<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/myhouse_3.png"/></div>
+							<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/myhouse_1.png"/></div>
+							<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/myhouse_2.png"/></div>
+							<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/myhouse_5.png"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+				<div class="wrap project-title">Kangerluk</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">AR educational tool for the Greenlandic flora and fauna.</div>
+					</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/kangerluk_7.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/kangerluk_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/kangerluk_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/kangerluk_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">Europa Universalis V</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">Complex grand strategy.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_1.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_2.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_3.gif"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">RentEstate</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">User management application for commercial tenants.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/rent_estate_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/rent_estate_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/rent_estate_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/rent_estate_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">Victoria 3</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">Macro-economic society simulation.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/victoria3_10.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/victoria3_12.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/victoria3_6.gif"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/victoria3_11.gif"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+				<div class="wrap project-title">Luminaires</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">3D scan and mapping software to manage tunnel lighting systems.</div>
+					</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/signify_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/signify_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/signify_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/signify_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+				<div class="wrap project-title">Carelyo</div>
+				</div>
+				<div class="content">
+					<div class="test mb-5">Healthcare application intended for Sub-Saharan Africa.</div>
+					</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/carelyo_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/carelyo_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/carelyo_7.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/carelyo_3.jpg"/></div>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<div class="wrap project-title">Female Invest</div>
+				</div>
+				<div class="content">
+				<div class="test mb-5">Financial learning community for female investors.</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/female_invest_1.png"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/female_invest_2.png"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/female_invest_4.png"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/female_invest_3.png"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="project-stepnav" aria-label="Project navigation">
+			<button class="project-stepnav__btn project-stepnav__btn--prev" type="button">
+				<span class="project-stepnav__arrow" aria-hidden="true">&larr;</span>
+				<span class="project-stepnav__label"></span>
+			</button>
+			<span class="project-stepnav__divider" aria-hidden="true"></span>
+			<button class="project-stepnav__btn project-stepnav__btn--next" type="button">
+				<span class="project-stepnav__label"></span>
+				<span class="project-stepnav__arrow" aria-hidden="true">&rarr;</span>
+			</button>
+		</div>
+	</div>
+
+	<div class="container" id="mobile">
+		<div class="row align-items-center">
+			<div class="col-12 mt-5 mb-5 text-center">
+				<div class="col-12 mt-5 text-center text-lg-left"></div>
+				<div class="headline">
+					<span class="logo firstName">The</span>
+					<span class="logo lastName">Portfolio</span>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Stellaris</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">01</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 11.11%"></span></span>
+						</div>
+						<div class="test">Fast-paced interstellar strategy.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("stellaris")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/stellaris_1.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/stellaris_3.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/stellaris_2.gif"/></div>
+							<!-- <video autoplay loop muted playsinline>
+							  <source src="assets/video/intro2.mp4" type="video/mp4">
+							</video> -->
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/stellaris_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">MyHouse</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">02</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 22.22%"></span></span>
+						</div>
+						<div class="test">AR shopping application for doors and windows.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("myhouse")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/myhouse_2.png"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/myhouse_1.png"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/myhouse_3.png"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/myhouse_4.png"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Kangerluk</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">03</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 33.33%"></span></span>
+						</div>
+						<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("kangerluk")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/kangerluk_6.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/kangerluk_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/kangerluk_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/kangerluk_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Europa Universalis V</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">04</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 44.44%"></span></span>
+						</div>
+						<div class="test">Complex grand strategy.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("europauniversalisv")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_1.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_2.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_3.gif"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/europa_universalis5_4.gif"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">RentEstate</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">05</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 55.56%"></span></span>
+						</div>
+						<div class="test">User management application for commercial tenants.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("rentestate")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/rent_estate_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/rent_estate_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/rent_estate_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/rent_estate_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Victoria 3</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">06</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 66.67%"></span></span>
+						</div>
+						<div class="test">Macro-economic society simulation.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("victoria3")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/victoria3_10.gif"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/victoria3_12.gif"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/victoria3_6.gif"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/victoria3_11.gif"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Luminaires</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">07</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 77.78%"></span></span>
+						</div>
+						<div class="test">3D scan and mapping software to manage tunnel lighting systems.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("luminaires")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/signify_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/signify_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/signify_3.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/signify_4.jpg"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Carelyo</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">08</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 88.89%"></span></span>
+						</div>
+						<div class="test">Healthcare application intended for Sub-Saharan Africa.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("carelyo")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/carelyo_1.jpg"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/carelyo_2.jpg"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/carelyo_7.jpg"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/carelyo_3.jpg"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slider">
+			<div class="item is-active">
+				<div class="content">
+					<div class="project-heading">
+						<div class="wrap project-title">Female Invest</div>
+						<div class="project-index" aria-hidden="true">
+							<span class="project-index__count"><span class="project-index__current">09</span> / 09</span>
+							<span class="project-index__track"><span class="project-index__fill" style="width: 100%"></span></span>
+						</div>
+						<div class="test">Financial learning community for female investors.</div>
+						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("femaleinvest")'>VIEW CASE</div>
+					</div>
+				</div>
+				<div class="imgs">
+					<div class="grid">
+						<div class="img img-1"><img loading="lazy" decoding="async" src="assets/img/female_invest_1.png"/></div>
+						<div class="img img-2"><img loading="lazy" decoding="async" src="assets/img/female_invest_2.png"/></div>
+						<div class="img img-3"><img loading="lazy" decoding="async" src="assets/img/female_invest_4.png"/></div>
+						<div class="img img-4"><img loading="lazy" decoding="async" src="assets/img/female_invest_3.png"/></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- AI in Daily Workflow -->
+<section class="about-section text-center skills-section ai-section" id="ai-workflow">
+	<div class="container">
 		<div class="row claude-hero align-items-center mt-4">
-			<div class="col-12 col-lg-5 text-lg-left claude-hero__text">
+			<div class="col-12 text-center claude-hero__text">
 				<div class="headline">
 					<span class="logo firstName">AI</span>
 					<span class="logo lastName">in Daily Workflow</span>
 				</div>
-				<p class="text-white-50 FadeInSegment claude-hero__intro">Over the past year I've folded AI into my everyday workflow rather than treating it as a separate tool. Claude now sits alongside my usual design process. I still make the calls, I just get to a working screen a lot faster.</p>
+				<p class="text-white-50 FadeInSegment claude-hero__intro">AI is part of my everyday workflow now, not a separate tool. Claude sits alongside my design process. I still make the calls, I just get to a working screen faster.</p>
 			</div>
-			<div class="col-12 col-lg-7 claude-hero__demo">
+			<div class="col-12 claude-hero__demo">
 				<div class="claude-demo" id="claudeDemo">
 					<div class="demo-tab">
 						<div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
@@ -423,420 +836,6 @@
 				</div>
 			</div>
 		</div>
-
-	</div>
-</section>
-
-<!-- Projects -->
-<section class="projects-section bg-black" id="projects">
-	<div class="container mb-5" id="desktop">
-		<div class="row align-items-center">
-			<div class="col-1"></div>
-			<div class="col-11 text-center text-lg-left">
-			<!--<div class="col-11 mt-5 featured-text text-center text-lg-left">-->
-				<div class="col-11 mt-5 text-center text-lg-left"></div>
-				<div class="headline pb-0 mb-3">
-					<span class="logo firstName">The</span>
-					<span class="logo lastName">Portfolio</span>
-				</div>
-				<div class="slider-chrome" aria-hidden="true">
-					<span class="slider-chrome__label">Project</span>
-					<span class="slider-chrome__count"><span class="slider-chrome__current">01</span> / <span class="slider-chrome__total">09</span></span>
-					<span class="slider-chrome__track"><span class="slider-chrome__fill"></span></span>
-				</div>
-				<!--<h4>Portfolio</h4>
-				<p class="text-black-50 mb-0">Showcasing some of my recent work.</p>-->
-			</div>
-		</div>
-		<div class="slider">
-			<div class="nav">
-			<button class="prev" type="button" aria-label="Previous project"></button>
-			<button class="next" type="button" aria-label="Next project"></button>
-			<div class="explore-btn mt-5" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery()'>VIEW CASE</div>
-			</div>
-			<div class="item is-active">
-				<div class="content">
-					<div class="wrap project-title">Stellaris</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">Fast-paced interstellar strategy.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/stellaris_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/stellaris_3.gif"/></div>
-						<div class="img img-3"><img src="assets/img/stellaris_2.gif"/></div>
-							<!-- <video autoplay loop muted playsinline>
-							  <source src="assets/video/intro2.mp4" type="video/mp4">
-							</video> -->
-						<div class="img img-4"><img src="assets/img/stellaris_4.gif"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">MyHouse</div>
-				</div>
-				<div class="content">
-				<div class="test mb-5">AR shopping application for doors and windows.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-							<div class="img img-1"><img src="assets/img/myhouse_3.png"/></div>
-							<div class="img img-2"><img src="assets/img/myhouse_1.png"/></div>
-							<div class="img img-3"><img src="assets/img/myhouse_2.png"/></div>
-							<div class="img img-4"><img src="assets/img/myhouse_5.png"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-				<div class="wrap project-title">Kangerluk</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">AR educational tool for the Greenlandic flora and fauna.</div>
-					</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/kangerluk_7.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">Europa Universalis V</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">Complex grand strategy.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
-						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
-						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">RentEstate</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">User management application for commercial tenants.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">Victoria 3</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">Macro-economic society simulation.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
-						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
-						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
-						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-				<div class="wrap project-title">Luminaires</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">3D scan and mapping software to manage tunnel lighting systems.</div>
-					</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/signify_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/signify_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/signify_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/signify_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-				<div class="wrap project-title">Carelyo</div>
-				</div>
-				<div class="content">
-					<div class="test mb-5">Healthcare application intended for Sub-Saharan Africa.</div>
-					</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/carelyo_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/carelyo_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/carelyo_7.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/carelyo_3.jpg"/></div>
-					</div>
-				</div>
-			</div>
-			<div class="item">
-				<div class="content">
-					<div class="wrap project-title">Female Invest</div>
-				</div>
-				<div class="content">
-				<div class="test mb-5">Financial learning community for female investors.</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/female_invest_1.png"/></div>
-						<div class="img img-2"><img src="assets/img/female_invest_2.png"/></div>
-						<div class="img img-3"><img src="assets/img/female_invest_4.png"/></div>
-						<div class="img img-4"><img src="assets/img/female_invest_3.png"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="project-stepnav" aria-label="Project navigation">
-			<button class="project-stepnav__btn project-stepnav__btn--prev" type="button">
-				<span class="project-stepnav__arrow" aria-hidden="true">&larr;</span>
-				<span class="project-stepnav__label"></span>
-			</button>
-			<span class="project-stepnav__divider" aria-hidden="true"></span>
-			<button class="project-stepnav__btn project-stepnav__btn--next" type="button">
-				<span class="project-stepnav__label"></span>
-				<span class="project-stepnav__arrow" aria-hidden="true">&rarr;</span>
-			</button>
-		</div>
-	</div>
-
-	<div class="container" id="mobile">
-		<div class="row align-items-center">
-			<div class="col-1"></div>
-			<div class="col-12 mt-5 mb-5 text-center text-lg-left">
-				<div class="col-12 mt-5 text-center text-lg-left"></div>
-				<div class="headline">
-					<span class="logo firstName">The</span>
-					<span class="logo lastName">Portfolio</span>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Stellaris</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">01</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 11.11%"></span></span>
-						</div>
-						<div class="test">Fast-paced interstellar strategy.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("stellaris")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/stellaris_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/stellaris_3.gif"/></div>
-						<div class="img img-3"><img src="assets/img/stellaris_2.gif"/></div>
-							<!-- <video autoplay loop muted playsinline>
-							  <source src="assets/video/intro2.mp4" type="video/mp4">
-							</video> -->
-						<div class="img img-4"><img src="assets/img/stellaris_4.gif"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">MyHouse</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">02</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 22.22%"></span></span>
-						</div>
-						<div class="test">AR shopping application for doors and windows.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("myhouse")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/myhouse_2.png"/></div>
-						<div class="img img-2"><img src="assets/img/myhouse_1.png"/></div>
-						<div class="img img-3"><img src="assets/img/myhouse_3.png"/></div>
-						<div class="img img-4"><img src="assets/img/myhouse_4.png"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Kangerluk</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">03</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 33.33%"></span></span>
-						</div>
-						<div class="test">AR educational tool for the Greenlandic flora and fauna.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("kangerluk")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/kangerluk_6.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/kangerluk_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/kangerluk_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/kangerluk_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Europa Universalis V</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">04</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 44.44%"></span></span>
-						</div>
-						<div class="test">Complex grand strategy.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("europauniversalisv")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/europa_universalis5_1.gif"/></div>
-						<div class="img img-2"><img src="assets/img/europa_universalis5_2.gif"/></div>
-						<div class="img img-3"><img src="assets/img/europa_universalis5_3.gif"/></div>
-						<div class="img img-4"><img src="assets/img/europa_universalis5_4.gif"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">RentEstate</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">05</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 55.56%"></span></span>
-						</div>
-						<div class="test">User management application for commercial tenants.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("rentestate")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/rent_estate_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/rent_estate_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/rent_estate_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/rent_estate_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Victoria 3</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">06</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 66.67%"></span></span>
-						</div>
-						<div class="test">Macro-economic society simulation.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("victoria3")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/victoria3_10.gif"/></div>
-						<div class="img img-2"><img src="assets/img/victoria3_12.gif"/></div>
-						<div class="img img-3"><img src="assets/img/victoria3_6.gif"/></div>
-						<div class="img img-4"><img src="assets/img/victoria3_11.gif"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Luminaires</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">07</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 77.78%"></span></span>
-						</div>
-						<div class="test">3D scan and mapping software to manage tunnel lighting systems.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("luminaires")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/signify_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/signify_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/signify_3.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/signify_4.jpg"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Carelyo</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">08</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 88.89%"></span></span>
-						</div>
-						<div class="test">Healthcare application intended for Sub-Saharan Africa.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("carelyo")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/carelyo_1.jpg"/></div>
-						<div class="img img-2"><img src="assets/img/carelyo_2.jpg"/></div>
-						<div class="img img-3"><img src="assets/img/carelyo_7.jpg"/></div>
-						<div class="img img-4"><img src="assets/img/carelyo_3.jpg"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="slider">
-			<div class="item is-active">
-				<div class="content">
-					<div class="project-heading">
-						<div class="wrap project-title">Female Invest</div>
-						<div class="project-index" aria-hidden="true">
-							<span class="project-index__count"><span class="project-index__current">09</span> / 09</span>
-							<span class="project-index__track"><span class="project-index__fill" style="width: 100%"></span></span>
-						</div>
-						<div class="test">Financial learning community for female investors.</div>
-						<div class="explore-btn" data-target="#galleryModal" data-toggle="modal" onclick='projectGallery("femaleinvest")'>VIEW CASE</div>
-					</div>
-				</div>
-				<div class="imgs">
-					<div class="grid">
-						<div class="img img-1"><img src="assets/img/female_invest_1.png"/></div>
-						<div class="img img-2"><img src="assets/img/female_invest_2.png"/></div>
-						<div class="img img-3"><img src="assets/img/female_invest_4.png"/></div>
-						<div class="img img-4"><img src="assets/img/female_invest_3.png"/></div>
-					</div>
-				</div>
-			</div>
-		</div>
 	</div>
 </section>
 
@@ -969,8 +968,8 @@
 				<div class="contact-card FadeInSegment">
 					<img class="contact-card__photo" src="assets/img/profilepic.JPG" alt="Jon Olsson" loading="lazy">
 					<p class="contact-card__eyebrow">Let&rsquo;s build something together</p>
-					<h3 class="contact-card__name">Jon Olsson</h3>
-					<p class="contact-card__role">UX Designer &amp; UI Programmer</p>
+					<h3 class="contact-card__name">Jon <span class="contact-surname">Olsson</span></h3>
+					<p class="contact-card__role"><span class="contact-role">UX Designer</span> <span class="contact-sep" aria-hidden="true">/</span> <span class="contact-role">UI Programmer</span></p>
 					<div class="btn-animated btn-one btn-on-dark contact-card__cta">
 						<a href="mailto:aadrianswe@gmail.com?subject=Web%20form" data-toggle="modal" data-target="#contactModal" role="button">Email Me <i class="fa-solid fa-arrow-right"></i></a>
 					</div>
@@ -1001,7 +1000,8 @@
 <!-- Third party plugin JS-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script> 
 <!-- My own JS-->
-<script src="js/scripts.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/scripts.js?v=5"></script>
+<script src="js/lang.js?v=4"></script>
+<script src="js/scene.js?v=19"></script>
 </body>
 </html>
