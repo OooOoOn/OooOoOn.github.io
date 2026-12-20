@@ -19834,3 +19834,13 @@ html.scene-mode .masthead .hero-copy > .btn-one {
 		display: none;
 	}
 }
+
+/* Collage videos behave like the images they replaced */
+.slider .item .img .project-video {
+	position: relative;
+	display: block;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}

@@ -569,6 +569,28 @@
 		syncHifi();
 	}
 
+	/* ---- Collage videos ----
+	   preload="none" keeps them from downloading until they are on
+	   screen; then they play, and pause again when they leave. */
+	var projectVideos = document.querySelectorAll('.project-video');
+	if (projectVideos.length) {
+		if ('IntersectionObserver' in window) {
+			var videoObserver = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						var playing = entry.target.play();
+						if (playing && playing.catch) playing.catch(function () {});
+					} else {
+						entry.target.pause();
+					}
+				});
+			}, { rootMargin: '120px 0px' });
+			Array.prototype.forEach.call(projectVideos, function (video) { videoObserver.observe(video); });
+		} else {
+			Array.prototype.forEach.call(projectVideos, function (video) { video.play(); });
+		}
+	}
+
 	/* ---- Hero exit ----
 	   The landing copy drifts up and fades as it leaves, instead of just
 	   scrolling away. */
