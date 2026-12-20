@@ -16300,7 +16300,7 @@ li.prev2 {
 }
 
 .demo-content.run[data-game="figma"] .figma-target .gui-stat .figma-type-text {
-	animation: figmaTypewriter 0.65s steps(13, end) forwards;
+	animation: figmaTypewriter 0.65s steps(23, end) forwards;
 	animation-delay: 15.15s;
 }
 
@@ -16405,7 +16405,7 @@ li.prev2 {
 	animation-name: figmaChatPanel, figmaChatPanelOut;
 	animation-duration: 0.35s, 0.35s;
 	animation-timing-function: ease, ease;
-	animation-delay: 22.3s, 27s;
+	animation-delay: 22.3s, 34s;
 	animation-fill-mode: forwards, forwards;
 }
 
@@ -19208,4 +19208,629 @@ html.scene-mode .masthead .hero-copy > .btn-one {
 .contact-modal .contact-modal__send:hover span,
 .contact-modal .contact-modal__send:hover i {
 	color: #1b150b;
+}
+
+/* ---------- Figma demo, second prompt: the in-game look ----------
+   The first exchange dims and collapses, a second prompt types, and once
+   it is answered the canvas switches to the game's visual language. */
+
+.claude-demo .figma-chat-msg--hifi {
+	opacity: 0;
+}
+
+/* The first exchange has to shrink away after dimming, or the second one
+   pushes out of the chat window. */
+.claude-demo .figma-chat-msg:not(.figma-chat-msg--hifi) {
+	max-height: 60px;
+	overflow: hidden;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-msg--user:not(.figma-chat-msg--hifi),
+.demo-content.run[data-game="figma"] .figma-chat-msg--reply:not(.figma-chat-msg--hifi) {
+	animation: figmaMsgDim 0.3s ease forwards;
+	animation-delay: 27.2s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-msg--hifi {
+	animation: fadeUp 0.3s ease forwards;
+	animation-delay: 27.2s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-type--hifi {
+	animation: figmaTypewriter 0.6s steps(22, end) forwards;
+	animation-delay: 27.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-caret--hifi {
+	animation: figmaCaretLife 0.9s ease forwards;
+	animation-delay: 27.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots--hifi {
+	animation: figmaValueBlip 0.45s ease forwards;
+	animation-delay: 28.4s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots--hifi i {
+	animation: figmaDotPulse 0.3s ease forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-dots--hifi i:nth-child(1) { animation-delay: 28.4s; }
+.demo-content.run[data-game="figma"] .figma-chat-dots--hifi i:nth-child(2) { animation-delay: 28.5s; }
+.demo-content.run[data-game="figma"] .figma-chat-dots--hifi i:nth-child(3) { animation-delay: 28.6s; }
+
+.demo-content.run[data-game="figma"] .figma-chat-reply-text--hifi {
+	animation: fadeUp 0.35s ease forwards;
+	animation-delay: 30.2s;
+}
+
+@keyframes figmaMsgDim {
+	to {
+		opacity: 0;
+		max-height: 0;
+		min-height: 0;
+		padding-top: 0;
+		padding-bottom: 0;
+		margin-bottom: 0;
+	}
+}
+
+/* The chat panel sits a little higher so the second exchange fits */
+.claude-demo .figma-chat {
+	top: 112px;
+}
+
+/* The high-fidelity switch: js/scene.js adds .is-hifi after the reply. */
+.demo-content[data-game="figma"] .figma-target,
+.demo-content[data-game="figma"] .figma-target::before,
+.demo-content[data-game="figma"] .figma-target::after,
+.demo-content[data-game="figma"] .figma-target .gui-header,
+.demo-content[data-game="figma"] .figma-target .gui-emblem,
+.demo-content[data-game="figma"] .figma-target .gui-bar-fill,
+.demo-content[data-game="figma"] .figma-target .gui-btn {
+	transition: background-color 0.9s ease, background 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease, color 0.9s ease;
+}
+
+/* The game's signature is teal trim on dark panels; gold is reserved for
+   values and resources, so the trim goes teal here and the bars keep gold. */
+.demo-content[data-game="figma"].is-hifi .figma-target {
+	box-shadow: 0 0 0 1px #64a19d, 0 0 24px -4px rgba(100, 161, 157, 0.7), 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target::before,
+.demo-content[data-game="figma"].is-hifi .figma-target::after {
+	border-color: #64a19d;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-header {
+	border-bottom-color: #64a19d;
+	background: linear-gradient(90deg, rgba(100, 161, 157, 0.28), transparent 85%);
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-emblem,
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-btn {
+	background: #64a19d;
+	color: #0b1211;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-btn span {
+	color: #131310;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-bar-fill {
+	background: linear-gradient(90deg, #64a19d, #e6c99a);
+}
+
+/* The chat panel gets more room - there is space in the demo window */
+.claude-demo .figma-chat {
+	min-height: 158px;
+	padding: 10px 11px;
+}
+
+/* Resource glyphs (energy bolt, mineral crystal, stability scale) stay
+   hidden until the high-fidelity pass runs - that switch is the visual
+   payoff of the second prompt. */
+.claude-demo .gui-icon i,
+.claude-demo .gui-stat__icon {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon {
+	width: auto;
+	height: auto;
+	background: none !important;
+	clip-path: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon i {
+	display: inline-block;
+	font-size: 9px;
+	line-height: 1;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon--a i {
+	color: #f2d8a9;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon--b i {
+	color: #d98fb0;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-stat__icon {
+	display: inline-block;
+	margin-right: 5px;
+	font-size: 9px;
+	color: #9fd6d2;
+}
+
+/* Planet modifiers join the in-game look only when the high-fidelity pass
+   runs - they are part of that reveal, like the resource glyphs. */
+.claude-demo .gui-modifiers {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-modifiers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 2px;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-modifier {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 7px;
+	border: 1px solid rgba(100, 161, 157, 0.55);
+	border-radius: 999px;
+	background: rgba(100, 161, 157, 0.12);
+	color: #cfe6e2;
+	font-size: 7.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-modifier i {
+	font-size: 7px;
+	color: #e6c99a;
+}
+
+/* Real resource icons (assets/img/Energy.png, Minerals.png) replace the
+   stand-in glyphs when the high-fidelity pass runs. */
+.claude-demo .gui-icon i,
+.claude-demo .gui-icon .gui-icon__img {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon .gui-icon__img {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	object-fit: contain;
+}
+
+/* Planet deposits join the in-game look with the high-fidelity pass. */
+.claude-demo .gui-deposits {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposits {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 2px;
+	font-size: 7.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(207, 230, 226, 0.75);
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposits__label {
+	color: rgba(230, 201, 154, 0.8);
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: #cfe6e2;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit img {
+	width: 14px;
+	height: 14px;
+	object-fit: contain;
+}
+
+/* High-fidelity card, tidy stack: the real resource images replace the
+   glyphs (an earlier rule forced the glyphs visible), and modifiers and
+   deposits share one consistent rhythm. */
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon i {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-modifiers {
+	margin: 10px 0 4px;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposits {
+	margin: 4px 0 8px;
+}
+
+/* The second deposit component is taken with the first drag, so both
+   read as dragged in before the high-fidelity reveal shows the images. */
+.demo-content.run[data-game="figma"] .figma-lib-item[data-comp="deposit2"] {
+	animation: figmaLibUsed 0.3s ease forwards;
+	animation-delay: 13.75s;
+}
+
+/* The chat panel is a bit wider and higher: the second prompt is longer
+   and the exchange needs the vertical room. */
+.claude-demo .figma-chat {
+	top: 88px;
+	width: 200px;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-type--hifi {
+	animation: figmaTypewriter 0.7s steps(33, end) forwards;
+}
+
+/* Deposits: always in the flow (so the card keeps its height and the
+   button drag lands on the button), fading in when the deposit component
+   is dragged in, with placeholder tiles until the high-fidelity images. */
+.claude-demo .gui-deposits {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 8px;
+	font-size: 7.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(207, 230, 226, 0.75);
+	opacity: 0;
+}
+
+.demo-content.run[data-game="figma"] .figma-target .gui-deposits {
+	animation: fadeUp 0.4s ease forwards;
+	animation-delay: 14.1s;
+}
+
+.claude-demo .gui-deposit__ph {
+	width: 14px;
+	height: 14px;
+	border: 1px dashed rgba(207, 230, 226, 0.55);
+	border-radius: 2px;
+}
+
+.claude-demo .gui-deposit img {
+	display: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit img {
+	display: inline-block;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit__ph {
+	display: none;
+}
+
+/* The second prompt is two typed lines: it does not fit on one */
+.demo-content.run[data-game="figma"] .figma-chat-type--hifi {
+	animation: figmaTypewriter 0.55s steps(22, end) forwards;
+	animation-delay: 27.6s;
+}
+
+.demo-content.run[data-game="figma"] .figma-chat-type--hifi2 {
+	animation: figmaTypewriter 0.4s steps(13, end) forwards;
+	animation-delay: 28.1s;
+}
+
+/* The removed Planet Class row used to give the card its height: the
+   deposits row keeps that space so the button (and the drag animation
+   that lands on it) stays where it was. */
+.claude-demo .gui-deposits {
+	min-height: 41px;
+	align-content: center;
+}
+
+/* Deposit tiles: no text, and the placeholder is a plain empty square of
+   the same size as the final image. Resource icons are a touch larger. */
+.claude-demo .gui-deposit__ph {
+	width: 14px;
+	height: 14px;
+	border: 1px solid rgba(207, 230, 226, 0.3);
+	border-radius: 2px;
+	background: rgba(207, 230, 226, 0.12);
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon .gui-icon__img {
+	width: 15px;
+	height: 15px;
+}
+
+/* After the first prompt has adjusted the button, its selection chrome
+   (the purple component ring and badge) fades so it no longer reads as
+   selected. The deselect keyframe restores the button's own inset ring. */
+.demo-content.run[data-game="figma"] .figma-btn-wrap .ui-btn {
+	animation-name: figmaBtnGrow, figmaComponentGlow, figmaDeselect;
+	animation-duration: 1s, 0.7s, 0.4s;
+	animation-timing-function: cubic-bezier(.22, .9, .32, 1), ease, ease;
+	animation-delay: 19.1s, 21.6s, 22.6s;
+	animation-fill-mode: forwards, forwards, forwards;
+}
+
+.demo-content.run[data-game="figma"] .figma-component-badge {
+	animation-name: fadeUp, figmaBadgeOut;
+	animation-duration: 0.3s, 0.3s;
+	animation-delay: 21.7s, 22.7s;
+	animation-fill-mode: forwards, forwards;
+}
+
+@keyframes figmaDeselect {
+	to { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset; }
+}
+
+@keyframes figmaBadgeOut {
+	to { opacity: 0; }
+}
+
+/* FontAwesome replaces the <i> with an <svg>: hide both, so only the real
+   resource images show in the high-fidelity state and rows do not grow. */
+.claude-demo .gui-icon i,
+.claude-demo .gui-icon svg {
+	display: none !important;
+}
+
+/* Keep the resource chip's box identical before and after the switch and
+   centre the (larger) image on it - the card must not grow at high fi. */
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon {
+	position: relative;
+	width: 9px;
+	height: 9px;
+	background: none !important;
+	clip-path: none;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon .gui-icon__img {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 15px;
+	height: 15px;
+	transform: translate(-50%, -50%);
+}
+
+/* The deposits appear once the component has actually been dropped
+   (the drag runs 13.8s + 0.8s), not while it is still in the air. */
+.demo-content.run[data-game="figma"] .figma-target .gui-deposits {
+	animation-delay: 14.7s;
+}
+
+/* The deposit drag lands slightly further left and up (redefining the
+   keyframes later in the sheet wins over the originals). */
+@keyframes figmaGhostStat {
+	0%   { opacity: 1; top: 147px; left: 50px;  width: 60px; }
+	90%  { opacity: 1; top: 178px; left: 192px; width: 60px; }
+	100% { opacity: 0; top: 178px; left: 192px; width: 60px; }
+}
+
+@keyframes figmaCLib4ToStat {
+	0%   { top: 147px; left: 50px; }
+	100% { top: 178px; left: 192px; }
+}
+
+@keyframes figmaCStatToLib5 {
+	0%   { top: 178px; left: 192px; }
+	100% { top: 181px; left: 50px; }
+}
+
+/* First chat exchange: trim its own padding a little (the second one,
+   which reads right, is untouched). */
+.claude-demo .figma-chat-msg:not(.figma-chat-msg--hifi) {
+	padding: 3px 6px;
+	margin-bottom: 3px;
+}
+
+.claude-demo .figma-chat-msg--reply:not(.figma-chat-msg--hifi) {
+	min-height: 0;
+}
+
+/* The high-fidelity swap cross-fades instead of snapping: images fade in,
+   placeholders and chip fills fade out. */
+.claude-demo .gui-icon {
+	position: relative;
+	transition: background-color 0.7s ease;
+}
+
+.claude-demo .gui-icon .gui-icon__img {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 15px;
+	height: 15px;
+	transform: translate(-50%, -50%);
+	opacity: 0;
+	transition: opacity 0.7s ease;
+}
+
+.claude-demo .gui-deposit {
+	position: relative;
+	display: inline-flex;
+	width: 14px;
+	height: 14px;
+}
+
+.claude-demo .gui-deposit img {
+	width: 14px;
+	height: 14px;
+	opacity: 0;
+	transition: opacity 0.7s ease;
+}
+
+.claude-demo .gui-deposit__ph {
+	position: absolute;
+	inset: 0;
+	opacity: 1;
+	transition: opacity 0.7s ease;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-icon .gui-icon__img,
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit img {
+	opacity: 1;
+}
+
+.demo-content[data-game="figma"].is-hifi .figma-target .gui-deposit__ph {
+	opacity: 0;
+}
+
+/* Softer polish: longer cross-fades */
+.claude-demo .gui-icon,
+.claude-demo .gui-icon .gui-icon__img,
+.claude-demo .gui-deposit img,
+.claude-demo .gui-deposit__ph {
+	transition-duration: 1.2s;
+}
+
+.demo-content[data-game="figma"] .figma-target,
+.demo-content[data-game="figma"] .figma-target::before,
+.demo-content[data-game="figma"] .figma-target::after,
+.demo-content[data-game="figma"] .figma-target .gui-header,
+.demo-content[data-game="figma"] .figma-target .gui-emblem,
+.demo-content[data-game="figma"] .figma-target .gui-bar-fill,
+.demo-content[data-game="figma"] .figma-target .gui-btn {
+	transition-duration: 1.2s;
+}
+
+/* First chat exchange: tighter lines, so its frame is not so tall */
+.claude-demo .figma-chat-msg:not(.figma-chat-msg--hifi) {
+	line-height: 1.2;
+}
+
+/* ---------- Stellaris tab: the finished card ---------- */
+
+/* Same end result as the Figma high-fidelity pass: teal trim, real resource
+   icons and the deposit images. */
+.demo-content[data-game="stellaris"] .gui-card {
+	box-shadow: 0 0 0 1px #64a19d, 0 0 24px -4px rgba(100, 161, 157, 0.7), 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.demo-content[data-game="stellaris"] .gui-card::before,
+.demo-content[data-game="stellaris"] .gui-card::after {
+	border-color: #64a19d;
+}
+
+.demo-content[data-game="stellaris"] .gui-header {
+	border-bottom-color: #64a19d;
+	background: linear-gradient(90deg, rgba(100, 161, 157, 0.28), transparent 85%);
+}
+
+.demo-content[data-game="stellaris"] .gui-emblem,
+.demo-content[data-game="stellaris"] .gui-btn {
+	background: #64a19d;
+	color: #0b1211;
+}
+
+.demo-content[data-game="stellaris"] .gui-bar-fill {
+	background: linear-gradient(90deg, #64a19d, #e6c99a);
+}
+
+.demo-content[data-game="stellaris"] .gui-icon {
+	position: relative;
+	background: none;
+}
+
+.demo-content[data-game="stellaris"] .gui-icon .gui-icon__img {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 15px;
+	height: 15px;
+	transform: translate(-50%, -50%);
+	opacity: 1;
+}
+
+.demo-content[data-game="stellaris"] .gui-deposits {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 2px;
+	font-size: 7.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(207, 230, 226, 0.75);
+	opacity: 1;
+	min-height: 0;
+}
+
+.demo-content[data-game="stellaris"] .gui-deposit {
+	position: relative;
+	display: inline-flex;
+	width: 14px;
+	height: 14px;
+}
+
+.demo-content[data-game="stellaris"] .gui-deposit img {
+	width: 14px;
+	height: 14px;
+	opacity: 1;
+}
+
+.demo-content[data-game="stellaris"] .gui-deposit__ph {
+	display: none;
+}
+
+/* A little more vertical room: tighter card padding */
+.demo-content[data-game="stellaris"] .gui-body {
+	padding: 12px 14px 14px;
+}
+
+/* Stellaris deposits join the card's build-up instead of already being
+   there before the GUI writes out. */
+.demo-content[data-game="stellaris"] .gui-deposits {
+	opacity: 0;
+}
+
+.demo-content.run[data-game="stellaris"] .gui-deposits {
+	animation: fadeUp 0.4s ease forwards;
+	animation-delay: 3.7s;
+}
+
+/* Stellaris tab: keep the icons dead simple - plain inline images, no
+   absolute positioning inside the tiny chip. */
+.demo-content[data-game="stellaris"] .gui-icon .gui-icon__img {
+	position: static;
+	transform: none;
+	width: 15px;
+	height: 15px;
+	opacity: 1;
+}
+
+.demo-content[data-game="stellaris"] .gui-icon {
+	width: auto;
+	height: auto;
+	overflow: visible;
+}
+
+.demo-content[data-game="stellaris"] .gui-icon .gui-icon__img {
+	display: inline-block;
+}
+
+.demo-content[data-game="stellaris"] .gui-deposit img {
+	display: inline-block;
+}
+
+/* Stellaris card: the window is a little shorter than the Figma one, so
+   the action button needs more air below the deposits. */
+.demo-content[data-game="stellaris"] .gui-btn {
+	margin-top: 14px;
+}
+
+/* Phones: the hero titles wrap onto separate rows - no slash needed */
+@media (max-width: 575.98px) {
+	html.scene-mode .masthead .hero-copy .role-sep {
+		display: none;
+	}
 }

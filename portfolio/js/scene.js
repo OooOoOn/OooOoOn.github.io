@@ -312,7 +312,7 @@
 	   scrolled past before it has been read. Keyboard, scrollbar, touch
 	   and the gallery modal keep their native scrolling. */
 	var WHEEL_SPEED = 0.4; /* share of the wheel distance that is scrolled */
-	var WHEEL_EASE = 0.09; /* share of the remaining distance per frame */
+	var WHEEL_EASE = 0.14; /* share of the remaining distance per frame */
 	var WHEEL_LEAD = 350; /* the glide never runs further ahead than this */
 
 	var wheelTarget = window.pageYOffset;
@@ -514,6 +514,59 @@
 			if (headlineEl) headlineEl.parentNode.insertBefore(indexEl, headlineEl.nextSibling);
 			else mobileProjects.insertBefore(indexEl, mobileProjects.firstChild);
 		}
+	}
+
+	/* ---- Figma demo: switch to the in-game look ----
+	   The second prompt in the chat asks for the Stellaris UI; the CSS
+	   types it at 27.6s, so once the demo runs the canvas adopts the
+	   game's visual language after the reply. */
+	var figmaDemo = document.querySelector('.demo-content[data-game="figma"]');
+	if (figmaDemo && window.MutationObserver) {
+		var hifiTimer = null;
+		/* Keyed on is-selected, not run: the loop removes and re-adds run
+		   in the same task, so a run-based reset never sees the gap.
+		   A run restart (replay) is detected from the mutation records'
+		   old values instead. */
+		var syncHifi = function (records) {
+			if (records) {
+				/* A run restart shows up as one record whose old value had
+				   run, followed by one whose old value did not (run was
+				   removed and re-added in the same task). */
+				var hadRun = false;
+				var lostRun = false;
+				for (var i = 0; i < records.length; i++) {
+					var old = records[i].oldValue || '';
+					if (old.indexOf('run') > -1) hadRun = true;
+					else lostRun = true;
+				}
+				if (hadRun && lostRun && figmaDemo.classList.contains('run')) {
+					if (hifiTimer) {
+						window.clearTimeout(hifiTimer);
+						hifiTimer = null;
+					}
+					figmaDemo.classList.remove('is-hifi');
+				}
+			}
+			var active = figmaDemo.classList.contains('is-selected');
+			if (active && !hifiTimer && !figmaDemo.classList.contains('is-hifi')) {
+				hifiTimer = window.setTimeout(function () {
+					hifiTimer = null;
+					/* Toggle so the polish transition replays even when the
+					   panel was never deselected between loops. */
+					figmaDemo.classList.remove('is-hifi');
+					void figmaDemo.offsetWidth;
+					figmaDemo.classList.add('is-hifi');
+				}, 31000);
+			} else if (!active && (hifiTimer || figmaDemo.classList.contains('is-hifi'))) {
+				if (hifiTimer) {
+					window.clearTimeout(hifiTimer);
+					hifiTimer = null;
+				}
+				figmaDemo.classList.remove('is-hifi');
+			}
+		};
+		new MutationObserver(syncHifi).observe(figmaDemo, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+		syncHifi();
 	}
 
 	/* ---- Hero exit ----

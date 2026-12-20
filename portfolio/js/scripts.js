@@ -530,7 +530,7 @@ const common = {
           };
 
           const gameOrder = Array.from(switchBtns).map(btn => btn.dataset.game);
-          const advanceDurations = { figma: 30000 };
+          const advanceDurations = { figma: 36000 };
           const defaultAdvanceDuration = 15000;
           let autoAdvanceTimer = null;
           const scheduleAutoAdvance = function() {

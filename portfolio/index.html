@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet"><!-- Core theme CSS (includes Bootstrap)-->
-<link href="css/styles.css?v=65" rel="stylesheet">
+<link href="css/styles.css?v=99" rel="stylesheet">
 <link href='https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css' rel='stylesheet'>
 <link href="assets/css/fontawesome.css" rel="stylesheet">
 <link href="assets/css/brands.css" rel="stylesheet">
@@ -604,7 +604,7 @@
 								<div class="code-line l3"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"title"</span> <span class="attr">text</span> = <span class="str">"[This.GetName]"</span> }</span></div>
 								<div class="code-line l4"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"energy"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_energy"</span> }</span></div>
 								<div class="code-line l5"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"minerals"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_minerals"</span> }</span></div>
-								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">instantTextBoxType</span> = { <span class="attr">name</span> = <span class="str">"stability"</span> <span class="attr">text</span> = <span class="str">"[This.GetStability]"</span> }</span></div>
+								<div class="code-line l6"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">iconType</span> = { <span class="attr">name</span> = <span class="str">"deposits"</span> <span class="attr">spriteType</span> = <span class="str">"GFX_deposits"</span> }</span></div>
 								<div class="code-line l7"><span class="reveal-inner">&nbsp;&nbsp;<span class="tag">buttonType</span> = { <span class="attr">name</span> = <span class="str">"survey_btn"</span> <span class="attr">buttonText</span> = <span class="str">"Survey System"</span> }</span></div>
 								<div class="code-line l8"><span class="reveal-inner">}<span class="caret"></span></span></div>
 							</div>
@@ -617,7 +617,7 @@
 									<div class="gui-body">
 										<div class="gui-resource gui-r1">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--a"></span>
+												<span class="gui-icon gui-icon--a"><i class="fa-solid fa-bolt" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Energy.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Energy</span>
 												<span class="gui-value">82%</span>
 											</div>
@@ -625,13 +625,17 @@
 										</div>
 										<div class="gui-resource gui-r2">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--b"></span>
+												<span class="gui-icon gui-icon--b"><i class="fa-solid fa-gem" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Minerals.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Minerals</span>
 												<span class="gui-value">54%</span>
 											</div>
 											<div class="gui-bar"><div class="gui-bar-fill" style="--bw:54%"></div></div>
 										</div>
-										<div class="gui-stat">Stability <b>76%</b></div>
+										<div class="gui-deposits">
+											<span class="gui-deposits__label">Deposits</span>
+											<span class="gui-deposit"><span class="gui-deposit__ph"></span><img src="assets/img/d_crater.png" alt="" loading="lazy"></span>
+											<span class="gui-deposit"><span class="gui-deposit__ph"></span><img src="assets/img/d_blue_lava.png" alt="" loading="lazy"></span>
+										</div>
 										<div class="ui-btn gui-btn">Survey System</div>
 									</div>
 								</div>
@@ -659,7 +663,7 @@
 									<div class="gui-body">
 										<div class="gui-resource gui-r1">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--a"></span>
+												<span class="gui-icon gui-icon--a"><i class="fa-solid fa-bolt" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Energy.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Goods</span>
 												<span class="gui-value">68%</span>
 											</div>
@@ -667,7 +671,7 @@
 										</div>
 										<div class="gui-resource gui-r2">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--b"></span>
+												<span class="gui-icon gui-icon--b"><i class="fa-solid fa-gem" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Minerals.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Literacy</span>
 												<span class="gui-value">61%</span>
 											</div>
@@ -701,7 +705,7 @@
 									<div class="gui-body">
 										<div class="gui-resource gui-r1">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--a"></span>
+												<span class="gui-icon gui-icon--a"><i class="fa-solid fa-bolt" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Energy.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Development</span>
 												<span class="gui-value">72%</span>
 											</div>
@@ -709,7 +713,7 @@
 										</div>
 										<div class="gui-resource gui-r2">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--b"></span>
+												<span class="gui-icon gui-icon--b"><i class="fa-solid fa-gem" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Minerals.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Autonomy</span>
 												<span class="gui-value">18%</span>
 											</div>
@@ -743,7 +747,7 @@
 									<div class="gui-body">
 										<div class="gui-resource gui-r1">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--a"></span>
+												<span class="gui-icon gui-icon--a"><i class="fa-solid fa-bolt" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Energy.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Species match</span>
 												<span class="gui-value">92%</span>
 											</div>
@@ -751,7 +755,7 @@
 										</div>
 										<div class="gui-resource gui-r2">
 											<div class="gui-resource-row">
-												<span class="gui-icon gui-icon--b"></span>
+												<span class="gui-icon gui-icon--b"><i class="fa-solid fa-gem" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Minerals.png" alt="" loading="lazy"></span>
 												<span class="gui-label">Level 3</span>
 												<span class="gui-value">240 XP</span>
 											</div>
@@ -770,7 +774,7 @@
 								<div class="figma-lib-item" data-comp="header"><span class="figma-lib-icon figma-icon-text"></span>Header</div>
 								<div class="figma-lib-item" data-comp="energy"><span class="figma-lib-icon figma-icon-rect"></span>Energy Bar</div>
 								<div class="figma-lib-item" data-comp="minerals"><span class="figma-lib-icon figma-icon-rect"></span>Minerals Bar</div>
-								<div class="figma-lib-item" data-comp="stability"><span class="figma-lib-icon figma-icon-text"></span>Stability</div>
+								<div class="figma-lib-item" data-comp="stability"><span class="figma-lib-icon figma-icon-text"></span>Deposit</div>
 								<div class="figma-lib-item" data-comp="button"><span class="figma-lib-icon figma-icon-rect"></span>Button</div>
 							</div>
 							<div class="preview-pane figma-canvas">
@@ -788,7 +792,7 @@
 											<div class="gui-body">
 												<div class="gui-resource gui-r1">
 													<div class="gui-resource-row">
-														<span class="gui-icon gui-icon--a"></span>
+														<span class="gui-icon gui-icon--a"><i class="fa-solid fa-bolt" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Energy.png" alt="" loading="lazy"></span>
 														<span class="gui-label">Energy</span>
 														<span class="gui-value"><span class="figma-type-text" style="--tw:27px">82%</span><span class="figma-caret"></span></span>
 													</div>
@@ -796,13 +800,17 @@
 												</div>
 												<div class="gui-resource gui-r2">
 													<div class="gui-resource-row">
-														<span class="gui-icon gui-icon--b"></span>
+														<span class="gui-icon gui-icon--b"><i class="fa-solid fa-gem" aria-hidden="true"></i><img class="gui-icon__img" src="assets/img/Minerals.png" alt="" loading="lazy"></span>
 														<span class="gui-label">Minerals</span>
 														<span class="gui-value"><span class="figma-type-text" style="--tw:27px">54%</span><span class="figma-caret"></span></span>
 													</div>
 													<div class="gui-bar"><div class="gui-bar-fill" style="--bw:54%"></div></div>
 												</div>
-												<div class="gui-stat"><span class="figma-type-text" style="--tw:112px">Stability <b>76%</b></span><span class="figma-caret"></span></div>
+												<div class="gui-deposits">
+													<span class="gui-deposits__label">Deposits</span>
+													<span class="gui-deposit"><span class="gui-deposit__ph"></span><img src="assets/img/d_crater.png" alt="" loading="lazy"></span>
+													<span class="gui-deposit"><span class="gui-deposit__ph"></span><img src="assets/img/d_blue_lava.png" alt="" loading="lazy"></span>
+												</div>
 												<div class="figma-btn-wrap">
 													<div class="ui-btn gui-btn"><span class="figma-type-text" style="--tw:100px">Survey System</span><span class="figma-caret"></span></div>
 													<span class="figma-mini-handle"></span>
@@ -826,6 +834,15 @@
 								<div class="figma-chat-msg figma-chat-msg--reply">
 									<span class="figma-chat-dots"><i></i><i></i><i></i></span>
 									<span class="figma-chat-reply-text">Tightened the gaps and snapped it to the grid.</span>
+								</div>
+								<div class="figma-chat-msg figma-chat-msg--user figma-chat-msg--hifi">
+									<span class="figma-type-text figma-chat-type figma-chat-type--hifi" style="--tw:122px">Add 2 suitable deposits</span><br>
+									<span class="figma-type-text figma-chat-type figma-chat-type--hifi2" style="--tw:74px">and polish UI</span>
+									<span class="figma-caret figma-caret--hifi"></span>
+								</div>
+								<div class="figma-chat-msg figma-chat-msg--reply figma-chat-msg--hifi">
+									<span class="figma-chat-dots figma-chat-dots--hifi"><i></i><i></i><i></i></span>
+									<span class="figma-chat-reply-text figma-chat-reply-text--hifi">Adjusted layout and UI based on design system.</span>
 								</div>
 							</div>
 							<span class="figma-cursor"></span>
@@ -971,7 +988,7 @@
 					<img class="contact-card__photo" src="assets/img/profilepic.JPG" alt="Jon Olsson" loading="lazy">
 					<p class="contact-card__eyebrow">Let&rsquo;s build something together</p>
 					<h3 class="contact-card__name">Jon <span class="contact-surname">Olsson</span></h3>
-					<p class="contact-card__role"><span class="contact-role">UX Designer</span> <span class="contact-sep" aria-hidden="true">/</span> <span class="contact-role">UI Programmer</span></p>
+					<p class="contact-card__role"><span class="contact-role">UX Designer.</span> <span class="contact-sep" aria-hidden="true">/</span> <span class="contact-role">UI Programmer.</span></p>
 					<div class="btn-animated btn-one btn-on-dark contact-card__cta">
 						<a href="mailto:aadrianswe@gmail.com?subject=Web%20form" data-toggle="modal" data-target="#contactModal" role="button">Email Me <i class="fa-solid fa-arrow-right"></i></a>
 					</div>
@@ -1002,8 +1019,8 @@
 <!-- Third party plugin JS-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script> 
 <!-- My own JS-->
-<script src="js/scripts.js?v=9"></script>
+<script src="js/scripts.js?v=10"></script>
 <script src="js/lang.js?v=5"></script>
-<script src="js/scene.js?v=22"></script>
+<script src="js/scene.js?v=30"></script>
 </body>
 </html>
